@@ -1,0 +1,2026 @@
+% !TeX spellcheck = pt_BR
+\documentclass[12pt,portuguese]{article}
+
+%----------------------------------------------------------------------
+% PACOTES ESSENCIAIS E TRADUÇÃO
+%----------------------------------------------------------------------
+\usepackage[brazilian]{babel}     % Suporte à língua portuguesa
+\usepackage[utf8]{inputenc}       % Codificação de entrada
+\usepackage[T1]{fontenc}          % Codificação da fonte
+\usepackage{lmodern}              % Fonte escalável
+\usepackage{microtype}            % Microtipografia (expansão e protrusão)
+
+%----------------------------------------------------------------------
+% PACOTES MATEMÁTICOS
+%----------------------------------------------------------------------
+\usepackage{amsmath, amsthm, amssymb, amstext, mathtools}
+\usepackage{mathrsfs}             % Para fontes como \mathscr
+\usepackage{dsfont}               % Para o indicador de conjunto \mathds{1}
+\usepackage[all]{xy}              % Para diagramas comutativos
+\usepackage{imakeidx}             % Criação de Lista de Símbolos / Índice
+
+% Desigualdades sempre com símbolos inclinados
+\let\leq\leqslant
+\let\le\leqslant
+\let\ge\geqslant
+\let\geq\geqslant
+
+%----------------------------------------------------------------------
+% FORMATAÇÃO, LAYOUT E CORES
+%----------------------------------------------------------------------
+\usepackage{geometry}
+\usepackage{varwidth}
+\usepackage{graphicx}
+\usepackage[pdftex]{xcolor}
+\usepackage{titlesec}
+\usepackage{appendix}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{fontawesome5}
+\usepackage{lucide-icons}
+\usepackage{caption}
+\usepackage{stackengine}
+\captionsetup{width=0.8\textwidth}
+
+% Definição de Cores
+\definecolor{teal}{RGB}{15,118,110}
+\definecolor{text}{RGB}{28,25,23}
+\definecolor{muted}{RGB}{87,83,78}
+\definecolor{card}{RGB}{255,255,255}
+\definecolor{border}{RGB}{231,229,228}
+
+% Definição de margens e espaçamento
+\setlength{\topmargin}{-0.7in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{9.55in}
+\setlength{\textwidth}{6.5in}
+\setlength{\baselineskip}{12mm}
+
+% Formatação dos títulos de seção
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\itshape}{\thesubsubsection.}{0.6em}{}
+
+%----------------------------------------------------------------------
+% TIKZ E GRÁFICOS
+%----------------------------------------------------------------------
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,calc,fit,backgrounds,nfold,decorations.pathreplacing,calligraphy,tikzmark,patterns,arrows.meta,bending,hobby}
+
+%----------------------------------------------------------------------
+% REFERÊNCIAS, LINKS E METADADOS DO PDF
+%----------------------------------------------------------------------
+\usepackage[pdftex, colorlinks, linkcolor={red!50!black},
+citecolor={red}, urlcolor={blue!80!black}]{hyperref}
+
+\hypersetup{
+pdftitle={Cadeias de Markov},
+pdfauthor={L. Cioletti},
+pdfsubject={cadeias de Markov a tempo discreto, propriedade de Markov, matriz de transição, equações de Chapman-Kolmogorov},
+pdfkeywords={cadeias de Markov, propriedade de Markov, matriz de transição, matriz estocástica, Chapman-Kolmogorov, autovalores, MAT-UnB}
+}
+
+% --- PACOTE E COMANDO PARA A LICENÇA CREATIVE COMMONS ---
+\usepackage[type={CC},modifier={by-nc-sa},version={4.0}]{doclicense}
+\newcommand\blfootnote[1]{%
+\begingroup
+\renewcommand\thefootnote{}\footnote{#1}%
+\addtocounter{footnote}{-1}%
+\endgroup
+}
+
+%----------------------------------------------------------------------
+% ALIASCNT E AMBIENTES DE TEOREMA (Cleveref)
+%----------------------------------------------------------------------
+\usepackage{aliascnt}
+\theoremstyle{definition}
+\newtheorem{theorem}{Teorema}
+
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definição}
+\aliascntresetthe{definition}
+
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Exemplo}
+\aliascntresetthe{example}
+
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposição}
+\aliascntresetthe{proposition}
+
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corolário}
+\aliascntresetthe{corollary}
+
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lema}
+\aliascntresetthe{lemma}
+
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Observação}
+\aliascntresetthe{remark}
+
+% O primeiro argumento é o espaço acima do ambiente. Acrescentamos 0,4 cm ao
+% valor usual de 3pt para separar melhor os exercícios.
+\newtheoremstyle{plainexercise}
+  {14.4pt}{3pt}{\normalfont}{}{\bfseries}{.}{.5em}
+  {\thmnumber{#2}\thmnote{ #3}}
+\theoremstyle{plainexercise}
+\newtheorem{exercise}{Exercício}
+
+% Versão marcada dos exercícios: a estrela fica pendurada na margem esquerda,
+% como nas notas anteriores.
+\newtheoremstyle{starredexercise}
+  {14.4pt}{3pt}{\normalfont}{}{\bfseries}{.}{.5em}
+  {\llap{\textasteriskcentered\,}\thmnumber{#2}\thmnote{ #3}}
+\theoremstyle{starredexercise}
+\newtheorem{starredexercise}[exercise]{Exercício}
+\theoremstyle{definition}
+
+% Ambientes não numerados usados no texto
+\newtheorem*{property}{Propriedade}
+\newtheorem*{solution}{Solução}
+
+% Se um enumerate for o primeiro conteúdo de um teorema/exercício (cabeçalho
+% ainda pendente, \@inlabel true), o \leavevmode dispara o \everypar do amsthm
+% que coloca o cabeçalho na própria linha, antes da lista iniciar.
+\makeatletter
+\setlist[enumerate]{before={\if@inlabel\leavevmode\fi}}
+\makeatother
+
+% Nomes em português para os ambientes
+\AtBeginDocument{\renewcommand{\proofname}{\normalfont\textbf{Prova}}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% Cleveref (deve vir depois de hyperref e amsthm)
+\usepackage[brazilian,nameinlink]{cleveref}
+
+\crefname{theorem}{teorema}{teoremas}
+\Crefname{theorem}{Teorema}{Teoremas}
+\crefname{definition}{definição}{definições}
+\Crefname{definition}{Definição}{Definições}
+\crefname{lemma}{lema}{lemas}
+\Crefname{lemma}{Lema}{Lemas}
+\crefname{proposition}{proposição}{proposições}
+\Crefname{proposition}{Proposição}{Proposições}
+\crefname{corollary}{corolário}{corolários}
+\Crefname{corollary}{Corolário}{Corolários}
+\crefname{example}{exemplo}{exemplos}
+\Crefname{example}{Exemplo}{Exemplos}
+\crefname{exercise}{exercício}{exercícios}
+\Crefname{exercise}{Exercício}{Exercícios}
+\crefname{remark}{observação}{observações}
+\Crefname{remark}{Observação}{Observações}
+\crefname{section}{seção}{seções}
+\Crefname{section}{Seção}{Seções}
+
+%----------------------------------------------------------------------
+% MACROS ADICIONAIS
+%----------------------------------------------------------------------
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\graphicspath{{./}{../arquivos-aux/}}
+
+% Seno na convenção em português
+\renewcommand{\sin}{\operatorname{sen}}
+
+% Evita hifenização e quebra de sílabas no abstract mantendo a justificação
+\expandafter\def\expandafter\abstract\expandafter{%
+  \abstract
+  \hyphenpenalty=10000
+  \exhyphenpenalty=10000
+  \emergencystretch=1.5em
+}
+
+%----------------------------------------------------------------------
+% DOCUMENTO PRINCIPAL
+%----------------------------------------------------------------------
+\begin{document}
+
+% --- CABEÇALHO COM O LOGO DA UnB ---
+\vspace*{-0.8cm}
+\begin{figure}[H]
+\includegraphics{logo-mat-unb.pdf}
+\end{figure}
+
+% --- TÍTULO, AUTOR E DATA ---
+\vspace*{0.3cm}
+\begin{center}
+{\LARGE\bf Cadeias de Markov}
+\vspace{1cm}
+
+{\large \bf L. Cioletti}
+\vspace{0.3cm}
+
+{\footnotesize Novembro de 2026}
+\end{center}
+
+% --- LICENÇA NO RODAPÉ ---
+\blfootnote{%
+\doclicenseImage[imagewidth=2.6em]\
+\begingroup
+\hypersetup{urlcolor=darkgray}
+\href{\doclicenseURL}{%
+\doclicenseName{} -- Attribution-NonCommercial-ShareAlike 4.0 International%
+}%
+\endgroup
+}
+
+% --- RESUMO (ABSTRACT) ---
+\begin{abstract}
+Nestas notas de aula iniciamos o estudo das cadeias de Markov a tempo discreto,
+a classe de processos estocásticos em que o futuro depende do passado apenas
+através do estado presente. Fixamos um espaço de estados enumerável e
+formulamos a propriedade de Markov para cadeias homogêneas, discutindo a
+hipótese de positividade embutida nas probabilidades condicionais. Mostramos
+que a distribuição inicial e a matriz de transição determinam as probabilidades
+de todas as trajetórias finitas e demonstramos a propriedade de Markov
+estendida, que permite condicionar no estado presente e esquecer o passado. Em
+seguida, estudamos as probabilidades de transição em $n$ passos, demonstramos as
+equações de Chapman--Kolmogorov e identificamos a matriz em $n$ passos com a
+$n$-ésima potência da matriz de transição. O cálculo explícito é ilustrado pela
+cadeia de dois estados, resolvida por diagonalização e por equações de
+diferenças, e pelo método matricial geral, para o qual demonstramos um lema
+sobre autovalores de matrizes estocásticas. O texto inclui exemplos, figuras,
+exercícios e uma lista de problemas. A exposição segue de perto as
+Seções~12.1 e~12.2 do Capítulo~12 da referência \cite{GrimmettWelsh2014}.
+\end{abstract}
+
+%----------------------------------------------------------------------
+% CONTEÚDO
+%----------------------------------------------------------------------
+
+\section{A Propriedade de Markov}\label{sec:propriedade-markov}
+
+Nas notas de aula anteriores estudamos três modelos que, à primeira vista,
+não têm muito em comum: o processo de ramificação, os passeios aleatórios e o
+processo de Poisson. Nos dois primeiros o índice é um inteiro $n$ e as
+observações ocorrem nos instantes $0,1,2,\ldots$; no terceiro o índice é um
+instante real $t\geqslant0$ e as contagens são acumuladas ao longo do tempo.
+Em todos, porém, a descrição da evolução obedece ao mesmo esquema: uma vez
+conhecido o valor do processo em um instante, o valor no instante seguinte é
+obtido por uma regra que não consulta o restante do passado. No passeio
+aleatório somamos ao valor atual um incremento escolhido de forma independente
+do que já ocorreu; no processo de ramificação sorteamos os filhos de cada
+indivíduo da geração presente, sem perguntar como os indivíduos dessa geração
+surgiram; no processo de Poisson usamos a independência dos incrementos em
+intervalos de tempo disjuntos.
+
+A propriedade de Markov isola essa característica comum. Ela não é uma
+propriedade de um modelo particular, e sim uma condição sobre a lei de uma
+sequência de variáveis aleatórias com valores em um conjunto enumerável,
+condição que pode ser verificada ou refutada nos exemplos concretos. Uma vez
+enunciada, ela permite construir uma teoria geral, na qual aqueles três
+modelos aparecem como casos particulares e na qual cada demonstração é feita
+uma única vez. Este é o percurso que vamos seguir.
+
+Esta seção tem dois objetivos. O primeiro é formular a propriedade de Markov
+com precisão e discutir o que ela afirma sobre a memória do processo. O
+segundo é mostrar, por meio de exemplos, que ela descreve uma classe ampla de
+fenômenos, mas não vale automaticamente para toda sequência de variáveis
+aleatórias que se possa escrever. O caso em que a propriedade falha é tão
+instrutivo quanto os casos em que ela vale, porque indica qual informação
+precisa estar contida no estado para que a descrição local funcione.
+
+\subsection{O Presente como Única Informação Relevante}\label{subsec:presente}
+
+Antes de escrever a definição, consideremos uma situação cotidiana. Suponha
+que queiramos prever o tempo de amanhã em uma cidade e que o modelo
+disponível diga apenas o seguinte: se hoje faz sol, amanhã faz sol com
+probabilidade alta, fica nublado com probabilidade menor e chove com
+probabilidade pequena; se hoje há nuvens, as três possibilidades ficam mais
+equilibradas; se hoje chove, a chance de continuar chovendo é maior do que a
+de fazer sol. Nesse modelo, a previsão de amanhã depende do tempo de hoje e de
+nada mais. Saber que ontem choveu, que anteontem fez sol ou que a semana
+passada foi inteira de chuva não altera em nada as probabilidades que
+atribuímos ao tempo de amanhã, porque toda a informação considerada relevante
+já está contida no estado de hoje.
+
+O que acabamos de descrever é uma hipótese de modelagem, e não uma afirmação
+sobre o clima real: em uma previsão meteorológica séria, a pressão atmosférica
+das últimas horas certamente ajuda, e o estado ``sol, nuvem ou chuva'' resume
+mal a situação. O ponto é que, se aceitarmos a hipótese, o histórico completo
+do tempo se torna dispensável para o cálculo das probabilidades futuras. Duas
+cidades com o mesmo tempo hoje têm o mesmo futuro provável, ainda que uma
+tenha vivido uma semana de tempestades e a outra uma semana de céu limpo.
+
+A hipótese não afirma que o processo não tenha memória. Ela afirma que a
+memória tem comprimento um: o estado de hoje carrega toda a influência do
+passado, e nada além dele precisa ser consultado para descrever o amanhã. Se
+o estado for escolhido de modo que resuma bem a situação, essa é uma
+propriedade plausível em muitos fenômenos; se o estado for pobre demais, ela
+falha, e a falha costuma ser um sinal de que a modelagem deixou de fora uma
+variável importante. Voltaremos a esse ponto quando discutirmos os exemplos em
+que a propriedade não vale.
+
+A formulação informal é esta: um processo tem a propriedade de Markov quando,
+condicionado ao valor presente $X_n$, o futuro
+$(X_r)_{r>n}$ é independente do passado $(X_m)_{m<n}$. O presente funciona
+como um porteiro entre os dois lados. O passado só alcança o futuro
+atravessando o estado atual, e uma vez conhecido esse estado, a história que
+levou até ele deixa de importar para o que vem depois. Em outras palavras, o futuro do
+processo, dado o presente, não depende do passado: a informação contida em
+$X_0,\ldots,X_n$ é inteiramente resumida por $X_n$.
+
+A \Cref{fig:passado-presente-futuro} representa esse esquema. À esquerda
+ficam as variáveis do passado, à direita as do futuro e, ao centro, o estado
+presente, destacado. A seta tracejada que liga os dois lados indica a
+dependência que existiria sem condicionamento; o corte sobre $X_n$ marca o
+ponto em que essa dependência é interrompida, de modo que, uma vez conhecido o
+presente, o futuro passa a ser independente do passado.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >=Stealth,
+    font=\small,
+    estado/.style={circle, draw=black!50, line width=0.6pt, fill=white,
+      minimum size=0.66cm, inner sep=0pt, font=\scriptsize},
+    presente/.style={circle, draw=teal, line width=1.15pt, fill=teal!16,
+      minimum size=0.82cm, inner sep=0pt, font=\scriptsize, text=text},
+  ]
+    % Estados
+    \node[estado] (x0) at (0,0) {$X_0$};
+    \node[font=\scriptsize, text=muted] (cd1) at (1.35,0) {$\cdots$};
+    \node[estado] (xn1) at (2.65,0) {$X_{n-1}$};
+    \node[presente] (xn) at (4.55,0) {$X_n$};
+    \node[estado] (xp1) at (6.90,0) {$X_{n+1}$};
+    \node[font=\scriptsize, text=muted] (cd2) at (8.30,0) {$\cdots$};
+
+    % Transições entre estados vizinhos
+    \draw[->, black!45, line width=0.5pt] (x0) -- (1.05,0);
+    \draw[->, black!45, line width=0.5pt] (1.65,0) -- (xn1);
+    \draw[->, black!45, line width=0.5pt] (xn1) -- (xn);
+    \draw[->, black!45, line width=0.5pt] (xn) -- (xp1);
+    \draw[->, black!45, line width=0.5pt] (xp1) -- (7.95,0);
+
+    % Arco que representa a influência do passado sobre o futuro
+    \draw[->, black!45, dashed, line width=0.6pt]
+      (1.20,0.62) .. controls (2.40,2.20) and (6.70,2.20) .. (7.90,0.62);
+
+    % Corte no arco, logo acima do estado presente
+    \draw[teal!85!black, line width=1.2pt] (4.55,1.58) -- (4.55,2.02);
+    \node[font=\footnotesize, text=teal!85!black, anchor=south]
+      at (4.55,2.06) {condicionalmente independentes, dado $X_n$};
+
+    % Rótulos dos blocos
+    \draw[black!30, decorate, decoration={brace, amplitude=4pt, mirror}]
+      (-0.42,-0.62) -- (3.08,-0.62);
+    \node[font=\footnotesize, text=muted] at (1.33,-1.06) {passado};
+    \node[font=\footnotesize, text=muted] at (4.55,-1.06) {presente};
+    \draw[black!30, decorate, decoration={brace, amplitude=4pt, mirror}]
+      (6.35,-0.62) -- (8.55,-0.62);
+    \node[font=\footnotesize, text=muted] at (7.45,-1.06) {futuro};
+  \end{tikzpicture}
+  \caption{Esquema da propriedade de Markov. O passado e o futuro se comunicam
+    apenas através do estado presente, destacado ao centro. A seta tracejada
+    representa a dependência antes do condicionamento, e o corte indica que ela
+    desaparece quando $X_n$ é conhecido.}
+  \label{fig:passado-presente-futuro}
+\end{figure}
+
+Duas observações ajudam a situar o alcance da hipótese. A primeira é que ela é
+restritiva: existem processos perfeitamente naturais que não a satisfazem, e
+mais adiante nesta seção construiremos um exemplo concreto de passeio aleatório
+com inércia que a viola. A segunda é que, apesar disso, a classe dos processos que
+a satisfazem é ampla o bastante para incluir boa parte dos modelos usados em
+aplicações, e para ela a teoria é completa em um sentido preciso: duas listas
+de números, uma distribuição inicial e uma matriz de transição, determinam
+todas as probabilidades do processo. Veremos essa afirmação tomar forma
+quando estudarmos as distribuições conjuntas e as probabilidades de transição.
+
+Com a motivação em mãos, podemos enunciar a definição. O espaço de estados é
+um conjunto enumerável $S$, finito ou infinito, e o processo é uma sequência
+de variáveis aleatórias indexada pelos inteiros não negativos, todas definidas
+no mesmo espaço de probabilidade.
+
+\begin{definition}[Cadeia de Markov]\label{def:cadeia-markov}
+Seja $S$ um conjunto enumerável, que chamamos de \emph{espaço de estados}, e
+seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma sequência de variáveis aleatórias
+definidas em um mesmo espaço de probabilidade $(\Omega,\mathcal{F},\mathbb{P})$
+e com valores em $S$. Dizemos que $\mathbf{X}$ é uma \emph{cadeia de Markov}
+com espaço de estados $S$ se, para todo $n\geqslant0$ e todos
+$i_0,i_1,\ldots,i_{n+1}\in S$ tais que
+$\mathbb{P}(X_0=i_0,\ldots,X_n=i_n)>0$, vale
+\begin{equation}\label{eq:propriedade-markov}
+  \mathbb{P}(X_{n+1}=i_{n+1}\mid X_0=i_0,\ldots,X_n=i_n)
+  =\mathbb{P}(X_{n+1}=i_{n+1}\mid X_n=i_n).
+\end{equation}
+
+\smallskip
+\noindent\textbf{Homogeneidade.}
+Dizemos que a cadeia é \emph{homogênea} quando, para todos $i,j\in S$, a
+probabilidade $\mathbb{P}(X_{n+1}=j\mid X_n=i)$ não depende de $n$, sempre
+que $\mathbb{P}(X_n=i)>0$. Nestas notas de aula todas as cadeias que
+consideramos são homogêneas, de modo que a palavra \emph{homogênea} será
+omitida quando não houver risco de confusão.
+\end{definition}
+
+Vamos ler a igualdade em \eqref{eq:propriedade-markov} com cuidado, porque é
+nela que toda a seção se apoia. Do lado esquerdo condicionamos em um evento
+que fixa os valores do processo em todos os instantes de $0$ até $n$; do lado
+direito condicionamos apenas no valor do instante $n$. A igualdade diz que a
+informação adicional sobre os instantes anteriores a $n$ não muda a
+probabilidade atribuída ao valor seguinte. Note que a exigência é feita para
+cada $n$ e para cada história possível, e não para uma só trajetória
+particular: a propriedade precisa valer em todas as situações que o modelo
+admite, com a única restrição de que a história considerada tenha
+probabilidade positiva.
+
+A hipótese de homogeneidade não faz parte da propriedade de Markov, e sim da
+convenção de trabalho. Sem ela, a probabilidade de ir de $i$ para $j$ em um
+passo poderia depender do instante em que a transição ocorre, e a matriz que
+vamos construir ainda nesta seção não descreveria o processo. Com ela, uma
+única tabela de números, indexada pelos pares de estados, resume o mecanismo
+de transição em qualquer instante, e é isso que permite comparar o processo
+consigo mesmo ao longo do tempo.
+
+Um caso extremo ajuda a entender o que a definição permite. Se as variáveis
+$X_0,X_1,X_2,\ldots$ são independentes, então a igualdade em
+\eqref{eq:propriedade-markov} vale com os dois lados iguais a
+$\mathbb{P}(X_{n+1}=i_{n+1})$, pois condicionar em qualquer uma das variáveis
+não altera a lei das demais. Nesse caso o presente é tão irrelevante quanto o
+passado, e a cadeia é de Markov por vacuidade de informação: o estado atual
+não acrescenta nada ao que já sabíamos. O interesse da teoria está justamente
+nos casos intermediários, em que o futuro depende do presente, mas não do
+caminho percorrido até ele.
+
+Antes de prosseguir, convém registrar uma sutileza sobre a probabilidade
+condicional que aparece na definição.
+
+\begin{remark}[Sobre a positividade do evento condicionante]\label{rem:condicionamento}
+A probabilidade condicional $\mathbb{P}(A\mid B)$ está definida apenas quando
+$\mathbb{P}(B)>0$, e é por isso que a \Cref{def:cadeia-markov} exige que a
+história considerada tenha probabilidade positiva. A exigência incide somente
+sobre os eventos que efetivamente condicionamos: se uma história
+$(X_0=i_0,\ldots,X_n=i_n)$ tem probabilidade nula, a expressão do lado
+esquerdo de \eqref{eq:propriedade-markov} não está definida e nada se exige
+dela.
+
+Na teoria geral dos processos estocásticos, a propriedade de Markov é
+enunciada por meio de esperanças condicionais em relação à informação
+acumulada até o instante $n$, e nesse enunciado a igualdade vale quase
+certamente, sem menção a eventos de probabilidade positiva. A formulação
+discreta que adotamos é a versão que se obtém quando o espaço de estados é
+enumerável, e nesse caso a sutileza não altera os cálculos: as únicas
+probabilidades que precisamos avaliar são as de histórias que podem ocorrer de
+fato, e para elas o denominador é positivo.
+\end{remark}
+
+Há ainda uma consequência da forma da definição que convém registrar. Ela
+impõe uma condição sobre um único passo à frente: dado o presente, o próximo
+valor é sorteado sem consulta ao passado. Aplicada repetidamente, essa condição
+governa o processo em todo o futuro, pois o valor em $n+1$ passa a ser o
+presente de onde se sorteia o valor em $n+2$, e assim por diante. O que a
+definição fornece, portanto, é uma regra local, e o que precisamos mostrar é
+que essa regra local determina as probabilidades de trajetórias inteiras.
+
+Duas formalizações desse ponto aparecerão adiante. A primeira é o resultado que
+calcula as distribuições conjuntas, isto é, a probabilidade de uma trajetória
+finita qualquer a partir de uma distribuição inicial e da tabela de transições;
+esse resultado é o \Cref{thm:distribuicao-conjunta}. A segunda é a propriedade de Markov
+em forma estendida, o \Cref{thm:markov-estendida}, que permite condicionar em
+eventos que dependem de todo o passado e de todo o futuro e que será a
+ferramenta de cálculo da próxima seção.
+
+A enumerabilidade de $S$ também merece um comentário, porque é ela que torna
+as somas que faremos legítimas. Com $S$ enumerável, podemos decompor um evento
+segundo os valores possíveis de $X_n$, obter uma família enumerável de eventos
+dois a dois disjuntos e aplicar o Teorema da Partição. Se $S$ fosse não
+enumerável, essa decomposição não seria enumerável, o Teorema da Partição não
+se aplicaria na forma em que o conhecemos e o tratamento exigiria somas e
+integrais que não fazem parte do nosso instrumental. Todos os exemplos e
+exercícios destas notas de aula têm espaço de estados finito ou enumerável, e
+é por isso que podemos trabalhar com matrizes e séries sem dificuldade.
+
+\subsection{Exemplos}\label{subsec:exemplos-markov}
+
+Os três primeiros exemplos retomam modelos das notas de aula anteriores; os
+demais apresentam situações novas. Em todos existe uma regra local que decide o
+próximo valor a partir do valor atual, e em nenhum ela consulta o histórico
+completo. O objetivo é reconhecer essa estrutura em situações concretas e fixar,
+ao mesmo tempo, o vocabulário da \Cref{def:cadeia-markov}.
+
+\begin{example}[Passeio aleatório]\label{ex:passeio-cadeia}
+Seja $S=\mathbb{Z}$ e considere variáveis aleatórias $\xi_1,\xi_2,\ldots$
+independentes e identicamente distribuídas, com valores em $\{-1,1\}$ e tais
+que
+\[
+\mathbb{P}(\xi_1=1)=p,\qquad \mathbb{P}(\xi_1=-1)=q,\qquad p+q=1.
+\]
+Fixe $x_0\in\mathbb{Z}$, ponha $X_0=x_0$ e defina, para $n\geqslant0$,
+\[
+X_{n+1}=X_n+\xi_{n+1}.
+\]
+Queremos verificar a propriedade de Markov e identificar a matriz de
+transição. Note primeiro que $X_n=x_0+\xi_1+\cdots+\xi_n$ é uma função de
+$X_0,\xi_1,\ldots,\xi_n$.
+
+Fixemos $n\geqslant0$ e estados $i_0,\ldots,i_{n-1},i$ com
+$\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1},X_n=i)>0$. Para abreviar o passado,
+escrevemos $H=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$. Como $X_n=i$, o evento
+$\{X_{n+1}=i+1\}$ coincide com $\{\xi_{n+1}=1\}$, de modo que
+\[
+\mathbb{P}(X_{n+1}=i+1\mid H,\,X_n=i)
+=\mathbb{P}(\xi_{n+1}=1\mid H,\,X_n=i)=p.
+\]
+O incremento $\xi_{n+1}$ é independente do vetor
+$(X_0,\xi_1,\ldots,\xi_n)$, e o evento que condicionamos depende apenas desse
+vetor; por isso o valor $p$ não depende de $i_0,\ldots,i_{n-1}$ nem de $n$. O mesmo argumento dá
+$\mathbb{P}(X_{n+1}=i-1\mid X_n=i)=q$. Assim $(X_n)_{n\geqslant0}$ é cadeia de
+Markov homogênea, com
+\[
+p_{i,i+1}=p,\qquad p_{i,i-1}=q,
+\]
+e todas as demais entradas da matriz iguais a zero. O argumento não usou nada
+além da independência dos incrementos: como o próximo incremento é sorteado
+sem consultar o passado, o estado presente carrega toda a informação
+relevante. Os cálculos das probabilidades de transição em vários passos já
+foram feitos, por contagem, nas notas de aula sobre passeios aleatórios, e o
+argumento binomial de lá será retomado mais adiante.
+\end{example}
+
+\begin{example}[Processo de ramificação]\label{ex:ramificacao-cadeia}
+Seja $S=\{0,1,2,\ldots\}$, em que o estado $i$ representa $i$ indivíduos
+vivos em uma dada geração. Para cada geração $n\geqslant0$, considere variáveis aleatórias
+$\xi^{(n)}_1,\xi^{(n)}_2,\ldots$, independentes e identicamente distribuídas,
+com valores em $S$, e suponha que a família toda seja independente do passado.
+Se $X_n=i$, então
+\[
+X_{n+1}=\xi^{(n)}_1+\cdots+\xi^{(n)}_i,
+\]
+com a convenção de que a soma vazia, correspondente a $i=0$, vale $0$. Como as
+famílias $\xi^{(n)}$ têm todas a mesma distribuição, a probabilidade de ir de
+$i$ para $j$ não depende de $n$, e
+\[
+p_{ij}=\mathbb{P}\bigl(\xi^{(0)}_1+\cdots+\xi^{(0)}_i=j\bigr),
+\qquad i,j\in S.
+\]
+Em particular, $p_{0j}=\mathds{1}_{\{j=0\}}$.
+
+A propriedade de Markov vale pela mesma razão do exemplo anterior: dado
+$X_n=i$, a geração seguinte é obtida somando $i$ variáveis novas, sorteadas
+depois de conhecido o passado e independentes dele, de modo que a probabilidade
+condicional depende apenas de $i$. A matriz tem infinitas linhas e colunas, e
+uma linha pode ter infinitas entradas não nulas. O caso concreto
+da distribuição geométrica foi tratado nas notas de aula sobre o processo de
+ramificação. Voltaremos a ele quando estudarmos as potências de $P$, porque a
+composição de funções geradoras descreve bem o que ocorre em duas gerações.
+\end{example}
+
+\begin{example}[Processo de Poisson]\label{ex:poisson-cadeia}
+Seja $N=(N_t)_{t\geqslant0}$ o processo de Poisson de taxa $\lambda$, em que
+$N_t$ conta as chegadas ocorridas até o instante $t$. Dados $0<s<t$ e
+inteiros $0\leqslant k\leqslant m$,
+\[
+\mathbb{P}(N_t=m\mid N_s=k)
+=\mathbb{P}(N_t-N_s=m-k)
+=\mathrm{e}^{-\lambda(t-s)}\frac{[\lambda(t-s)]^{m-k}}{(m-k)!}.
+\]
+
+A probabilidade acima depende de $N_s$ e do intervalo de tempo $t-s$, e não
+dos valores anteriores a $s$. É a mesma verificação dos dois exemplos
+precedentes, com a independência dos incrementos em intervalos disjuntos no
+lugar da independência de uma sequência de variáveis.
+
+Cabe uma ressalva: o índice de tempo é contínuo, e não há aqui uma única
+matriz de transição, mas uma família de matrizes indexada pela duração do
+intervalo. O processo de Poisson é o primeiro exemplo de cadeia a tempo
+contínuo que encontramos, e o conceito de propriedade de Markov se estende a
+esse contexto sem mudança de sentido. Não vamos desenvolver a teoria a tempo
+contínuo nestas notas.
+\end{example}
+
+\begin{example}[Monte Carlo via cadeias de Markov]\label{ex:mcmc}
+Em problemas de inferência, muitas vezes sabemos descrever a distribuição de
+uma variável de interesse, mas não sabemos sortear diretamente dela nem calcular
+as esperanças que aparecem na resposta. A ideia dos métodos de Monte Carlo via
+cadeias de Markov é escolher, a partir dessa distribuição alvo em um conjunto
+enumerável, uma matriz estocástica $P$ tal que a distribuição de $X_n$ se
+aproxime dela quando $n$ cresce, e então simular a cadeia por um número grande de
+passos. As observações obtidas após um período inicial de acomodação servem como
+amostras aproximadas da distribuição alvo, e as médias ao longo da trajetória
+aproximam as esperanças desejadas.
+
+Este exemplo não traz nenhuma conta: ele apenas indica onde a teoria
+será aplicada. A afirmação de que a distribuição de $X_n$ se aproxima do alvo
+depende de hipóteses sobre $P$ que só podemos enunciar depois de estudar
+convergência, e por isso a justificativa fica para as próximas notas de aula.
+Registramos o exemplo porque ele mostra que as cadeias de Markov servem tanto
+para descrever fenômenos quanto para construir algoritmos de simulação.
+\end{example}
+
+\begin{example}[Previsão do tempo]\label{ex:clima}
+Retomamos o exemplo do clima mencionado na abertura desta seção, agora com
+números. Seja $S=\{1,2,3\}$, com $1$ para sol, $2$ para nuvem e $3$ para chuva, e suponha que o tempo de amanhã dependa apenas do tempo de hoje,
+conforme a matriz
+\[
+P=\begin{pmatrix}
+0{,}7 & 0{,}2 & 0{,}1\\
+0{,}3 & 0{,}4 & 0{,}3\\
+0{,}2 & 0{,}3 & 0{,}5
+\end{pmatrix}.
+\]
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >=Stealth,
+    font=\small,
+    estado/.style={circle, draw=teal, line width=0.9pt, fill=teal!10,
+      minimum size=1.40cm, inner sep=0pt, font=\footnotesize, text=text},
+    seta/.style={->, black!60, line width=0.55pt, shorten >=2pt, shorten <=2pt},
+    peso/.style={font=\scriptsize, text=text, inner sep=2pt, fill=white},
+  ]
+    \node[estado] (sol) at (0,0) {sol};
+    \node[estado] (nuv) at (5.6,0) {nuvem};
+    \node[estado] (chu) at (2.8,3.9) {chuva};
+
+    % Transições entre sol e nuvem
+    \draw[seta] (sol) to[out=-28, in=208]
+      node[peso, below] {$0{,}2$} (nuv);
+    \draw[seta] (nuv) to[out=152, in=28]
+      node[peso, above] {$0{,}3$} (sol);
+
+    % Transições entre sol e chuva
+    \draw[seta] (sol) to[out=108, in=256]
+      node[peso, left] {$0{,}1$} (chu);
+    \draw[seta] (chu) to[out=288, in=72]
+      node[peso, right] {$0{,}2$} (sol);
+
+    % Transições entre nuvem e chuva
+    \draw[seta] (nuv) to[out=72, in=332]
+      node[peso, right] {$0{,}3$} (chu);
+    \draw[seta] (chu) to[out=12, in=108]
+      node[peso, left] {$0{,}3$} (nuv);
+
+    % Laços, com o rótulo fora do laço
+    \draw[seta] (sol) .. controls (-1.95,0.80) and (-1.95,-0.80) .. (sol);
+    \node[peso, anchor=east] at (-1.62,0) {$0{,}7$};
+    \draw[seta] (nuv) .. controls (7.55,0.80) and (7.55,-0.80) .. (nuv);
+    \node[peso, anchor=west] at (7.22,0) {$0{,}4$};
+    \draw[seta] (chu) .. controls (1.55,5.35) and (4.05,5.35) .. (chu);
+    \node[peso] at (2.8,5.42) {$0{,}5$};
+  \end{tikzpicture}
+  \caption{Diagrama de transição da cadeia do clima com três estados. As setas
+    indicam as transições com probabilidade positiva e os laços indicam a
+    permanência no mesmo estado. Os valores correspondem às linhas da matriz de
+    transição: a partir de ``sol'', por exemplo, a probabilidade de permanecer
+    em ``sol'' é $0{,}7$ e a de ir para ``chuva'' é $0{,}1$.}
+  \label{fig:clima}
+\end{figure}
+Lemos as linhas em palavras: se hoje faz sol, amanhã faz sol com probabilidade
+$0{,}7$, fica nublado com probabilidade $0{,}2$ e chove com probabilidade
+$0{,}1$. As outras duas linhas se leem do mesmo modo. Cada linha soma $1$, como
+deve ser, já que amanhã o tempo estará em um dos três estados.
+
+A \Cref{fig:clima} mostra o diagrama de transição dessa cadeia. A leitura do
+diagrama é mais rápida que a da matriz quando há poucos estados, mas a matriz é o
+objeto com que vamos operar, porque as transições em vários dias serão obtidas
+por produtos de matrizes. As três linhas de $P$ são distintas, o que reflete a
+dependência da previsão em relação ao tempo de hoje.
+\end{example}
+
+\begin{example}[Rotação em um ciclo]\label{ex:rotacao-ciclo}
+Seja $S=\{1,2,3\}$ e defina
+\[
+X_n=1+\bigl((n+X_0-1)\bmod 3\bigr),\qquad n\geqslant0.
+\]
+A sequência percorre o ciclo $X_0,X_0+1,X_0+2,\ldots$, com a convenção de que
+o sucessor de $3$ é $1$, e retorna ao ponto de partida a cada três passos. Não
+há sorteio algum: dado $X_0$, a trajetória inteira está determinada.
+
+Ainda assim temos uma cadeia de Markov, e vale a pena verificar por quê. Se
+$X_n=i$, então $X_{n+1}$ é o sucessor de $i$ no ciclo, com a convenção de que
+o sucessor de $3$ é $1$. Assim
+\[
+p_{i,i+1}=1\ \text{ para } i\in\{1,2\},\qquad p_{3,1}=1.
+\]
+Todas as demais entradas são nulas. A probabilidade condicional
+$\mathbb{P}(X_{n+1}=j\mid X_0=i_0,\ldots,X_n=i)$ vale $1$ quando $j$ é o
+sucessor de $i$ e $0$ caso contrário; em ambos os casos coincide com
+$\mathbb{P}(X_{n+1}=j\mid X_n=i)$. A matriz não depende de $n$, de modo que a
+cadeia é homogênea. Trata-se de um caso extremo, em que toda a aleatoriedade
+está na escolha de $X_0$. Guardamos este exemplo para a \cref{subsec:metodo-matricial}, onde ele mostrará
+que as potências $P^n$ podem deixar de convergir mesmo com $S$ finito.
+\end{example}
+
+\subsection{Quando a Propriedade Falha}\label{subsec:quando-falha}
+
+Os exemplos anteriores podem dar a impressão de que qualquer processo com
+evolução local é markoviano. O exemplo a seguir mostra o contrário. Nele, a
+regra de evolução também é local, mas a informação necessária para prever o
+próximo passo não cabe no valor atual.
+
+\begin{example}[Passeio com inércia]\label{ex:persistencia}
+Considere variáveis aleatórias $I_1,I_2,\ldots$ com valores em $\{-1,1\}$,
+construídas de modo que o valor de $I_{n+1}$ dependa apenas de $I_n$, isto é,
+que $I_{n+1}$ seja condicionalmente independente de $I_1,\ldots,I_{n-1}$ dado
+$I_n$, com
+\[
+\mathbb{P}(I_{n+1}=I_n)=1-\alpha,\qquad
+\mathbb{P}(I_{n+1}=-I_n)=\alpha,\qquad 0<\alpha<1,
+\]
+e com $\mathbb{P}(I_1=1)=\mathbb{P}(I_1=-1)=\frac12$. Pense em $I_n$ como a
+direção do $n$-ésimo passo: com probabilidade $1-\alpha$ a partícula mantém a
+direção anterior e com probabilidade $\alpha$ ela a inverte. Defina $S_0=0$ e
+$S_n=I_1+\cdots+I_n$. Vamos mostrar que $(S_n)_{n\geqslant0}$ não é cadeia de
+Markov.
+
+Fixemos $n\geqslant1$ e $j\in\mathbb{Z}$ e comparemos duas situações com o
+mesmo valor presente $S_n=j$ e passados diferentes, supondo que as duas histórias
+tenham probabilidade positiva, como no exemplo numérico abaixo. No primeiro caso,
+$S_{n-1}=j+1$, isto é, o último passo foi para baixo; no segundo,
+$S_{n-1}=j-1$, e o último passo foi para cima. Como
+$I_n=S_n-S_{n-1}$, o valor de $S_{n-1}$ determina o sinal de $I_n$, e é
+justamente esse sinal que a próxima transição consulta.
+
+Suponha primeiro que $S_{n-1}=j+1$ e $S_n=j$. Então $I_n=-1$. Para que
+$S_{n+1}=j+1$, o incremento seguinte precisa valer $+1$, o que significa
+inverter a direção; esse evento tem probabilidade $\alpha$. Logo
+\[
+\mathbb{P}(S_{n+1}=j+1\mid S_n=j,\,S_{n-1}=j+1)=\alpha.
+\]
+Suponha agora que $S_{n-1}=j-1$ e $S_n=j$. Então $I_n=+1$, e para que
+$S_{n+1}=j+1$ basta manter a direção, o que ocorre com probabilidade
+$1-\alpha$. Assim
+\[
+\mathbb{P}(S_{n+1}=j+1\mid S_n=j,\,S_{n-1}=j-1)=1-\alpha.
+\]
+As duas probabilidades condicionais decorrem da definição de $I_{n+1}$ e da
+independência condicional que supusemos. Para toda escolha de histórias
+possíveis, elas coincidem apenas no caso $\alpha=\frac12$, que é exatamente aquele em que os incrementos são
+independentes e o modelo se reduz ao passeio aleatório simétrico de
+\Cref{ex:passeio-cadeia}. Para $\alpha\neq\frac12$, o valor de
+$\mathbb{P}(S_{n+1}=j+1\mid S_n=j,\cdot)$ depende de $S_{n-1}$, e a propriedade
+de Markov falha.
+
+Vale a pena acompanhar o argumento em um caso numérico, para garantir que os
+eventos condicionantes tenham probabilidade positiva. Tome $S_0=0$, $n=2$ e
+$j=0$, e considere os dois passados possíveis
+$S_1=1$ e $S_1=-1$. No primeiro deles, a trajetória começou com
+$I_1=+1$ e seguiu com $I_2=-1$, o que ocorre com probabilidade
+$\frac12\alpha$; no segundo, começou com $I_1=-1$ e seguiu com $I_2=+1$, o que
+ocorre com a mesma probabilidade. Assim
+\[
+\mathbb{P}(S_2=0,\,S_1=1)>0\qquad\text{e}\qquad\mathbb{P}(S_2=0,\,S_1=-1)>0,
+\]
+e as condicionais acima se aplicam com $j=0$: a probabilidade de subir para
+$S_3=1$ vale $\alpha$ no primeiro caso e $1-\alpha$ no segundo. Os dois números
+diferem, e a comparação é legítima.
+
+O diagnóstico está no estado escolhido: para prever o próximo passo não basta
+saber onde a partícula está, é preciso saber também para onde ela ia. Ampliando
+o estado com a direção, a propriedade volta a valer. Considere o par
+\[
+\mathbf{Y}=\bigl((S_n,I_n)\bigr)_{n\geqslant1},
+\]
+com espaço de estados $\mathbb{Z}\times\{-1,1\}$. O índice do par começa em $1$
+porque $I_0$ não foi definido, e renumerar a sequência não altera nada.
+Dado $(S_n,I_n)=(j,s)$, o próximo par é $(j+s,s)$ com probabilidade
+$1-\alpha$ e $(j-s,-s)$ com probabilidade $\alpha$. Em símbolos,
+\begin{align*}
+\mathbb{P}\bigl((S_{n+1},I_{n+1})=(j+1,+1)\mid(S_n,I_n)=(j,+1)\bigr)
+&= 1-\alpha,\\
+\mathbb{P}\bigl((S_{n+1},I_{n+1})=(j-1,-1)\mid(S_n,I_n)=(j,+1)\bigr)
+&= \alpha,\\
+\mathbb{P}\bigl((S_{n+1},I_{n+1})=(j+1,+1)\mid(S_n,I_n)=(j,-1)\bigr)
+&= \alpha,\\
+\mathbb{P}\bigl((S_{n+1},I_{n+1})=(j-1,-1)\mid(S_n,I_n)=(j,-1)\bigr)
+&= 1-\alpha.
+\end{align*}
+Essas quatro igualdades dizem que a transição do par depende de $(S_n,I_n)$ e
+de mais nada, e como a regra que define os sinais não muda com $n$, o par é
+uma cadeia de Markov homogênea. A verificação segue a mesma linha das
+anteriores: condicionado a $(S_n,I_n)$, o valor de $I_{n+1}$ tem distribuição
+conhecida e é independente das variáveis anteriores, e $S_{n+1}$ é a soma
+determinística de $S_n$ com $I_{n+1}$.
+\end{example}
+
+A lição é que a propriedade de Markov não é uma propriedade do fenômeno, mas da
+descrição que fazemos dele. A posição $S_n$ é
+função do par $(S_n,I_n)$, obtida por projeção, e no entanto não é cadeia de
+Markov. Portanto uma função de uma cadeia de Markov não é necessariamente
+cadeia de Markov, ao contrário do que a intuição sugere. Perdemos informação
+ao projetar, e a informação perdida era exatamente a que a próxima transição
+consultava.
+
+Em aplicações, a escolha do espaço de estados é parte da modelagem e costuma
+exigir mais cuidado que o cálculo das probabilidades de transição. O critério
+prático é que o estado resuma toda a informação do passado capaz de influenciar
+o futuro; quando isso não ocorre, o remédio é ampliar o estado, como fizemos
+com o par $(S_n,I_n)$.
+
+\subsection{Transições e Distribuição Inicial}\label{subsec:transicoes-iniciais}
+
+Para descrever uma cadeia de Markov homogênea não precisamos da lei conjunta de
+todas as variáveis $X_n$. Duas listas bastam: uma diz onde a cadeia começa, a
+outra diz como ela se move, e vamos fixar as duas com notação.
+
+A primeira lista reúne as \emph{probabilidades de transição} do estado $i$ para
+o estado $j$, e a segunda, as probabilidades de que a cadeia comece em $i$:
+\begin{equation}\label{eq:transicao}
+  p_{ij}=\mathbb{P}(X_1=j\mid X_0=i),\qquad i,j\in S ,
+\end{equation}
+\begin{equation}\label{eq:distribuicao-inicial}
+  \lambda_i=\mathbb{P}(X_0=i),\qquad i\in S .
+\end{equation}
+A definição em \eqref{eq:transicao} supõe $\lambda_i>0$, para que a
+probabilidade condicional esteja definida. A homogeneidade, porém, permite
+estender a notação a todos os pares de estados. Se
+$\mathbb{P}(X_n=i)>0$ para algum $n\geqslant0$, o número
+$\mathbb{P}(X_{n+1}=j\mid X_n=i)$ não depende de $n$, e denotamos esse valor
+comum por $p_{ij}$. Se o estado $i$ nunca é visitado, nenhuma probabilidade do
+processo depende dos números $p_{ij}$; nesse caso pomos $p_{ii}=1$ e $p_{ij}=0$
+para $j\neq i$, de modo que a linha $i$ também soma $1$. Com essa convenção, os
+números $p_{ij}$ formam a \emph{matriz de transição} $P=(p_{ij})_{i,j\in S}$,
+cuja linha $i$ reúne as probabilidades de saída de $i$, e a distribuição
+inicial é o vetor $\lambda=(\lambda_i)_{i\in S}$.
+
+\begin{proposition}\label{prop:matriz-estocastica}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov homogênea em $S$,
+com distribuição inicial $\lambda$ e matriz de transição $P$. Então:
+\begin{enumerate}[label=(\alph*)]
+  \item $\lambda_i\geqslant0$ para todo $i\in S$ e
+        $\displaystyle\sum_{i\in S}\lambda_i=1$;
+    \item $p_{ij}\geqslant0$ para todos $i,j\in S$ e
+        $\displaystyle\sum_{j\in S}p_{ij}=1$ para todo $i\in S$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+A não negatividade em ambos os itens é imediata, pois $\lambda_i$ e $p_{ij}$ são
+probabilidades. O conteúdo está nas somas, e em cada caso usamos o Teorema da
+Partição com uma partição enumerável do espaço amostral.
+
+\smallskip
+\noindent\textbf{Parte 1.}
+Os eventos $\{X_0=i\}$, $i\in S$, são dois a dois disjuntos e sua união é todo o
+espaço amostral, pois $X_0$ toma valores em $S$. Pela aditividade enumerável,
+\[
+  \sum_{i\in S}\lambda_i
+  =\sum_{i\in S}\mathbb{P}(X_0=i)
+  =\mathbb{P}\Bigl(\bigcup_{i\in S}\{X_0=i\}\Bigr)
+  =\mathbb{P}(\Omega)=1 .
+\]
+
+\smallskip
+\noindent\textbf{Parte 2.}
+Fixamos $i\in S$. Se $i$ nunca é visitado, a linha correspondente é
+$\delta_{ij}$ pela convenção adotada, e a soma vale $1$. Caso contrário,
+escolhemos $n\geqslant0$ com $\mathbb{P}(X_n=i)>0$ e condicionamos em
+$\{X_n=i\}$, que produz uma nova medida de probabilidade, para a qual vale a
+aditividade enumerável. Como os eventos $\{X_{n+1}=j\}$, $j\in S$, são dois a
+dois disjuntos e cobrem $\Omega$,
+\begin{align*}
+    \sum_{j\in S}p_{ij}
+  &=\sum_{j\in S}\mathbb{P}(X_{n+1}=j\mid X_n=i)
+  =\mathbb{P}\Bigl(\bigcup_{j\in S}\{X_{n+1}=j\}\mid X_n=i\Bigr)
+  \\[0.3cm]
+  &=\mathbb{P}(\Omega\mid X_n=i)=1 ,
+\end{align*}
+onde usamos a homogeneidade para escrever
+$\mathbb{P}(X_{n+1}=j\mid X_n=i)=p_{ij}$.
+\end{proof}
+
+\begin{remark}[Matrizes infinitas]\label{rem:matrizes-infinitas}
+Quando $S$ é infinito, cada soma de linha em \Cref{prop:matriz-estocastica} é
+uma série de termos não negativos. Não há questão de convergência condicional, e
+a proposição garante que a soma vale $1$. Podemos, portanto, somar sobre as
+linhas sem discutir convergência absoluta.
+
+O mesmo cuidado vale para os produtos: as entradas de um produto são séries de
+termos não negativos. Nunca multiplicamos matrizes arbitrárias; os produtos que
+aparecem são potências de uma matriz estocástica, e nesse caso as séries
+convergem, como mostra a \Cref{prop:potencia-estocastica}.
+\end{remark}
+
+\begin{remark}[Existência]\label{rem:existencia}
+Dada uma distribuição $\lambda$ sobre $S$ e uma matriz estocástica $P$, existe um
+espaço de probabilidade e uma cadeia de Markov nele com esses dados. A construção
+usa um teorema geral de extensão de medidas (devido a Kolmogorov), aplicado ao
+espaço produto $S^{\{0,1,2,\ldots\}}$, e não a faremos aqui: nestas notas partimos
+sempre de uma cadeia dada e extraímos dela $(\lambda,P)$.
+\end{remark}
+
+\subsection{Distribuições Conjuntas e a Propriedade de Markov Estendida}%
+\label{subsec:distribuicao-conjunta}
+
+A definição de cadeia de Markov impõe uma condição sobre um único passo à frente.
+O teorema a seguir mostra que essa condição, iterada, determina a probabilidade de
+qualquer trajetória finita, e com isso o par $(\lambda,P)$ passa a determinar
+todas as probabilidades de eventos que dependem de um número finito de instantes.
+
+\begin{theorem}\label{thm:distribuicao-conjunta}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov homogênea em $S$,
+com distribuição inicial $\lambda$ e matriz de transição $P$. Então, para todo
+$n\geqslant0$ e todos $i_0,\ldots,i_n\in S$,
+\begin{equation}\label{eq:distribuicao-conjunta}
+  \mathbb{P}(X_0=i_0,\ldots,X_n=i_n)
+  =\lambda_{i_0}\,p_{i_0i_1}\,p_{i_1i_2}\cdots p_{i_{n-1}i_n}.
+\end{equation}
+Reciprocamente, se $\mathbf{X}$ tem valores em $S$ e existem uma distribuição
+$\lambda$ sobre $S$ e uma matriz estocástica $P$ tais que
+\eqref{eq:distribuicao-conjunta} vale para todo $n$ e todos os estados, então
+$\mathbf{X}$ é cadeia de Markov homogênea com distribuição inicial $\lambda$, e
+$\mathbb{P}(X_{n+1}=j\mid X_n=i)=p_{ij}$ sempre que $\mathbb{P}(X_n=i)>0$. Em
+particular, a matriz de transição de $\mathbf{X}$ coincide com $P$ em todas as
+linhas de estados visitados com probabilidade positiva; nas demais, ela é
+$\delta_{ij}$, pela convenção da \Cref{subsec:transicoes-iniciais}, e essa
+diferença não altera a lei do processo.
+\end{theorem}
+
+\begin{proof}
+Provamos os dois sentidos separadamente.
+
+\smallskip
+\noindent\textbf{Parte 1 (necessidade).}
+Suponha $\mathbf{X}$ cadeia de Markov homogênea e proceda por indução sobre $n$.
+Para $n=0$, a igualdade \eqref{eq:distribuicao-conjunta} se reduz a
+$\mathbb{P}(X_0=i_0)=\lambda_{i_0}$, que é a definição de $\lambda$.
+
+Suponha o resultado válido para $n-1$, com $n\geqslant1$. Se
+$\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1})=0$, os dois lados de
+\eqref{eq:distribuicao-conjunta} são nulos: o esquerdo, por monotonicidade, e o
+direito, pela hipótese de indução. No caso em que o prefixo tem probabilidade
+positiva, a condicional está bem definida e a regra do produto dá
+\begin{align*}
+    \mathbb{P}(X_0=i_0,\ldots,X_n=i_n)
+  &=\mathbb{P}(X_n=i_n\mid X_0=i_0,\ldots,X_{n-1}=i_{n-1})\notag
+  \\
+  &\qquad\times\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1})
+  \\[0.3cm]
+  &=p_{i_{n-1}i_n}\;\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-2}i_{n-1}} ,
+\end{align*}
+onde usamos a propriedade de Markov para substituir a primeira probabilidade
+condicional por $\mathbb{P}(X_n=i_n\mid X_{n-1}=i_{n-1})=p_{i_{n-1}i_n}$ e a
+hipótese de indução para o segundo fator. O resultado é
+\eqref{eq:distribuicao-conjunta} com $n$, o que encerra a indução.
+
+\smallskip
+\noindent\textbf{Parte 2 (suficiência).}
+Suponha agora que \eqref{eq:distribuicao-conjunta} vale para todo $n$. Tomando
+$n=0$ e somando sobre $i_0\in S$, obtemos $\sum_{i_0}\lambda_{i_0}=1$; logo
+$\lambda$ é uma distribuição sobre $S$ e a distribuição inicial é $\lambda$.
+
+Sejam $n\geqslant0$ e $i_0,\ldots,i_{n+1}\in S$ com
+$\mathbb{P}(X_0=i_0,\ldots,X_n=i_n)>0$. A regra do produto, aplicada ao evento
+condicionante e ao evento completo, dá
+\begin{align*}
+  \mathbb{P}(X_{n+1}=i_{n+1}\mid X_0=i_0,\ldots,X_n=i_n)
+  &=\frac{\mathbb{P}(X_0=i_0,\ldots,X_{n+1}=i_{n+1})}
+          {\mathbb{P}(X_0=i_0,\ldots,X_n=i_n)}
+  \\[0.3cm]
+  &=\frac{\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i_n}p_{i_ni_{n+1}}}
+          {\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i_n}}
+  =p_{i_ni_{n+1}} ,
+\end{align*}
+onde aplicamos \eqref{eq:distribuicao-conjunta} ao numerador, com $n+1$, e ao
+denominador, com $n$. O cancelamento é legítimo porque a positividade do
+denominador garante que cada um de seus fatores é positivo, em particular
+$\lambda_{i_0}>0$ e $p_{i_{k-1}i_k}>0$ para $k=1,\ldots,n$. O lado direito não depende de $i_0,\ldots,i_{n-1}$ nem de $n$, apenas de $i_n$
+e $i_{n+1}$.
+
+Falta passar da condicional dada a história completa para a condicional dada
+apenas $X_n$. Suponha $\mathbb{P}(X_n=i)>0$ e particione $\{X_n=i\}$ pelas
+histórias $(i_0,\ldots,i_{n-1})$ de probabilidade positiva. Em cada uma delas a
+igualdade acima dá $\mathbb{P}(X_{n+1}=j\mid X_0=i_0,\ldots,X_n=i)=p_{ij}$.
+Somando sobre as histórias com o Teorema da Partição,
+\[
+  \mathbb{P}(X_{n+1}=j\mid X_n=i)
+  =\sum_{i_0,\ldots,i_{n-1}}p_{ij}\,
+   \mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1}\mid X_n=i)
+  =p_{ij}.
+\]
+Logo a propriedade de Markov vale e a cadeia é homogênea, com transições dadas
+por $P$ nos estados visitados.
+\end{proof}
+
+Passamos agora a uma forma da propriedade de Markov que condiciona em um estado
+presente e em qualquer evento do passado, sem exigir que esse passado seja uma
+trajetória completa. Dizemos que $H$ é \emph{determinado por} $X_0,\ldots,X_{n-1}$
+quando conhecer esses valores basta para decidir se $H$ ocorreu; do mesmo modo,
+$F$ é determinado por $X_{n+1},X_{n+2},\ldots$ quando sua ocorrência é decidida
+pela trajetória a partir do instante $n+1$.
+
+\begin{theorem}[Propriedade de Markov estendida]\label{thm:markov-estendida}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov homogênea em $S$, com
+matriz de transição $P$. Fixe $n\geqslant0$ e $i\in S$. Sejam $H$ um evento
+determinado por $X_0,\ldots,X_{n-1}$ e $F$ um evento determinado por
+$X_{n+1},\ldots,X_{n+k}$, para algum $k\geqslant1$, com
+$\mathbb{P}(\{X_n=i\}\cap H)>0$. Então
+\begin{equation}\label{eq:markov-estendida}
+  \mathbb{P}(F\mid X_n=i,\,H)=\mathbb{P}(F\mid X_n=i).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Se $n=0$, o evento $H$ é determinado pela família vazia de variáveis, de modo que
+$H=\varnothing$ ou $H=\Omega$. No primeiro caso a hipótese falha e não há nada a
+provar; no segundo, a igualdade \eqref{eq:markov-estendida} é trivial. Suponhamos
+$n\geqslant1$.
+
+Começamos pelo caso em que $H$ e $F$ são cilindros, isto é,
+$H=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$ e
+$F=\{X_{n+1}=j_1,\ldots,X_{n+k}=j_k\}$, com $k\geqslant1$ e estados em $S$. A
+hipótese garante que $\{X_n=i\}\cap H$ tem probabilidade positiva, e em
+particular todos os fatores do denominador são positivos; os fatores do futuro
+podem ser nulos, e nesse caso os dois membros de \eqref{eq:markov-estendida} se
+anulam.
+
+O numerador da probabilidade condicional em \eqref{eq:markov-estendida} é a
+probabilidade de uma trajetória finita, que calculamos com
+\eqref{eq:distribuicao-conjunta}:
+\[
+\begin{aligned}
+  \mathbb{P}\bigl(F\cap\{X_n=i\}\cap H\bigr)
+  &=\mathbb{P}\bigl(X_0=i_0,\ldots,X_{n-1}=i_{n-1},X_n=i,
+      X_{n+1}=j_1,\ldots,X_{n+k}=j_k\bigr)
+  \\[0.2cm]
+  &=\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}\,
+    p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}.
+\end{aligned}
+\]
+O denominador é a probabilidade da mesma trajetória truncada em $n$,
+$\mathbb{P}(\{X_n=i\}\cap H)=\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}$.
+Dividindo, todos os fatores do passado se cancelam e sobra
+\[
+  \mathbb{P}\bigl(F\mid X_n=i,H\bigr)
+  =p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}.
+\]
+Falta identificar esse valor com $\mathbb{P}(F\mid X_n=i)$. Para isso somamos
+sobre as configurações possíveis do passado, com o Teorema da Partição:
+\begin{align*}
+  \mathbb{P}\bigl(\{X_n=i\}\cap F\bigr)
+  &=\sum_{i_0,\ldots,i_{n-1}\in S}
+    \mathbb{P}(X_0=i_0,\ldots,X_n=i,X_{n+1}=j_1,\ldots,X_{n+k}=j_k)
+  \\[0.3cm]
+  &=p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}
+    \sum_{i_0,\ldots,i_{n-1}\in S}
+    \lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}
+  \\[0.3cm]
+  &=\mathbb{P}(X_n=i)\,p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k},
+\end{align*}
+pois o fator do futuro não depende dos índices do somatório, os termos são não
+negativos e a soma restante é $\mathbb{P}(X_n=i)$, pelo Teorema da Partição. Logo
+$\mathbb{P}(F\mid X_n=i)=p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}$, o valor obtido
+acima, e isso prova \eqref{eq:markov-estendida} para cilindros.
+
+Para eventos determinados por um número finito de coordenadas, a extensão é por
+aditividade enumerável, aplicada duas vezes. Primeiro em $F$: com $H$ e
+$\{X_n=i\}$ fixos, a probabilidade condicional é uma medida de probabilidade, de
+modo que a igualdade, válida para cada cilindro que compõe $F$, vale para a união
+enumerável. Depois em $H$: como a probabilidade condicional não é aditiva no
+evento condicionante, somamos as probabilidades conjuntas. Se
+$H=\bigsqcup_r H_r$ é a decomposição de $H$ em cilindros, então
+\[
+  \mathbb{P}(F\cap\{X_n=i\}\cap H)
+  =\sum_r\mathbb{P}(F\cap\{X_n=i\}\cap H_r),
+\]
+e o mesmo vale com $F$ substituído por $\Omega$. Para cada $r$, a igualdade já
+provada dá
+\[
+  \mathbb{P}(F\cap\{X_n=i\}\cap H_r)
+  =\mathbb{P}(F\mid X_n=i)\,\mathbb{P}(\{X_n=i\}\cap H_r);
+\]
+somando sobre $r$ e dividindo por $\mathbb{P}(\{X_n=i\}\cap H)$, obtemos
+\eqref{eq:markov-estendida}.
+\end{proof}
+
+Se $F$ depende de infinitas coordenadas, a igualdade ainda vale para eventos da
+forma $F=\bigcap_{r\geqslant1}\{X_{n+r}\in A_r\}$. As versões truncadas
+$F_m=\{X_{n+1}\in A_1,\ldots,X_{n+m}\in A_m\}$ decrescem para $F$, e a
+continuidade da probabilidade em interseções decrescentes, aplicada aos dois
+membros, permite passar ao limite. Para um evento geral na $\sigma$-álgebra
+gerada pelas coordenadas futuras, seria necessário um argumento de classe
+monótona, que não detalhamos.
+
+A leitura de \eqref{eq:markov-estendida} é a seguinte: uma vez conhecido o estado
+presente, o passado não altera a distribuição do futuro. O evento $H$ pode reunir
+qualquer informação sobre como a cadeia chegou a $i$, e ainda assim, ao
+condicionar em $X_n=i$, essa informação deixa de pesar. É isso que permitirá condicionar no estado presente e esquecer como a cadeia
+chegou ali.
+
+Os exercícios a seguir pedem o reconhecimento de cadeias de Markov em situações
+concretas e o uso da matriz de transição e das distribuições conjuntas.
+
+\begin{exercise}\label{exercise:maximo-dado}
+Um dado honesto é lançado repetidamente e $X_n=\max\{R_1,\ldots,R_n\}$ denota o
+maior resultado observado nos primeiros $n$ lançamentos, onde $R_k$ é o resultado
+do $k$-ésimo lançamento. Mostre que $(X_n)_{n\geqslant1}$ é cadeia de Markov
+homogênea com espaço de estados $S=\{1,\ldots,6\}$ e escreva as probabilidades de
+transição $p_{ij}$. Verifique que cada linha de $P$ soma $1$ e identifique as
+entradas nulas.
+\end{exercise}
+
+\begin{exercise}\label{exercise:soma-passeios}
+Sejam $\mathbf{X}=(X_n)_{n\geqslant0}$ e $\mathbf{Y}=(Y_n)_{n\geqslant0}$ dois
+passeios aleatórios simétricos independentes em $\mathbb{Z}$, de modo que
+$X_{n+1}-X_n$ e $Y_{n+1}-Y_n$ valem $1$ ou $-1$ com probabilidade $1/2$ cada, e
+defina $S_n=X_n+Y_n$. A sequência $\mathbf{S}=(S_n)_{n\geqslant0}$ é
+necessariamente uma cadeia de Markov? Justifique a resposta.
+\begin{enumerate}[label=(\alph*)]
+  \item Escreva a matriz de transição de $\mathbf{S}$ e observe quais incrementos
+        são possíveis em um passo.
+  \item Calcule $\mathbb{P}(S_{n+1}=s+2\mid S_n=s,\,S_{n-1}=s+2)$ e
+        $\mathbb{P}(S_{n+1}=s+2\mid S_n=s,\,S_{n-1}=s-2)$, para
+        $s\in\mathbb{Z}$ e $n\geqslant1$.
+  \item Compare os dois valores com o que ocorre no passeio com inércia de
+        \Cref{ex:persistencia} e explique por que, aqui, o valor de $S_{n-1}$ não
+        acrescenta informação sobre o próximo passo.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{exercise:duplamente-estocastica}
+Uma matriz quadrada não negativa é \emph{duplamente estocástica} quando as somas
+de cada linha e as somas de cada coluna são iguais a $1$. Suponha $S$ finito e $P$
+duplamente estocástica. Mostre, por indução sobre $n$, que $P^n$ também é
+duplamente estocástica para todo $n\geqslant1$, onde $P^n$ denota o produto de $n$ cópias de $P$. Enuncie o que deve ser
+provado para $n=1$ e na passagem de $n$ para $n+1$, e use a associatividade do
+produto de matrizes.
+\end{exercise}
+
+\section{Probabilidades de Transição}\label{sec:probabilidades-transicao}
+
+Na seção anterior, a propriedade de Markov foi enunciada, verificada em exemplos
+e convertida em duas ferramentas de cálculo: o \Cref{thm:distribuicao-conjunta},
+que dá a probabilidade de uma trajetória finita, e o
+\Cref{thm:markov-estendida}, que substitui o passado por um estado em
+probabilidades condicionais. Nenhuma das duas responde diretamente à pergunta que
+interessa agora: qual é a probabilidade de a cadeia estar em $j$ depois de $n$
+passos, sabendo que partiu de $i$? Os números disponíveis para responder são as
+entradas de $P$ e de $\lambda$, dadas por \eqref{eq:transicao} e
+\eqref{eq:distribuicao-inicial}.
+
+Nesta seção calculamos probabilidades de mais de um passo. Fixados $i,j\in S$
+com $\lambda_i>0$ e $n\geqslant1$, queremos $\mathbb{P}(X_n=j\mid X_0=i)$. Para $n=2$ basta
+condicionar no valor intermediário $X_1$ e usar o \Cref{thm:markov-estendida}
+no segundo fator; com a homogeneidade da cadeia, obtemos
+\[
+\mathbb{P}(X_2=j\mid X_0=i)=\sum_{k\in S}p_{ik}\,p_{kj},
+\]
+que é a entrada $(i,j)$ do produto $P\cdot P$.
+
+O resultado central da seção, as equações de Chapman--Kolmogorov, estende esse
+cálculo a quaisquer $m$ e $n$: somamos sobre o estado intermediário o produto das
+transições em $m$ passos pelas transições em $n$ passos, o que em forma matricial
+é $P(m+n)=P(m)P(n)$, identidade já embutida na definição $P(n)=P^n$. O problema
+se reduz, assim, a potências de $P$, que a \cref{subsec:metodo-matricial} trata.
+
+\subsection{Transições em \texorpdfstring{$n$}{n} Passos}\label{subsec:n-passos}
+
+Começamos por dar nome ao objeto de interesse. A definição é algébrica: a matriz
+em $n$ passos é a $n$-ésima potência da matriz de transição. O teorema seguinte
+mostra que ela tem o significado probabilístico esperado, e é aí que a
+propriedade de Markov entra.
+
+\begin{definition}[Transições em $n$ passos]\label{def:transicao-n-passos}
+Para $n\geqslant0$, a \emph{matriz de transição em $n$ passos} é
+\begin{equation}\label{eq:transicao-n-passos}
+  P(n)=P^n,
+\end{equation}
+onde $P^0=I$ é a matriz identidade e $P^n$ é o produto de $n$ cópias de $P$.
+Escrevemos $p_{ij}(n)$ para a entrada $(i,j)$ de $P(n)$. Em particular,
+$p_{ij}(0)=\delta_{ij}$, o delta de Kronecker, e $p_{ij}(1)=p_{ij}$.
+\end{definition}
+
+A convenção em $n=0$ registra que em zero passos a cadeia não saiu do lugar, e
+para $n=1$ recuperamos $P$, por \eqref{eq:transicao}. Quando $S$ é infinito, o
+produto de matrizes envolve séries, e convém saber que elas convergem.
+
+\begin{proposition}\label{prop:potencia-estocastica}
+Se $P$ é estocástica, então $P^n$ está bem definida e é estocástica para todo
+$n\geqslant0$.
+\end{proposition}
+
+\begin{proof}
+Por indução sobre $n$. Para $n=0$, não há produto a calcular e $P^0=I$ é
+estocástica. Suponha que $P^n$ esteja bem definida e seja estocástica. A entrada
+$(i,j)$ de $P^{n+1}$ é a série
+\[
+  \sum_{k\in S}p_{ik}(n)\,p_{kj},
+\]
+cujos termos são não negativos. Como $p_{kj}\leqslant1$, a soma é limitada por
+$\sum_{k\in S}p_{ik}(n)=1$, logo converge. Para as somas de linha,
+\[
+  \sum_{j\in S}\sum_{k\in S}p_{ik}(n)\,p_{kj}
+  =\sum_{k\in S}p_{ik}(n)\sum_{j\in S}p_{kj}
+  =\sum_{k\in S}p_{ik}(n)=1,
+\]
+onde a troca de ordem é legítima porque os termos são não negativos. Logo
+$P^{n+1}$ está bem definida e é estocástica.
+\end{proof}
+
+A proposição resolve a pendência de \Cref{rem:matrizes-infinitas}: os produtos
+que aparecem nestas notas são potências de uma matriz estocástica, e suas
+entradas são séries convergentes de termos não negativos.
+
+\begin{theorem}[Interpretação probabilística]\label{thm:interpretacao}
+Sejam $i,j\in S$ e $m,n\geqslant0$. Se $\mathbb{P}(X_m=i)>0$, então
+\begin{equation}\label{eq:interpretacao}
+  \mathbb{P}(X_{m+n}=j\mid X_m=i)=p_{ij}(n).
+\end{equation}
+Em particular, se $\lambda_i>0$, então
+$p_{ij}(n)=\mathbb{P}(X_n=j\mid X_0=i)$.
+\end{theorem}
+
+\begin{proof}
+Indução sobre $n$. Para $n=0$, o membro esquerdo é
+$\mathbb{P}(X_m=j\mid X_m=i)$, que vale $\delta_{ij}=p_{ij}(0)$. Para $n=1$,
+ele é $\mathbb{P}(X_{m+1}=j\mid X_m=i)=p_{ij}=p_{ij}(1)$, pela homogeneidade.
+Suponha $n\geqslant1$ e o resultado válido para $n$; condicione em $X_{m+n}$:
+\begin{align*}
+  \mathbb{P}(X_{m+n+1}=j\mid X_m=i)
+  &=\sum_{k\in S}\mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k,\,X_m=i)\,
+    \mathbb{P}(X_{m+n}=k\mid X_m=i)
+  \\[0.3cm]
+  &=\sum_{k\in S}p_{kj}\,p_{ik}(n)
+  \;=\;p_{ij}(n+1).
+\end{align*}
+No primeiro passo usamos o Teorema da Partição; as parcelas com
+$\mathbb{P}(\{X_{m+n}=k\}\cap\{X_m=i\})=0$ são nulas e não precisam de
+interpretação. No segundo, a propriedade de Markov estendida substitui a
+primeira condicional por $\mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k)=p_{kj}$, pela
+homogeneidade, e a hipótese de indução identifica o segundo fator com
+$p_{ik}(n)$. A última igualdade é a definição do produto de matrizes.
+\end{proof}
+
+O teorema diz que $p_{ij}(n)$ é a probabilidade de ir de $i$ para $j$ em $n$
+passos, qualquer que seja o instante de partida, e que essa probabilidade não
+depende de $\lambda$. 
+
+\begin{theorem}[Equações de Chapman--Kolmogorov]\label{thm:chapman-kolmogorov}
+Sejam $i,j\in S$ e $m,n\geqslant0$. Então
+\begin{equation}\label{eq:chapman-kolmogorov}
+  p_{ij}(m+n)=\sum_{k\in S}p_{ik}(m)\,p_{kj}(n).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suponha primeiro $\mathbb{P}(X_0=i)>0$. Pelo \Cref{thm:interpretacao}, o membro
+esquerdo é $\mathbb{P}(X_{m+n}=j\mid X_0=i)$. Se $m=0$, a identidade se reduz a
+$p_{ij}(n)=\sum_k\delta_{ik}p_{kj}(n)$, que é imediata. Suponha $m\geqslant1$.
+Condicionando no estado intermediário $X_m$ e usando o Teorema da Partição,
+\[
+  \mathbb{P}(X_{m+n}=j\mid X_0=i)
+  =\sum_{k\in S}\mathbb{P}(X_m=k\mid X_0=i)\,
+    \mathbb{P}(X_{m+n}=j\mid X_m=k,\,X_0=i).
+\]
+A propriedade de Markov estendida, aplicada com $H=\{X_0=i\}$ e
+$F=\{X_{m+n}=j\}$, remove $X_0=i$ do segundo fator, e o
+\Cref{thm:interpretacao} identifica os dois fatores com $p_{ik}(m)$ e
+$p_{kj}(n)$. As parcelas com $\mathbb{P}(X_m=k)=0$ são nulas.
+
+Se $\mathbb{P}(X_0=i)=0$, tomamos a cadeia auxiliar de \Cref{rem:existencia} com
+distribuição inicial $\delta_i$ e a mesma matriz $P$. A identidade vale para ela,
+e o membro esquerdo é, por definição, a entrada $(i,j)$ de $P(m+n)$; logo a série
+do membro direito converge e vale essa entrada.
+\end{proof}
+
+A identidade diz que a entrada $(i,j)$ de $P(m+n)$ pode ser calculada somando
+sobre o estado intermediário, e a prova mostra que a série envolvida converge. Em
+outras palavras, a associatividade do produto de matrizes vale para as potências
+de uma matriz estocástica, e somar sobre o estado intermediário corresponde a
+multiplicar as matrizes.
+
+O corolário seguinte dispensa o condicionamento em um estado inicial.
+
+\begin{corollary}\label{cor:distribuicao-xn}
+Seja $\lambda$ a distribuição inicial de $\mathbf{X}$. Para todo $n\geqslant0$ e
+todo $j\in S$,
+\begin{equation}\label{eq:distribuicao-xn}
+  \mathbb{P}(X_n=j)=\sum_{i\in S}\lambda_i\,p_{ij}(n),
+\end{equation}
+isto é, a distribuição de $X_n$ é o vetor-linha $\lambda P^n$.
+\end{corollary}
+
+\begin{proof}
+Os eventos $\{X_0=i\}$ são dois a dois disjuntos e sua união tem probabilidade
+$1$, logo $\mathbb{P}(X_n=j)=\sum_i\mathbb{P}(X_n=j,\,X_0=i)$. Se $\lambda_i>0$,
+a parcela é $\lambda_i\,p_{ij}(n)$, pelo \Cref{thm:interpretacao}; se
+$\lambda_i=0$, ela é nula e não contribui. A forma matricial segue de
+$P(n)=P^n$.
+\end{proof}
+
+Os três exemplos seguintes exercitam o teorema: um caso com fórmula fechada, um
+caso em que as transições são coeficientes de uma função geradora e um caso
+finito resolvido por indução.
+
+\begin{example}[Transições do passeio aleatório]\label{ex:passeio-transicoes}
+Retomamos o passeio de \Cref{ex:passeio-cadeia}, com $S=\mathbb{Z}$,
+$\mathbb{P}(\xi=1)=p$ e $\mathbb{P}(\xi=-1)=q=1-p$. Como a lei dos incrementos
+não distingue pontos de partida, as transições dependem apenas da distância. Para
+um passeio iniciado em $0$,
+\[
+p_{0,j-i}(n)=\mathbb{P}(X_n=j-i\mid X_0=0),
+\]
+e a mesma probabilidade vale para um passeio iniciado em $i$, isto é,
+$p_{ij}(n)=p_{0,j-i}(n)$.
+Nas notas de aula sobre passeios aleatórios, a distribuição de $S_n$ foi obtida
+pelo argumento binomial. Sem repetir aquela dedução, o resultado é
+\[
+p_{ij}(n)=
+\begin{cases}
+\dbinom{n}{\frac{1}{2}(n+j-i)}\,
+p^{\frac{1}{2}(n+j-i)}\,q^{\frac{1}{2}(n-j+i)},
+& \text{se } |j-i|\leqslant n \text{ e } n+j-i \text{ é par},\\[0.3cm]
+0, & \text{caso contrário}.
+\end{cases}
+\]
+
+Vamos verificar \eqref{eq:chapman-kolmogorov} com essa fórmula. Escrevemos
+$k=i+a$; o fator $p_{ik}(m)$ só é positivo se $m+a$ é par e $|a|\leqslant m$, e o
+fator $p_{kj}(n)$ só é positivo se $n+j-i-a$ é par e $|j-i-a|\leqslant n$, de
+modo que apenas alguns $a$ contribuem. Quando $p_{ij}(m+n)>0$, temos
+$j-i\equiv m+n\pmod 2$ e as duas condições são compatíveis.
+
+Para tais $a$, os fatores valem
+$\binom{m}{\frac{1}{2}(m+a)}p^{\frac{1}{2}(m+a)}q^{\frac{1}{2}(m-a)}$ e
+$\binom{n}{\frac{1}{2}(n+j-i-a)}p^{\frac{1}{2}(n+j-i-a)}
+q^{\frac{1}{2}(n-j+i+a)}$. Reunindo as potências de $p$ e de $q$,
+\begin{align*}
+\sum_{k\in S}p_{ik}(m)\,p_{kj}(n)
+&= p^{\frac{1}{2}(m+n+j-i)}\,q^{\frac{1}{2}(m+n-j+i)}
+\\[0.3cm]
+&\quad\times\sum_{a}\binom{m}{\tfrac{1}{2}(m+a)}
+\binom{n}{\tfrac{1}{2}(n+j-i-a)}.
+\end{align*}
+Com $r=\tfrac{1}{2}(m+a)$ e $N=\tfrac{1}{2}(m+n+j-i)$, a soma é
+$\sum_r\binom{m}{r}\binom{n}{N-r}=\binom{m+n}{N}$, a identidade de Vandermonde.
+Logo o membro direito de \eqref{eq:chapman-kolmogorov} fica
+\[
+\binom{m+n}{\frac{1}{2}(m+n+j-i)}
+p^{\frac{1}{2}(m+n+j-i)}q^{\frac{1}{2}(m+n-j+i)},
+\]
+que é exatamente $p_{ij}(m+n)$.
+
+Como controle, tomemos $i=j=0$, $m=n=2$ e $p=\tfrac12$. A fórmula dá
+$p_{00}(4)=\binom{4}{2}2^{-4}=6/16$, e a soma direta sobre $k\in\{-2,0,2\}$, com
+$p_{0,\pm2}(2)=\tfrac14$ e $p_{0,0}(2)=\tfrac12$, vale
+$\tfrac1{16}+\tfrac14+\tfrac1{16}=\tfrac6{16}$.
+\end{example}
+
+\begin{example}[Transições em dois passos na ramificação]\label{ex:ramificacao-transicoes}
+Retomamos o processo de \Cref{ex:ramificacao-cadeia}, com
+$S=\{0,1,2,\ldots\}$ e $p_{ij}=\mathbb{P}(\xi_1+\cdots+\xi_i=j)$, em que os
+$\xi_u$ são independentes, identicamente distribuídas e independentes do passado.
+Seja $G(s)=\mathbb{E}[s^{\xi}]$ e $[s^j]H(s)$ o coeficiente de $s^j$ em $H$.
+
+Por \eqref{eq:chapman-kolmogorov}, $p_{ij}(2)=\sum_k p_{ik}p_{kj}$. Multiplicando
+por $s^j$, somando em $j$ e trocando a ordem das somas, o que é lícito porque os
+termos são não negativos,
+\[
+\sum_{j\geqslant0}p_{ij}(2)\,s^j
+=\sum_{k\geqslant0}p_{ik}\sum_{j\geqslant0}p_{kj}\,s^j
+=\sum_{k\geqslant0}p_{ik}\,G(s)^k.
+\]
+O último membro é a função geradora de $X_1$ condicionada a $X_0=i$, avaliada no
+ponto $G(s)$ em vez de $s$. Como $X_1$ é soma de $i$ cópias independentes de
+$\xi$, essa função geradora é $G(\cdot)^i$, donde
+\[
+p_{ij}(2)=[s^j]\,G\bigl(G(s)\bigr)^i.
+\]
+Neste exemplo, as equações de Chapman--Kolmogorov dizem que a função geradora em
+dois passos é a composição das funções geradoras de um passo. A mesma leitura
+vale para mais passos, iterando $G$. Nas notas de aula sobre o processo de
+ramificação, essa composição foi usada para estudar o tamanho da população ao
+longo das gerações.
+\end{example}
+
+\begin{example}[Cadeia triangular]\label{ex:cadeia-triangular}
+Seja $S=\{1,2,3\}$ e
+\[
+P=\begin{pmatrix}
+1 & 0 & 0\\
+0 & \tfrac12 & \tfrac12\\
+0 & 0 & 1
+\end{pmatrix}.
+\]
+Calculamos $P^n$ por indução. Os casos $n=0$ e $n=1$ são imediatos. Suponha que
+a segunda linha de $P^n$ seja $\bigl(0,2^{-n},1-2^{-n}\bigr)$ e que a primeira e
+a terceira sejam $(1,0,0)$ e $(0,0,1)$. Como $P^{n+1}=P\cdot P^n$,
+cada linha de $P^{n+1}$ é combinação das linhas de $P^n$ com pesos dados pela
+linha correspondente de $P$. Para a segunda,
+\[
+p_{2\cdot}(n+1)=\tfrac12\,p_{2\cdot}(n)+\tfrac12\,p_{3\cdot}(n)
+=\Bigl(0,\,2^{-(n+1)},\,1-2^{-(n+1)}\Bigr),
+\]
+enquanto a primeira e a terceira não mudam, pois $P$ tem $1$ na diagonal nessas
+posições. Logo, para todo $n\geqslant0$,
+\[
+P^n=\begin{pmatrix}
+1 & 0 & 0\\
+0 & 2^{-n} & 1-2^{-n}\\
+0 & 0 & 1
+\end{pmatrix},
+\]
+e em particular $p_{22}(n)=2^{-n}$, $p_{23}(n)=1-2^{-n}$ e $p_{21}(n)=0$.
+
+Uma vez no estado $1$ ou no estado $3$, a cadeia não sai de lá, enquanto o
+estado $2$ passa para $3$ com probabilidade $\tfrac12$ a cada passo, de modo que
+a probabilidade de permanecer em $2$ após $n$ passos é $2^{-n}$. A matriz $P^n$ converge para
+\[
+\begin{pmatrix}
+1 & 0 & 0\\
+0 & 0 & 1\\
+0 & 0 & 1
+\end{pmatrix},
+\]
+que é estocástica e tem linhas distintas. A existência de limite para $P^n$ não
+garante, portanto, um limite independente do estado inicial: a distribuição de
+$X_n$ depende de $\lambda$ em todo instante e também no limite. Voltaremos a esse
+ponto ao estudar a convergência das cadeias nas próximas notas de aula.
+\end{example}
+
+Encerramos a subseção com a convenção de álgebra linear destas notas.
+
+\begin{remark}[Vetores-linha e álgebra linear]\label{rem:algebra-linear}
+Adotamos a convenção de que as distribuições sobre $S$ são vetores-linha e agem à
+esquerda das matrizes: se $X_0$ tem distribuição $\lambda$, então $X_1$ tem
+distribuição $\lambda P$ e $X_n$ tem distribuição $\lambda P^n$, isto é,
+$\mathbb{P}(X_n=j)=(\lambda P^n)_j$, que é \eqref{eq:distribuicao-xn}. A matriz
+$P$ codifica, assim, o operador linear que leva a distribuição de $X_n$ à de
+$X_{n+1}$; condicionando em um estado, lemos uma linha de $P^n$.
+
+Quando for preciso distinguir os tipos de vetor, escrevemos $\lambda'$ para a
+transposta de $\lambda$, um vetor-coluna, e o mesmo objeto aparece como
+$\lambda P^n$ ou como $(\lambda P^n)'$; vale ainda $(AB)'=B'A'$, convenção que
+mantemos sem comentários nas subseções seguintes.
+\end{remark}
+
+\subsection{O Exemplo de Dois Estados}\label{subsec:dois-estados}
+
+Vamos estudar uma cadeia com dois estados em que todas as potências de $P$ podem
+ser calculadas explicitamente. Apresentaremos duas soluções: a primeira usa
+álgebra linear, e a segunda transforma o condicionamento em uma equação de diferenças.
+
+\begin{example}[Cadeia de dois estados]\label{ex:dois-estados}
+Considere $S=\{1,2\}$ e a matriz de transição
+\[
+  P=\begin{pmatrix}1-\alpha&\alpha\\ \beta&1-\beta\end{pmatrix},
+  \qquad \alpha,\beta\in(0,1).
+\]
+Estando no estado $1$, a cadeia passa ao estado $2$ com probabilidade $\alpha$
+e permanece em $1$ com probabilidade $1-\alpha$; a segunda linha tem interpretação
+análoga. Queremos calcular $P^n$ e descrever seu comportamento quando $n$ cresce.
+
+A \Cref{fig:dois-estados} representa as autotransições e as trocas de estado,
+com os respectivos pesos.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >=Stealth,
+    font=\small,
+    estado/.style={circle, draw=teal, line width=0.9pt, fill=teal!10,
+      minimum size=0.95cm, inner sep=0pt, font=\small, text=text},
+    seta/.style={->, black!60, line width=0.55pt},
+  ]
+    \node[estado] (n1) at (0,0) {1};
+    \node[estado] (n2) at (4.2,0) {2};
+
+    % Trocas de estado
+    \draw[seta] (n1) to[out=32, in=148]
+      node[above, font=\small] {$\alpha$} (n2);
+    \draw[seta] (n2) to[out=212, in=328]
+      node[below, font=\small] {$\beta$} (n1);
+
+    % Permanências no mesmo estado
+    \draw[seta] (n1) .. controls (-1.45,0.85) and (-1.45,-0.85) .. (n1);
+    \node[font=\small] at (-1.78,0) {$1-\alpha$};
+    \draw[seta] (n2) .. controls (5.65,0.85) and (5.65,-0.85) .. (n2);
+    \node[font=\small] at (5.98,0) {$1-\beta$};
+  \end{tikzpicture}
+  \caption{Diagrama de transição da cadeia de dois estados. Os laços
+    correspondem às probabilidades $1-\alpha$ e $1-\beta$ de permanecer no
+    estado, e as setas cruzadas, às probabilidades $\alpha$ e $\beta$ de trocar
+    de estado.}
+  \label{fig:dois-estados}
+\end{figure}
+
+\smallskip
+\noindent\textbf{Solução A (por diagonalização).}
+Vamos escrever $P=U^{-1}KU$, com $K$ diagonal, pois essa fatoração reduz o
+cálculo de $P^n$ ao cálculo das potências dos autovalores.
+Para encontrá-los, resolvemos $\det(P-\kappa I)=0$, isto é,
+\[ (1-\alpha-\kappa)(1-\beta-\kappa)-\alpha\beta=0. \]
+Expandindo o produto, obtemos
+\[ \kappa^2-(2-\alpha-\beta)\kappa+(1-\alpha-\beta)=0. \]
+As raízes são
+\[ \kappa_1=1,\qquad \kappa_2=1-\alpha-\beta. \]
+De fato, a substituição de $\kappa_1=1$ no polinômio fornece
+\[ 1-(2-\alpha-\beta)+(1-\alpha-\beta)=0, \]
+e a substituição de $\kappa_2$ também o anula. Como a soma e o produto dessas
+raízes são $2-\alpha-\beta$ e $1-\alpha-\beta$, elas são todas as raízes.
+
+Temos $\kappa_1\neq\kappa_2$, pois $\alpha+\beta>0$. Logo, $P$ é diagonalizável,
+e existem uma matriz invertível $U$ e $K=\operatorname{diag}(1,\kappa_2)$ tais
+que $P=U^{-1}KU$. Consequentemente,
+\[ P^n=U^{-1}\begin{pmatrix}1&0\\0&\kappa_2^n\end{pmatrix}U. \]
+Como as entradas de $U^{-1}$ e de $U$ não dependem de $n$, a entrada $p_{11}(n)$
+tem a forma
+\[ p_{11}(n)=A+B\kappa_2^n. \]
+Em vez de calcular $U$, determinamos $A$ e $B$ pelos valores que já conhecemos:
+\[ p_{11}(0)=1,\qquad p_{11}(1)=1-\alpha. \]
+Isso fornece o sistema
+\[ A+B=1,\qquad A+B(1-\alpha-\beta)=1-\alpha. \]
+Subtraindo as equações, obtemos $B(\alpha+\beta)=\alpha$ e, portanto,
+\[ A=\frac{\beta}{\alpha+\beta},\qquad B=\frac{\alpha}{\alpha+\beta}. \]
+Logo,
+\[ p_{11}(n)=\frac{\beta+\alpha\kappa_2^n}{\alpha+\beta}. \]
+Como cada linha de $P^n$ soma $1$, temos $p_{12}(n)=1-p_{11}(n)$.
+O mesmo argumento aplicado a $p_{22}(n)$, com $p_{22}(0)=1$ e
+$p_{22}(1)=1-\beta$, completa o cálculo:
+\[
+  P^n=\frac{1}{\alpha+\beta}
+  \begin{pmatrix}
+    \beta+\alpha\kappa_2^n&\alpha-\alpha\kappa_2^n\\
+    \beta-\beta\kappa_2^n&\alpha+\beta\kappa_2^n
+  \end{pmatrix}.
+\]
+
+Vamos conferir a fórmula. Na primeira linha, a soma dos numeradores é
+$\beta+\alpha\kappa_2^n+\alpha-\alpha\kappa_2^n=\alpha+\beta$, de modo que a
+linha soma $1$. Para $n=0$, temos $\kappa_2^0=1$, e a matriz se reduz à identidade.
+Para $n=1$, a substituição $\kappa_2=1-\alpha-\beta$ recupera $P$.
+
+Se $\alpha+\beta=1$, então $\kappa_2=0$ e
+\[ P=\begin{pmatrix}\beta&\alpha\\\beta&\alpha\end{pmatrix}. \]
+Nesse caso, $P^n=P$ para todo $n\geqslant1$, embora $P^0$ continue sendo a
+identidade. A fórmula geral fornece a mesma conclusão, pois o termo $\kappa_2^n$
+desaparece quando $n\geqslant1$.
+
+\smallskip
+\noindent\textbf{Solução B (por equações de diferenças).}
+Agora vamos evitar a diagonalização e acompanhar apenas a probabilidade de
+retorno ao estado $1$. Condicionando no valor de $X_n$, obtemos
+\[ p_{11}(n+1)=(1-\alpha)p_{11}(n)+\beta p_{12}(n). \]
+Como $p_{12}(n)=1-p_{11}(n)$, essa identidade se torna uma equação escalar:
+\[
+  p_{11}(n+1)=(1-\alpha)p_{11}(n)+\beta(1-p_{11}(n)),
+  \qquad p_{11}(0)=1.
+\]
+Para resolver a equação, procuramos um valor que permaneça fixo.
+Esse valor $r$ deve satisfazer
+\[ r=(1-\alpha)r+\beta(1-r), \]
+o que dá $r=\beta/(\alpha+\beta)$. Definindo $d_n=p_{11}(n)-r$, a recorrência se
+simplifica a
+\[ d_{n+1}=(1-\alpha-\beta)d_n. \]
+Por indução, $d_n=(1-\alpha-\beta)^nd_0$. Como
+$d_0=1-r=\alpha/(\alpha+\beta)$, concluímos que
+\[
+  p_{11}(n)-\frac{\beta}{\alpha+\beta}
+  =(1-\alpha-\beta)^n\left(1-\frac{\beta}{\alpha+\beta}\right),
+\]
+em concordância com a Solução A.
+
+A segunda solução usa somente o condicionamento no passo anterior e a relação
+entre as entradas de uma linha. Ela é curta no caso de dois estados porque uma
+única entrada determina toda a linha. Com mais estados, o mesmo procedimento
+conduz a um sistema de equações de diferenças, e a diagonalização volta a ser
+uma forma útil de organizá-lo.
+
+Como $0<\alpha,\beta<1$, temos $0<\alpha+\beta<2$ e, portanto,
+\[ |1-\alpha-\beta|<1. \]
+Assim, $\kappa_2^n\to0$, e a fórmula para $P^n$ fornece
+\[
+  P^n\longrightarrow\frac{1}{\alpha+\beta}
+  \begin{pmatrix}\beta&\alpha\\\beta&\alpha\end{pmatrix}.
+\]
+Em outras palavras, $p_{ij}(n)\to\pi_j$, onde
+\[ \pi_1=\frac{\beta}{\alpha+\beta},\qquad
+  \pi_2=\frac{\alpha}{\alpha+\beta}, \]
+e o limite não depende do estado inicial $i$. A diferença entre $p_{ij}(n)$ e
+seu limite é um múltiplo constante de $\kappa_2^n$, de modo que $|\kappa_2|$
+governa a velocidade com que a cadeia esquece o estado inicial.
+Quando $\alpha+\beta=1$, esse esquecimento ocorre já no primeiro passo.
+
+Por fim, o vetor-linha $\pi=(\pi_1,\pi_2)$ satisfaz
+\[ \pi_1+\pi_2=\frac{\beta+\alpha}{\alpha+\beta}=1 \]
+e
+\begin{align*}
+  \pi P
+  &=\frac{1}{\alpha+\beta}
+  \bigl(\beta(1-\alpha)+\alpha\beta,\;\beta\alpha+\alpha(1-\beta)\bigr)\\
+  &=\frac{1}{\alpha+\beta}(\beta,\alpha)=\pi.
+\end{align*}
+A relação $\pi P=\pi$ voltará a aparecer quando estudarmos o comportamento de
+longo prazo das cadeias.
+\end{example}
+
+\subsection{O Método Matricial}\label{subsec:metodo-matricial}
+
+Quando $S$ é finito, digamos $|S|=N$, a matriz $P$ é $N\times N$, e o cálculo de
+$P^n$ se torna um problema de álgebra linear. Vamos usar os autovalores de $P$
+para obter fórmulas para suas potências e, sob hipóteses adicionais, entender
+por que o limite não depende do estado inicial. Começamos por propriedades que
+valem mesmo sem diagonalização.
+
+\begin{lemma}\label{lem:autovalores}
+Seja $P$ uma matriz estocástica $N\times N$, e considere seus autovalores,
+possivelmente complexos.
+\begin{enumerate}[label=(\alph*)]
+  \item O número $1$ é autovalor de $P$, com autovetor à direita $\mathbf{1}'$.
+  \item Todo autovalor $\kappa$ de $P$ satisfaz $|\kappa|\leqslant1$.
+  \item Se todas as entradas de $P$ são positivas, então todo autovalor
+  $\kappa\neq1$ satisfaz $|\kappa|<1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\smallskip
+\noindent\textbf{Parte 1.}
+Como cada linha de $P$ soma $1$, temos, para cada $i$,
+\[ (P\mathbf{1}')_i=\sum_{j=1}^Np_{ij}=1. \]
+Logo, $P\mathbf{1}'=\mathbf{1}'$. Como $\mathbf{1}'\neq0$, isso prova que $1$
+é autovalor.
+
+\smallskip
+\noindent\textbf{Parte 2.}
+Seja $x\neq0$ um autovetor à direita associado a $\kappa$, de modo que
+$Px=\kappa x$. Escolhemos um índice $i$ para o qual
+\[ |x_i|=\max_{1\leqslant j\leqslant N}|x_j|. \]
+Essa escolha permite controlar todas as parcelas da $i$-ésima coordenada de $Px$
+pelo mesmo valor $|x_i|$. Usando a desigualdade triangular e a não negatividade
+das entradas de $P$, obtemos
+\[
+  |\kappa|\,|x_i|=\left|\sum_{j=1}^Np_{ij}x_j\right|
+  \leqslant\sum_{j=1}^Np_{ij}|x_j|
+  \leqslant\sum_{j=1}^Np_{ij}|x_i|=|x_i|.
+\]
+Como $x\neq0$, temos $|x_i|>0$. Dividindo por $|x_i|$, concluímos que
+$|\kappa|\leqslant1$.
+
+\smallskip
+\noindent\textbf{Parte 3.}
+Suponha agora que $p_{ij}>0$ para todos $i,j$ e que $|\kappa|=1$.
+Vamos mostrar que essa hipótese força $\kappa=1$. Com $i$ escolhido como na
+Parte 2, todas as desigualdades da cadeia acima devem ser igualdades.
+Em particular,
+\[ \sum_{j=1}^Np_{ij}|x_j|=|x_i|, \]
+ou, equivalentemente,
+\[ \sum_{j=1}^Np_{ij}(|x_i|-|x_j|)=0. \]
+Cada parcela é não negativa, pela escolha de $i$. Como todos os coeficientes
+$p_{ij}$ são estritamente positivos, a soma só pode ser nula se
+$|x_j|=|x_i|$ para todo $j$.
+
+Também há igualdade na desigualdade triangular:
+\[ \left|\sum_{j=1}^Np_{ij}x_j\right|=\sum_{j=1}^Np_{ij}|x_j|. \]
+Todos os números complexos $p_{ij}x_j$ são não nulos, pois já sabemos que
+$|x_j|=|x_i|>0$. A igualdade na desigualdade triangular implica que todos têm
+o mesmo argumento. Como os pesos $p_{ij}$ são reais e positivos, os próprios
+$x_j$ têm o mesmo argumento; como também têm o mesmo módulo, segue que
+$x_j=x_i$ para todo $j$. Portanto, $x=x_i\mathbf{1}'$.
+Pela Parte 1, $Px=x$, enquanto a definição de autovetor dá $Px=\kappa x$.
+Como $x\neq0$, concluímos que $\kappa=1$. Assim, se $\kappa\neq1$, não podemos
+ter $|\kappa|=1$; junto com a Parte 2, isso fornece $|\kappa|<1$.
+\end{proof}
+
+Para transformar o lema em um método de cálculo, suponha que os autovalores
+$\kappa_1,\ldots,\kappa_N$ de $P$ sejam distintos. Essa hipótese garante que $P$
+seja diagonalizável e evita o uso da forma de Jordan. Escolhemos a ordenação com
+$\kappa_1=1$, o que é possível pelo \Cref{lem:autovalores}.
+Então existe uma matriz invertível $U$ tal que
+\begin{equation}\label{eq:diagonalizacao}
+  P=U^{-1}KU,\qquad K=\operatorname{diag}(\kappa_1,\ldots,\kappa_N).
+\end{equation}
+Ao multiplicar cópias de $P$, os fatores $UU^{-1}$ se cancelam, e resta apenas
+a potência da matriz diagonal. Assim,
+\begin{equation}\label{eq:potencia-matriz}
+  P^n=U^{-1}K^nU
+  =U^{-1}\operatorname{diag}(\kappa_1^n,\ldots,\kappa_N^n)U.
+\end{equation}
+Em coordenadas, essa identidade significa que
+\[ p_{ij}(n)=\sum_{k=1}^N(U^{-1})_{ik}(U)_{kj}\kappa_k^n. \]
+Cada probabilidade de transição em $n$ passos é uma combinação linear de
+$\kappa_1^n,\ldots,\kappa_N^n$, com coeficientes que dependem de $i$ e $j$,
+mas não de $n$.
+
+Vamos agora examinar a convergência. Suponha que
+\[ |\kappa_k|<1\qquad\text{para }k=2,\ldots,N. \]
+Pelo item (c) do \Cref{lem:autovalores}, essa condição é satisfeita quando todas
+as entradas de $P$ são positivas. Como $\kappa_1=1$ e $\kappa_k^n\to0$ para
+$k\geqslant2$, a equação \eqref{eq:potencia-matriz} fornece o limite entrada a entrada:
+\[ L\equiv\lim_{n\to\infty}P^n=U^{-1}\operatorname{diag}(1,0,\ldots,0)U. \]
+Resta identificar a estrutura de $L$. Para isso, usaremos a informação
+probabilística de que as linhas de $P$ somam $1$.
+
+Como $P\mathbf{1}'=\mathbf{1}'$ e $UP=KU$, temos
+\[ KU\mathbf{1}'=U\mathbf{1}'. \]
+Na $k$-ésima coordenada, essa igualdade diz que
+\[ \kappa_k(U\mathbf{1}')_k=(U\mathbf{1}')_k. \]
+Para $k\geqslant2$, temos $\kappa_k\neq1$, pois $|\kappa_k|<1$;
+logo, $(U\mathbf{1}')_k=0$. Portanto,
+\[ U\mathbf{1}'=(c,0,\ldots,0)' \]
+para algum escalar $c$. Além disso, $c\neq0$, pois $U$ é invertível e
+$\mathbf{1}'\neq0$. Multiplicando a igualdade por $U^{-1}$, obtemos
+\[ \mathbf{1}'=cU^{-1}e_1, \]
+onde $e_1=(1,0,\ldots,0)'$. Isso mostra que a primeira coluna de $U^{-1}$,
+que é $U^{-1}e_1$, é o vetor constante $(1/c)\mathbf{1}'$.
+
+Se $(U_{11},\ldots,U_{1N})$ denota a primeira linha de $U$, podemos calcular
+\[
+  L=\frac{1}{c}\mathbf{1}'(U_{11},\ldots,U_{1N})=\mathbf{1}'\pi,
+  \qquad \pi=\left(\frac{U_{11}}{c},\ldots,\frac{U_{1N}}{c}\right).
+\]
+O produto $\mathbf{1}'\pi$ é uma matriz cujas linhas são todas iguais a $\pi$.
+Consequentemente,
+\[ p_{ij}(n)\longrightarrow\pi_j \]
+para cada $j$, sem dependência de $i$. Em particular, $\pi_j\geqslant0$,
+porque é o limite de números não negativos.
+
+Vamos verificar as duas propriedades algébricas de $\pi$ que generalizam o
+exemplo de dois estados. Como $P^nP=P^{n+1}$, a passagem ao limite dá $LP=L$.
+Substituindo $L=\mathbf{1}'\pi$, obtemos
+\[ \mathbf{1}'(\pi P)=\mathbf{1}'\pi. \]
+Comparando qualquer linha dessas matrizes, concluímos que $\pi P=\pi$.
+Além disso, $P^n\mathbf{1}'=\mathbf{1}'$ para todo $n$, pois $P^n$ também é
+estocástica. No limite, $L\mathbf{1}'=\mathbf{1}'$. Por outro lado,
+\[ L\mathbf{1}'=\mathbf{1}'\pi\mathbf{1}'
+  =\left(\sum_{j=1}^N\pi_j\right)\mathbf{1}', \]
+e, portanto, $\sum_{j=1}^N\pi_j=1$. Assim, $\pi$ é uma distribuição sobre $S$,
+e todas as linhas do limite coincidem com essa distribuição.
+Se $\lambda$ é a distribuição inicial, concluímos ainda que
+\[ \lambda P^n\longrightarrow\lambda\mathbf{1}'\pi
+  =\Bigl(\sum_{i=1}^N\lambda_i\Bigr)\pi=\pi. \]
+Logo, as probabilidades marginais de $X_n$ têm o mesmo limite, qualquer que seja $\lambda$.
+
+\begin{remark}[Autovalores repetidos]\label{rem:jordan}
+Se os autovalores não forem distintos, a diagonalização deve ser substituída
+pela forma de Jordan. As entradas de $P^n$ passam a envolver termos da forma
+$n^r\kappa^n$, com expoentes inteiros $r$. Quando $|\kappa|<1$, o decaimento
+exponencial domina o crescimento polinomial, e esses termos ainda tendem a zero.
+Além disso, as entradas de $P^n$ permanecem entre $0$ e $1$; por isso, não podem
+ocorrer blocos não triviais associados a autovalores de módulo $1$, que
+produziriam termos polinomiais não limitados. Sob a hipótese de que $1$ é o único autovalor de módulo $1$, $P^n$ ainda
+converge. Se, além disso, o autovalor $1$ for simples, as linhas do limite
+coincidem; sem a simplicidade, o limite pode conservar a dependência do estado
+inicial, como mostra o exemplo $P=I$. Não desenvolveremos aqui os detalhes da
+forma de Jordan.
+\end{remark}
+
+\begin{remark}[Perron--Frobenius]\label{rem:perron-frobenius}
+No caso geral, o enunciado completo sobre os autovalores e a convergência faz
+parte do Teorema de Perron--Frobenius, que não demonstraremos aqui.
+O item (c) do \Cref{lem:autovalores} cobre o caso em que todas as entradas de
+$P$ são positivas. A convergência para uma única distribuição será estudada
+mais adiante no curso, com hipóteses mais gerais.
+\end{remark}
+
+A hipótese sobre o módulo dos demais autovalores não pode ser retirada.
+Para ver isso, retomamos a rotação no ciclo do \Cref{ex:rotacao-ciclo}, cuja matriz é
+\[
+  P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}.
+\]
+Se $Px=\kappa x$ e $x\neq0$, as equações das coordenadas implicam $\kappa^3=1$.
+Logo, os autovalores são
+\[ 1,\qquad e^{2\pi i/3},\qquad e^{-2\pi i/3}, \]
+todos com módulo $1$. Eles são distintos, de modo que $P$ é diagonalizável,
+mas isso não basta para produzir convergência.
+
+De fato, $P^3=I$ e, portanto, $P^{n+3}=P^n$ para todo $n\geqslant0$.
+Em particular,
+\[
+  p_{11}(n)=\begin{cases}
+    1,&\text{se }n\equiv0\pmod3,\\
+    0,&\text{se }n\equiv1\text{ ou }2\pmod3.
+  \end{cases}
+\]
+Essa sequência assume os valores $1$ e $0$ infinitas vezes e não converge.
+A rotação conserva a informação sobre a posição inicial em cada valor de $n$
+módulo $3$. Esse comportamento é um exemplo de periodicidade,
+que será formalizada nas próximas notas de aula.
+
+O método matricial fornece fórmulas exatas quando $N$ é pequeno e explica o
+comportamento assintótico em muitos casos gerais. Ele não substitui os argumentos
+probabilísticos que virão, mas oferece uma primeira descrição precisa de como
+os autovalores de $P$ influenciam as transições em muitos passos.
+
+Os exercícios a seguir servem para praticar o condicionamento em instantes
+intermediários e o cálculo de potências da matriz de transição. Em cada caso,
+convém identificar primeiro o espaço de estados e a informação que precisamos
+condicionar.
+
+\begin{exercise}[Subcadeia em instantes múltiplos de $d$]
+\label{exercise:subcadeia-pd}
+Seja $\mathbf{X}$ uma cadeia de Markov homogênea com matriz de transição $P$.
+Fixe um inteiro $d\geqslant1$ e defina $Y_n=X_{nd}$ para $n\geqslant0$.
+Mostre que $(Y_n)_{n\geqslant0}$ é uma cadeia de Markov homogênea com matriz
+de transição $P^d$. Sugestão: use a propriedade de Markov estendida no instante
+$nd$ e as equações de Chapman--Kolmogorov para reconhecer a transição entre
+$nd$ e $(n+1)d$.
+\end{exercise}
+
+\begin{exercise}[Contagem de caras]
+\label{exercise:caras}
+Uma moeda honesta é lançada repetidamente, de maneira independente, e $H_n$
+denota o número de caras obtidas nos primeiros $n$ lançamentos, com $H_0=0$.
+Mostre que $(H_n)_{n\geqslant0}$ é uma cadeia de Markov homogênea e que suas
+probabilidades de transição são
+\[
+  p_{i,i+1}=p_{ii}=\frac12,
+  \qquad p_{ij}=0\ \text{se }j\notin\{i,i+1\},
+  \qquad i\geqslant0.
+\]
+Embora $H_n$ tome valores em $\{0,1,\ldots,n\}$, explique por que o espaço de
+estados da cadeia deve ser $\{0,1,2,\ldots\}$, e não um conjunto que depende
+do instante $n$.
+\end{exercise}
+
+\begin{exercise}[A pulga no triângulo]
+\label{exercise:pulga-triangulo}
+Uma pulga salta entre os vértices de um triângulo. A cada salto, ela escolhe
+ao acaso um dos dois vértices diferentes daquele em que se encontra, com
+probabilidades iguais e independentemente dos saltos anteriores. Calcule a
+probabilidade de que ela esteja de volta ao ponto de partida após $n$ saltos.
+Sugestão: numere os vértices e use a matriz
+\[
+  P=
+  \begin{pmatrix}
+    0 & \tfrac12 & \tfrac12\\
+    \tfrac12 & 0 & \tfrac12\\
+    \tfrac12 & \tfrac12 & 0
+  \end{pmatrix}.
+\]
+Agrupando os dois vértices diferentes do inicial, ou diagonalizando $P$,
+mostre que a probabilidade procurada é
+\[
+  \frac13\left[1+2\left(-\frac12\right)^n\right],
+  \qquad n\geqslant0.
+\]
+\end{exercise}
+
+\section{Problemas}\label{sec:problemas}
+
+\providecommand{\starredproblem}{%
+\stepcounter{enumi}\llap{\textasteriskcentered\,}\arabic{enumi}.}
+
+\begin{enumerate}[label={\arabic*.}]
+\item\label{prob:dado-sem-repeticao}
+Em uma sequência de lançamentos de um dado, cada resultado, depois do primeiro,
+é escolhido com probabilidades iguais entre as cinco faces diferentes do
+resultado imediatamente anterior. As escolhas condicionadas ao resultado
+anterior são independentes do restante do passado. Se o primeiro resultado é
+$1$, mostre que a probabilidade de que o $(n+1)$-ésimo resultado seja $1$ é
+\[
+  \frac16+\frac56\left(-\frac15\right)^n,
+  \qquad n\geqslant0.
+\]
+Sugestão: agrupe os seis resultados em dois estados, ``igual a $1$'' e
+``diferente de $1$'', e verifique que as probabilidades de transição entre
+esses dois estados não dependem de qual face diferente de $1$ foi observada.
+Depois, use a fórmula para potências de uma matriz $2\times2$.
+
+\item\label{prob:urnas-ehrenfest}
+Considere $N$ bolas distinguíveis distribuídas entre duas urnas. A cada passo,
+escolhemos uma bola ao acaso, com probabilidades iguais e independentemente
+das escolhas anteriores, e a transferimos para a outra urna. Seja $X_n$ o
+número de bolas na primeira urna após $n$ transferências. Explique por que
+$\mathbf{X}$ é uma cadeia de Markov e mostre que sua matriz de transição tem
+entradas
+\[
+  p_{k,k-1}=\frac{k}{N}\quad(1\leqslant k\leqslant N),
+  \qquad
+  p_{k,k+1}=\frac{N-k}{N}\quad(0\leqslant k\leqslant N-1),
+\]
+com todas as demais entradas nulas. Para $N=3$, escreva explicitamente as
+matrizes $P$ e $P^2$ e verifique que as linhas de ambas somam $1$.
+
+\item\label{prob:matriz-triangular}
+Considere uma cadeia em $S=\{1,2,3,4\}$ com matriz de transição
+\[
+  P=
+  \begin{pmatrix}
+    \tfrac12 & \tfrac12 & 0 & 0\\
+    0 & \tfrac12 & \tfrac12 & 0\\
+    0 & 0 & \tfrac12 & \tfrac12\\
+    0 & 0 & 0 & 1
+  \end{pmatrix}.
+\]
+Suponha $X_0=1$. Interpretando cada trajetória como uma sequência de
+permanências e avanços de uma unidade, mostre que, para $n\geqslant0$,
+\[
+  p_{11}(n)=2^{-n},\qquad
+  p_{12}(n)=n2^{-n},\qquad
+  p_{13}(n)=\binom{n}{2}2^{-n},
+\]
+e
+\[
+  p_{14}(n)
+  =1-\left(1+n+\binom{n}{2}\right)2^{-n},
+\]
+com a convenção $\binom{n}{2}=0$ quando $n<2$. Conclua que
+$\mathbb{P}(X_n=4)=p_{14}(n)$ para todo $n\geqslant0$.
+Sugestão: para chegar ao estado $j<4$ em $n$ passos, conte os instantes em que
+ocorrem os avanços necessários; depois, use o fato de que a primeira linha de
+$P^n$ soma $1$.
+
+\item\label{prob:dois-estados-periodica}
+Considere a cadeia de dois estados obtida fazendo $\alpha=\beta=1$ na matriz
+do \Cref{ex:dois-estados}, isto é,
+\[
+  P=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Calcule $P^n$, separando os casos em que $n$ é par e ímpar, e mostre que
+$p_{11}(n)$ e $p_{12}(n)$ não convergem. Compare esse comportamento com a
+fórmula obtida no exemplo citado e explique por que a hipótese sobre o módulo
+do segundo autovalor não é satisfeita: aqui,
+$\kappa_2=1-\alpha-\beta=-1$.
+
+\item\label{prob:duplamente-estocastica}
+Uma matriz duplamente estocástica $2\times2$ pode ser escrita na forma
+\[
+  P(a)=
+  \begin{pmatrix}
+    a & 1-a\\
+    1-a & a
+  \end{pmatrix},
+  \qquad 0\leqslant a\leqslant1.
+\]
+Verifique essa parametrização e calcule $P(a)^n$ usando os autovalores
+$1$ e $2a-1$. Mostre que, se $0<a<1$, então
+\[
+  P(a)^n\longrightarrow
+  \begin{pmatrix}
+    \tfrac12 & \tfrac12\\
+    \tfrac12 & \tfrac12
+  \end{pmatrix}.
+\]
+Analise separadamente os casos $a=0$ e $a=1$, decidindo em cada um se a
+sequência de potências converge e determinando o limite quando ele existe.
+
+\item[\starredproblem]\label{prob:passeio-inercia}
+Retome o passeio com inércia do \Cref{ex:persistencia}, no qual
+$S_n=S_0+I_1+\cdots+I_n$ e a direção se mantém com probabilidade $1-\alpha$.
+Escreva as probabilidades de transição do par $(S_n,I_n)$ no espaço de estados
+$\mathbb{Z}\times\{-1,1\}$. Em particular, verifique que, partindo de
+$(i,s)$, os únicos estados alcançáveis em um passo são $(i+s,s)$, com
+probabilidade $1-\alpha$, e $(i-s,-s)$, com probabilidade $\alpha$.
+
+Para exibir numericamente a dependência da direção anterior, suponha agora
+$S_0=0$, $I_1=1$ e $\alpha=\tfrac14$. Calcule
+\[
+  \mathbb{P}(S_4=2\mid S_3=1,S_2=0)
+  \quad\text{e}\quad
+  \mathbb{P}(S_4=2\mid S_3=1,S_2=2),
+\]
+verificando que os eventos condicionantes têm probabilidade positiva e que as
+probabilidades condicionais valem, respectivamente, $\tfrac34$ e $\tfrac14$.
+Conclua por que a posição $S_3$, sem a direção percorrida até esse instante,
+não determina a distribuição condicional de $S_4$.
+
+\item\label{prob:ramificacao-matriz}
+Considere um processo de ramificação cuja prole $\xi$ tem função de
+probabilidade
+\[
+  \mathbb{P}(\xi=k)=p(1-p)^k=pq^k,
+  \qquad k\geqslant0,
+\]
+com $0<p<1$ e $q=1-p$. Trata-se da geométrica deslocada, que conta o número de
+falhas antes do primeiro sucesso. Mostre que as probabilidades de transição da
+cadeia de gerações são $p_{0j}=\mathds{1}_{\{j=0\}}$ e, para $i\geqslant1$,
+\[
+  p_{ij}=\binom{i+j-1}{j}p^i q^j,
+  \qquad j\geqslant0.
+\]
+Usando a composição de funções geradoras do
+\Cref{ex:ramificacao-transicoes}, deduza que
+\[
+  p_{1j}(2)=
+  \begin{cases}
+    \dfrac{p}{1-pq}, & \text{se }j=0,\\[0.3cm]
+    \dfrac{p^2q^{j+1}}{(1-pq)^{j+1}}, & \text{se }j\geqslant1.
+  \end{cases}
+\]
+Sugestão: partindo de um indivíduo, a função geradora do número de integrantes
+da segunda geração é $G(G(s))$, com $G(s)=p/(1-qs)$.
+
+\item\label{prob:markov-estendida}
+Mostre que a propriedade de Markov estendida implica a propriedade de Markov
+enunciada em \eqref{eq:propriedade-markov}. Para $n\geqslant1$, escolha
+\[
+  H=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\},
+  \qquad
+  F=\{X_{n+1}=i_{n+1}\},
+\]
+no \Cref{thm:markov-estendida}, supondo
+$\mathbb{P}(H\cap\{X_n=i_n\})>0$. Identifique cada lado da igualdade obtida e
+explique onde a hipótese de positividade é usada. Observe também que o caso
+$n=0$ é imediato, pois não há coordenadas anteriores a $X_0$ no
+condicionamento.
+\end{enumerate}
+
+%----------------------------------------------------------------------
+% BIBLIOGRAFIA
+%----------------------------------------------------------------------
+\bibliographystyle{plain}
+\bibliography{../arquivos-aux/referencias}
+
+\end{document}
