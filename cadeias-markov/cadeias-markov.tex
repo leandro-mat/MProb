@@ -69,6 +69,7 @@
 %----------------------------------------------------------------------
 \usepackage{tikz}
 \usepackage{pgfplots}
+\usepackage{nicematrix}
 \pgfplotsset{compat=1.17}
 \usetikzlibrary{positioning,calc,fit,backgrounds,nfold,decorations.pathreplacing,calligraphy,tikzmark,patterns,arrows.meta,bending,hobby}
 
@@ -291,20 +292,20 @@ precisa estar contida no estado para que a descrição local funcione.
 
 Antes de escrever a definição, consideremos uma situação cotidiana. Suponha
 que estamos interessados em prever o tempo de amanhã em uma cidade e que o modelo
-disponível diga apenas o seguinte: se hoje faz sol, amanhã faz sol com
-probabilidade alta, fica nublado com probabilidade menor e chove com
-probabilidade pequena; se hoje há nuvens, as três possibilidades ficam mais
-equilibradas; se hoje chove, a chance de continuar chovendo é maior do que a
-de fazer sol. Nesse modelo, a previsão de amanhã depende do tempo de hoje e de
-nada mais. Saber que ontem choveu, que anteontem fez sol ou que a semana
-passada foi inteira de chuva não altera em nada as probabilidades que
-atribuímos ao tempo de amanhã, porque toda a informação considerada relevante
-já está contida no estado de hoje.
+disponível diga apenas o seguinte: se hoje está ensolarado, amanhã continua
+ensolarado com probabilidade alta, fica nublado com probabilidade menor e fica
+chuvoso com probabilidade pequena; se hoje está nublado, as três possibilidades
+ficam mais equilibradas; se hoje está chuvoso, a chance de continuar chuvoso é
+maior do que a de ficar ensolarado. Nesse modelo, a previsão de amanhã depende
+do tempo de hoje e de nada mais. Saber que o clima ontem foi chuvoso, que anteontem foi
+ensolarado ou que a semana passada foi inteira de clima chuvoso não altera em nada as
+probabilidades que atribuímos ao clima de amanhã, porque toda a informação
+considerada relevante já está contida no estado de hoje.
 
 O que acabamos de descrever é uma hipótese de modelagem, e não uma afirmação
 sobre o clima real: em uma previsão meteorológica séria, a pressão atmosférica
-das últimas horas certamente ajuda, e o estado ``sol, nuvem ou chuva'' resume
-mal a situação. O ponto é que, se aceitarmos a hipótese, o histórico completo
+das últimas horas certamente ajuda, e o estado ``ensolarado, nublado ou chuvoso''
+resume mal a situação. O ponto é que, se aceitarmos a hipótese, o histórico completo
 do tempo se torna dispensável para o cálculo das probabilidades futuras. Duas
 cidades com o mesmo tempo hoje têm o mesmo futuro provável, ainda que uma
 tenha vivido uma semana de tempestades e a outra uma semana de céu limpo.
@@ -381,7 +382,7 @@ presente, o futuro passa a ser independente do passado.
     \draw[teal!50, line width=0.6pt, dash pattern=on 1pt off 3pt]
       (xn.north) -- (5.50,1.47);
     \draw[white, line width=5pt] (5.38,1.56) -- (5.62,2.09);
-    \draw[teal!85!black, line width=1.5pt] (5.38,1.56) -- (5.62,2.09);
+    \draw[teal!85!black, line width=1.5pt] (5.5,1.56) -- (5.5,2.09);
     \node[font=\footnotesize\bfseries, text=teal!70!black, anchor=south]
       at (5.50,2.13) {condicionar em $X_n$};
 
@@ -563,30 +564,37 @@ argumento binomial de lá será retomado mais adiante.
 
 \begin{example}[Processo de ramificação]\label{ex:ramificacao-cadeia}
 Seja $S=\{0,1,2,\ldots\}$, em que o estado $i$ representa $i$ indivíduos
-vivos em uma dada geração. Para cada geração $n\geqslant0$, considere variáveis aleatórias
-$\xi^{(n)}_1,\xi^{(n)}_2,\ldots$, independentes e identicamente distribuídas,
-com valores em $S$, e suponha que a família toda seja independente do passado.
-Se $X_n=i$, então
+vivos em uma dada geração, e denote por $Z_n$ o tamanho da $n$-ésima geração.
+Para cada $n\geqslant0$, considere variáveis aleatórias
+$C_{n+1,1},C_{n+1,2},\ldots$, independentes e identicamente distribuídas,
+com valores em $S$ e todas com a mesma distribuição de uma variável típica $C$,
+onde $C_{n+1,k}$ representa o número de filhos do $k$-ésimo indivíduo da geração
+$n$ (nascidos na geração $n+1$), e suponha que todas as variáveis da família
+$(C_{r,k})_{r,k\geqslant1}$ sejam independentes entre si e independentes de
+$Z_0$. Então, para todo $n\geqslant0$,
 \[
-X_{n+1}=\xi^{(n)}_1+\cdots+\xi^{(n)}_i,
+Z_{n+1}=C_{n+1,1}+\cdots+C_{n+1,Z_n},
 \]
+de modo que, se $Z_n=i$, temos $Z_{n+1}=C_{n+1,1}+\cdots+C_{n+1,i}$,
 com a convenção de que a soma vazia, correspondente a $i=0$, vale $0$. Como as
-famílias $\xi^{(n)}$ têm todas a mesma distribuição, a probabilidade de ir de
-$i$ para $j$ não depende de $n$, e
+sequências $(C_{n+1,k})_{k\geqslant1}$ têm todas a mesma distribuição, a
+probabilidade de ir de $i$ para $j$ não depende de $n$, e
 \[
-p_{ij}=\mathbb{P}\bigl(\xi^{(0)}_1+\cdots+\xi^{(0)}_i=j\bigr),
+p_{ij}=\mathbb{P}\bigl(C_{1,1}+\cdots+C_{1,i}=j\bigr),
 \qquad i,j\in S.
 \]
 Em particular, $p_{0j}=\mathds{1}_{\{j=0\}}$.
 
 A propriedade de Markov vale pela mesma razão do exemplo anterior: dado
-$X_n=i$, a geração seguinte é obtida somando $i$ variáveis novas, sorteadas
-depois de conhecido o passado e independentes dele, de modo que a probabilidade
-condicional depende apenas de $i$. A matriz tem infinitas linhas e colunas, e
-uma linha pode ter infinitas entradas não nulas. O caso concreto
-da distribuição geométrica foi tratado nas notas de aula sobre o processo de
-ramificação. Voltaremos a ele quando estudarmos as potências de $P$, porque a
-composição de funções geradoras descreve bem o que ocorre em duas gerações.
+$Z_n=i$, a geração seguinte é obtida somando $i$ variáveis novas
+$C_{n+1,1},\ldots,C_{n+1,i}$, sorteadas depois de conhecido o passado e
+independentes dele, de modo que a probabilidade condicional depende apenas de
+$i$. Assim $(Z_n)_{n\geqslant0}$ é cadeia de Markov homogênea. A matriz tem
+infinitas linhas e colunas, e uma linha pode ter infinitas entradas não nulas.
+O caso concreto da distribuição geométrica foi tratado nas notas de aula sobre
+o processo de ramificação. Voltaremos a ele quando estudarmos as potências de
+$P$, porque a composição de funções geradoras descreve bem o que ocorre em
+duas gerações.
 \end{example}
 
 \begin{example}[Processo de Poisson]\label{ex:poisson-cadeia}
@@ -632,71 +640,91 @@ para descrever fenômenos quanto para construir algoritmos de simulação.
 \end{example}
 
 \begin{example}[Previsão do tempo]\label{ex:clima}
-Retomamos o exemplo do clima mencionado na abertura desta seção, agora com
-números. Seja $S=\{1,2,3\}$, com $1$ para sol, $2$ para nuvem e $3$ para chuva, e suponha que o tempo de amanhã dependa apenas do tempo de hoje,
+Retomamos o exemplo do clima mencionado na abertura desta seção. 
+Seja $S=\{\text{E},\text{N},\text{C}\}$, em que $\text{E}$ 
+representa que o dia está ensolarado, $\text{N}$ nublado e $\text{C}$ 
+chuvoso. Suponha que o tempo de amanhã dependa apenas do tempo de hoje,
 conforme a matriz
 \[
-P=\begin{pmatrix}
-0{,}7 & 0{,}2 & 0{,}1\\
-0{,}3 & 0{,}4 & 0{,}3\\
-0{,}2 & 0{,}3 & 0{,}5
-\end{pmatrix}.
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arraycolsep}{9pt}
+P= \quad \begin{pNiceMatrix}[
+  first-row,
+  first-col,
+  code-for-first-row=\color{blue!80!black},
+  code-for-first-col=\color{blue!80!black}
+]
+  & \text{E} & \text{N} & \text{C}\\
+\text{E}\hspace{6pt} &\, 0{,}7 & 0{,}2 & 0{,}1\, \\
+\text{N}\hspace{6pt} &\, 0{,}3 & 0{,}4 & 0{,}3\, \\
+\text{C}\hspace{6pt} &\, 0{,}2 & 0{,}3 & 0{,}5\,
+\end{pNiceMatrix}.
 \]
-\begin{figure}[htbp]
+Nesta respresentação matricial, por exemplo, o elemento de matriz $P_{CN} = 0{,}3$
+indica a probabilidade de transição de um dia chuvoso(C) para um dia nublado(N). 
+As vezes, é mais fácil representar a matriz de transição pelo grafo de transição associado.
+No caso da matriz $P$ definida acima seu grafo de transição associado é representado
+na figura abaixo.
+
+
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[
     x=1cm, y=1cm,
     >=Stealth,
     font=\small,
-    estado/.style={circle, draw=teal, line width=0.9pt, fill=teal!10,
-      minimum size=1.40cm, inner sep=0pt, font=\footnotesize, text=text},
-    seta/.style={->, black!60, line width=0.55pt, shorten >=2pt, shorten <=2pt},
+    estado/.style={rectangle, rounded corners=5pt, draw=teal, line width=0.9pt,
+      fill=teal!10, minimum width=2.20cm, minimum height=0.82cm,
+      inner xsep=8pt, inner ysep=5pt, font=\footnotesize, text=text},
+    seta/.style={->, black!60, line width=0.55pt, shorten >=2.5pt, shorten <=2.5pt},
     peso/.style={font=\scriptsize, text=text, inner sep=2pt, fill=white},
   ]
-    \node[estado] (sol) at (0,0) {sol};
-    \node[estado] (nuv) at (8.6,0) {nuvem};
-    \node[estado] (chu) at (4.3,3.9) {chuva};
+    \node[estado] (sol) at (0,0) {ensolarado};
+    \node[estado] (nuv) at (8.6,0) {nublado};
+    \node[estado] (chu) at (4.3,3.9) {chuvoso};
 
-    % Transições entre sol e nuvem
-    \draw[seta] (sol) to[bend right=18]
-      node[peso, below=2pt] {$0{,}2$} (nuv);
-    \draw[seta] (nuv) to[bend right=11]
-      node[peso, above=2pt] {$0{,}3$} (sol);
+    % Transições entre ensolarado e nublado
+    \draw[seta] ([yshift=-5pt]sol.east) to[bend right=17]
+      node[peso, below=2pt] {$0{,}2$} ([yshift=-5pt]nuv.west);
+    \draw[seta] ([yshift=5pt]nuv.west) to[bend right=12]
+      node[peso, above=2pt] {$0{,}3$} ([yshift=5pt]sol.east);
 
-    % Transições entre sol e chuva
-    \draw[seta] (sol) to[bend left=22]
-      node[peso, above left=1pt] {$0{,}1$} (chu);
-    \draw[seta] (chu) to[bend left=13]
-      node[peso, below right=1pt] {$0{,}2$} (sol);
+    % Transições entre ensolarado e chuvoso
+    \draw[seta] ([xshift=4pt]sol.north) to[bend left=22]
+      node[peso, above left=1pt] {$0{,}1$} ([xshift=-22pt]chu.south);
+    \draw[seta] ([xshift=-8pt]chu.south) to[bend left=13]
+      node[peso, below right=1pt] {$0{,}2$} ([xshift=22pt]sol.north);
 
-    % Transições entre nuvem e chuva
-    \draw[seta] (chu) to[bend left=22]
-      node[peso, above right=1pt] {$0{,}3$} (nuv);
-    \draw[seta] (nuv) to[bend left=13]
-      node[peso, below left=1pt] {$0{,}3$} (chu);
+    % Transições entre nublado e chuvoso
+    \draw[seta] ([xshift=22pt]chu.south) to[bend left=22]
+      node[peso, above right=1pt] {$0{,}3$} ([xshift=-4pt]nuv.north);
+    \draw[seta] ([xshift=-22pt]nuv.north) to[bend left=13]
+      node[peso, below left=1pt] {$0{,}3$} ([xshift=8pt]chu.south);
 
     % Laços, com o rótulo fora do laço
-    \draw[seta] (sol) .. controls (-1.95,0.80) and (-1.95,-0.80) .. (sol);
-    \node[peso, anchor=east] at (-1.82,0) {$0{,}7$};
-    \draw[seta] (nuv) .. controls (10.55,0.80) and (10.55,-0.80) .. (nuv);
-    \node[peso, anchor=west] at (10.42,0) {$0{,}4$};
-    \draw[seta] (chu) .. controls (3.05,5.35) and (5.55,5.35) .. (chu);
-    \node[peso] at (4.3,5.42) {$0{,}5$};
+    \draw[seta] ([yshift=4pt]sol.west) .. controls (-2.42,0.75) and (-2.42,-0.75) .. ([yshift=-4pt]sol.west);
+    \node[peso, anchor=east] at (-2.28,0) {$0{,}7$};
+    \draw[seta] ([yshift=4pt]nuv.east) .. controls (11.02,0.75) and (11.02,-0.75) .. ([yshift=-4pt]nuv.east);
+    \node[peso, anchor=west] at (10.88,0) {$0{,}4$};
+    \draw[seta] ([xshift=-6pt]chu.north) .. controls (3.45,5.38) and (5.15,5.38) .. ([xshift=6pt]chu.north);
+    \node[peso, anchor=south] at (4.3,5.30) {$0{,}5$};
   \end{tikzpicture}
-  \caption{Diagrama de transição da cadeia do clima com três estados. As setas
+  \caption{O grafo de transição da cadeia do clima com três estados. As setas
     indicam as transições com probabilidade positiva e os laços indicam a
     permanência no mesmo estado. Os valores correspondem às linhas da matriz de
-    transição: a partir de ``sol'', por exemplo, a probabilidade de permanecer
-    em ``sol'' é $0{,}7$ e a de ir para ``chuva'' é $0{,}1$.}
+    transição: a partir de ``ensolarado'', por exemplo, a probabilidade de
+    permanecer em ``ensolarado'' é $0{,}7$ e a de ir para ``chuvoso'' é
+    $0{,}1$.}
   \label{fig:clima}
 \end{figure}
-Lemos as linhas em palavras: se hoje faz sol, amanhã faz sol com probabilidade
-$0{,}7$, fica nublado com probabilidade $0{,}2$ e chove com probabilidade
-$0{,}1$. As outras duas linhas se leem do mesmo modo. Cada linha soma $1$, como
-deve ser, já que amanhã o tempo estará em um dos três estados.
+Lemos as linhas em palavras: se hoje está ensolarado, amanhã continua
+ensolarado com probabilidade $0{,}7$, fica nublado com probabilidade $0{,}2$ e
+fica chuvoso com probabilidade $0{,}1$. As outras duas linhas se leem do mesmo
+modo. Cada linha soma $1$, como deve ser, já que amanhã o tempo estará em um
+dos três estados.
 
-A \Cref{fig:clima} mostra o diagrama de transição dessa cadeia. A leitura do
-diagrama é mais rápida que a da matriz quando há poucos estados, mas a matriz é o
+A \Cref{fig:clima} mostra o grafo de transição dessa cadeia. A leitura do
+grafo é mais rápida que a da matriz quando há poucos estados, mas a matriz é o
 objeto com que vamos operar, porque as transições em vários dias serão obtidas
 por produtos de matrizes. As três linhas de $P$ são distintas, o que reflete a
 dependência da previsão em relação ao tempo de hoje.
@@ -731,7 +759,7 @@ que as potências $P^n$ podem deixar de convergir mesmo com $S$ finito.
 Os exemplos anteriores podem dar a impressão de que qualquer processo com
 evolução local é markoviano. O exemplo a seguir mostra o contrário. Nele, a
 regra de evolução também é local, mas a informação necessária para prever o
-próximo passo não cabe no valor atual.
+próximo passo não está completamente contida no valor atual.
 
 \begin{example}[Passeio com inércia]\label{ex:persistencia}
 Considere variáveis aleatórias $I_1,I_2,\ldots$ com valores em $\{-1,1\}$,
@@ -904,6 +932,28 @@ onde usamos a homogeneidade para escrever
 $\mathbb{P}(X_{n+1}=j\mid X_n=i)=p_{ij}$.
 \end{proof}
 
+\begin{definition}[Matriz estocástica]\label{def:matriz-estocastica}
+Seja $S$ um conjunto enumerável. Uma matriz $P=(p_{ij})_{i,j\in S}$ é chamada
+\emph{estocástica} quando
+\begin{enumerate}[label=(\alph*)]
+  \item $p_{ij}\geqslant0$ para todos $i,j\in S$; e
+  \item $\displaystyle\sum_{j\in S}p_{ij}=1$ para todo $i\in S$,
+\end{enumerate}
+com a soma em (b) entendida como série de termos não negativos quando $S$ é
+infinito. As colunas não têm soma prescrita: a condição (b) incide apenas
+sobre as linhas.
+\end{definition}
+
+A \Cref{prop:matriz-estocastica} diz que a matriz de transição de uma cadeia de
+Markov homogênea é estocástica, e explica as duas exigências: as entradas são
+probabilidades, e a linha $i$ soma $1$ porque, uma vez em $i$, a cadeia está em
+algum estado no passo seguinte. A recíproca, segundo a qual toda matriz
+estocástica acompanhada de uma distribuição inicial é a matriz de transição de
+alguma cadeia, é o que afirma a \Cref{rem:existencia}. Vale registrar que
+alguns textos usam a convenção transposta, com a soma prescrita nas colunas; a
+diferença é apenas de notação, mas convém conferir a convenção antes de
+comparar fórmulas com outras referências.
+
 \begin{remark}[Matrizes infinitas]\label{rem:matrizes-infinitas}
 Quando $S$ é infinito, cada soma de linha em \Cref{prop:matriz-estocastica} é
 uma série de termos não negativos. Não há questão de convergência condicional, e
@@ -955,8 +1005,10 @@ diferença não altera a lei do processo.
 Provamos os dois sentidos separadamente.
 
 \smallskip
-\noindent\textbf{Parte 1 (necessidade).}
-Suponha $\mathbf{X}$ cadeia de Markov homogênea e proceda por indução sobre $n$.
+\noindent\textbf{Parte 1 ($\Longrightarrow$).}
+Suponha $\mathbf{X}$ cadeia de Markov homogênea, 
+com distribuição inicial $\lambda$ e matriz de transição $P$.
+Vamos mostrar a validade de \eqref{eq:distribuicao-conjunta} por indução em $n$. 
 Para $n=0$, a igualdade \eqref{eq:distribuicao-conjunta} se reduz a
 $\mathbb{P}(X_0=i_0)=\lambda_{i_0}$, que é a definição de $\lambda$.
 
@@ -966,12 +1018,12 @@ $\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1})=0$, os dois lados de
 direito, pela hipótese de indução. No caso em que o prefixo tem probabilidade
 positiva, a condicional está bem definida e a regra do produto dá
 \begin{align*}
-    \mathbb{P}(X_0=i_0,\ldots,X_n=i_n)
-  &=\mathbb{P}(X_n=i_n\mid X_0=i_0,\ldots,X_{n-1}=i_{n-1})\notag
-  \\
-  &\qquad\times\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1})
-  \\[0.3cm]
-  &=p_{i_{n-1}i_n}\;\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-2}i_{n-1}} ,
+\mathbb{P}(X_0=i_0,\ldots,&X_n=i_n)
+\\[0.1cm]
+&=\mathbb{P}(X_n=i_n\mid X_0=i_0,\ldots,X_{n-1}=i_{n-1})\notag
+\cdot\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1})
+\\[0.3cm]
+&=p_{i_{n-1}i_n}\;\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-2}i_{n-1}} ,
 \end{align*}
 onde usamos a propriedade de Markov para substituir a primeira probabilidade
 condicional por $\mathbb{P}(X_n=i_n\mid X_{n-1}=i_{n-1})=p_{i_{n-1}i_n}$ e a
@@ -979,7 +1031,7 @@ hipótese de indução para o segundo fator. O resultado é
 \eqref{eq:distribuicao-conjunta} com $n$, o que encerra a indução.
 
 \smallskip
-\noindent\textbf{Parte 2 (suficiência).}
+\noindent\textbf{Parte 2 ($\Longleftarrow$).}
 Suponha agora que \eqref{eq:distribuicao-conjunta} vale para todo $n$. Tomando
 $n=0$ e somando sobre $i_0\in S$, obtemos $\sum_{i_0}\lambda_{i_0}=1$; logo
 $\lambda$ é uma distribuição sobre $S$ e a distribuição inicial é $\lambda$.
@@ -987,7 +1039,8 @@ $\lambda$ é uma distribuição sobre $S$ e a distribuição inicial é $\lambda
 Sejam $n\geqslant0$ e $i_0,\ldots,i_{n+1}\in S$ com
 $\mathbb{P}(X_0=i_0,\ldots,X_n=i_n)>0$. A regra do produto, aplicada ao evento
 condicionante e ao evento completo, dá
-\begin{align*}
+\begin{equation}\label{eq:condicional-historia}
+\begin{aligned}
   \mathbb{P}(X_{n+1}=i_{n+1}\mid X_0=i_0,\ldots,X_n=i_n)
   &=\frac{\mathbb{P}(X_0=i_0,\ldots,X_{n+1}=i_{n+1})}
           {\mathbb{P}(X_0=i_0,\ldots,X_n=i_n)}
@@ -995,26 +1048,78 @@ condicionante e ao evento completo, dá
   &=\frac{\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i_n}p_{i_ni_{n+1}}}
           {\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i_n}}
   =p_{i_ni_{n+1}} ,
-\end{align*}
+\end{aligned}
+\end{equation}
 onde aplicamos \eqref{eq:distribuicao-conjunta} ao numerador, com $n+1$, e ao
 denominador, com $n$. O cancelamento é legítimo porque a positividade do
 denominador garante que cada um de seus fatores é positivo, em particular
 $\lambda_{i_0}>0$ e $p_{i_{k-1}i_k}>0$ para $k=1,\ldots,n$. O lado direito não depende de $i_0,\ldots,i_{n-1}$ nem de $n$, apenas de $i_n$
 e $i_{n+1}$.
 
-Falta passar da condicional dada a história completa para a condicional dada
-apenas $X_n$. Suponha $\mathbb{P}(X_n=i)>0$ e particione $\{X_n=i\}$ pelas
-histórias $(i_0,\ldots,i_{n-1})$ de probabilidade positiva. Em cada uma delas a
-igualdade acima dá $\mathbb{P}(X_{n+1}=j\mid X_0=i_0,\ldots,X_n=i)=p_{ij}$.
-Somando sobre as histórias com o Teorema da Partição,
+Falta verificar que a probabilidade condicional dada apenas $X_n$ também vale
+$p_{ij}$, de modo que o lado direito de \eqref{eq:propriedade-markov} coincida
+com o valor obtido em \eqref{eq:condicional-historia}. Fixemos $n\geqslant0$ e
+$i,j\in S$ com $\mathbb{P}(X_n=i)>0$. Para $n=0$, não há passado anterior a
+$X_0$, e \eqref{eq:condicional-historia} já fornece diretamente
+$\mathbb{P}(X_1=j\mid X_0=i)=p_{ij}$.
+
+Suponha então $n\geqslant1$. Pela definição de probabilidade condicional,
 \[
   \mathbb{P}(X_{n+1}=j\mid X_n=i)
-  =\sum_{i_0,\ldots,i_{n-1}}p_{ij}\,
-   \mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1}\mid X_n=i)
-  =p_{ij}.
+  =\frac{\mathbb{P}(X_n=i,\,X_{n+1}=j)}{\mathbb{P}(X_n=i)}.
 \]
-Logo a propriedade de Markov vale e a cadeia é homogênea, com transições dadas
-por $P$ nos estados visitados.
+Como a hipótese \eqref{eq:distribuicao-conjunta} fornece a probabilidade de
+trajetórias completas desde o instante $0$, decompomos o evento do numerador de
+acordo com todos os possíveis valores do passado $(X_0,\ldots,X_{n-1})$:
+\[
+  \{X_n=i,\,X_{n+1}=j\}
+  =\bigcup_{i_0,\ldots,i_{n-1}\in S}
+   \{X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i,\,X_{n+1}=j\}.
+\]
+Esses eventos são dois a dois disjuntos e a união é enumerável (pois $S$, e
+portanto $S^n$, é enumerável). Aplicando a aditividade enumerável e a hipótese
+\eqref{eq:distribuicao-conjunta}, obtemos
+\begin{align*}
+  \mathbb{P}(X_n=i,\,X_{n+1}=j)
+  &=\sum_{i_0,\ldots,i_{n-1}\in S}
+    \mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i,\,X_{n+1}=j)
+  \\[0.3cm]
+  &=\sum_{i_0,\ldots,i_{n-1}\in S}
+    \lambda_{i_0}\,p_{i_0i_1}\cdots p_{i_{n-1}i}\,p_{ij}
+  \\[0.3cm]
+  &=p_{ij}\sum_{i_0,\ldots,i_{n-1}\in S}
+    \lambda_{i_0}\,p_{i_0i_1}\cdots p_{i_{n-1}i}
+  \\[0.3cm]
+  &=p_{ij}\sum_{i_0,\ldots,i_{n-1}\in S}
+    \mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i)
+  \\[0.3cm]
+  &=p_{ij}\,\mathbb{P}(X_n=i),
+\end{align*}
+onde, na segunda igualdade, usamos \eqref{eq:distribuicao-conjunta} no instante
+$n+1$; na terceira, colocamos $p_{ij}$ em evidência, pois esse fator não depende
+dos índices $i_0,\ldots,i_{n-1}$; na quarta, reescrevemos cada parcela com
+\eqref{eq:distribuicao-conjunta} no instante $n$; e, na última, somamos sobre
+todos os passados possíveis, que formam uma partição de $\{X_n=i\}$. Dividindo
+ambos os lados por $\mathbb{P}(X_n=i)>0$, concluímos que
+\begin{equation}\label{eq:condicional-presente}
+  \mathbb{P}(X_{n+1}=j\mid X_n=i)
+  =\frac{\mathbb{P}(X_n=i,\,X_{n+1}=j)}{\mathbb{P}(X_n=i)}
+  =\frac{p_{ij}\,\mathbb{P}(X_n=i)}{\mathbb{P}(X_n=i)}
+  =p_{ij}.
+\end{equation}
+
+Combinando \eqref{eq:condicional-historia} (com $i_n=i$ e $i_{n+1}=j$) e
+\eqref{eq:condicional-presente}, para toda história $(i_0,\ldots,i_{n-1},i)$
+com $\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i)>0$ (o que em particular
+garante $\mathbb{P}(X_n=i)>0$) e todo $j\in S$, temos
+\[
+  \mathbb{P}(X_{n+1}=j\mid X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i)
+  =p_{ij}
+  =\mathbb{P}(X_{n+1}=j\mid X_n=i).
+\]
+Logo a propriedade de Markov \eqref{eq:propriedade-markov} vale e, como $p_{ij}$
+não depende de $n$, a cadeia é homogênea, com probabilidades de transição dadas
+por $P$ nos estados visitados com probabilidade positiva.
 \end{proof}
 
 Passamos agora a uma forma da propriedade de Markov que condiciona em um estado
@@ -1036,77 +1141,225 @@ $\mathbb{P}(\{X_n=i\}\cap H)>0$. Então
 \end{theorem}
 
 \begin{proof}
-Se $n=0$, o evento $H$ é determinado pela família vazia de variáveis, de modo que
-$H=\varnothing$ ou $H=\Omega$. No primeiro caso a hipótese falha e não há nada a
-provar; no segundo, a igualdade \eqref{eq:markov-estendida} é trivial. Suponhamos
-$n\geqslant1$.
+Se $n=0$, não há variáveis anteriores a $X_0$: o evento $H$ é determinado pela
+família vazia, de modo que $H=\varnothing$ ou $H=\Omega$. No primeiro caso,
+$\mathbb{P}(\{X_0=i\}\cap\varnothing)=0$, contrariando a hipótese
+$\mathbb{P}(\{X_0=i\}\cap H)>0$. No segundo caso, $\{X_0=i\}\cap\Omega=\{X_0=i\}$
+e a igualdade \eqref{eq:markov-estendida} é imediata.
 
-Começamos pelo caso em que $H$ e $F$ são cilindros, isto é,
-$H=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$ e
-$F=\{X_{n+1}=j_1,\ldots,X_{n+k}=j_k\}$, com $k\geqslant1$ e estados em $S$. A
-hipótese garante que $\{X_n=i\}\cap H$ tem probabilidade positiva, e em
-particular todos os fatores do denominador são positivos; os fatores do futuro
-podem ser nulos, e nesse caso os dois membros de \eqref{eq:markov-estendida} se
-anulam.
+Suponha agora $n\geqslant1$. Como $\{X_n=i\}\cap H\subseteq\{X_n=i\}$, a
+hipótese $\mathbb{P}(\{X_n=i\}\cap H)>0$ implica $\mathbb{P}(X_n=i)>0$, de modo
+que ambos os lados de \eqref{eq:markov-estendida} estão bem definidos.
 
-O numerador da probabilidade condicional em \eqref{eq:markov-estendida} é a
-probabilidade de uma trajetória finita, que calculamos com
-\eqref{eq:distribuicao-conjunta}:
+Antes de iniciar os cálculos, vejamos a estratégia da demonstração. Nossa
+ferramenta de cálculo é a fórmula \eqref{eq:distribuicao-conjunta} do
+\Cref{thm:distribuicao-conjunta}, que se aplica diretamente apenas a eventos que
+especificam uma trajetória completa, isto é, um único valor para cada coordenada
+(eventos chamados de \emph{cilindros}). Por outro lado, qualquer evento
+determinado por um número finito de coordenadas pode ser escrito como união
+enumerável e disjunta de cilindros. Seguindo a ideia de provar primeiro um caso
+particular e depois reduzir o caso geral a ele, dividimos a demonstração em três
+etapas:
+\begin{enumerate}[label=\arabic*.]
+  \item provamos \eqref{eq:markov-estendida} quando tanto $H$ quanto $F$ são
+        cilindros, onde \eqref{eq:distribuicao-conjunta} se aplica diretamente;
+  \item mantemos $H$ como um cilindro e estendemos a igualdade a qualquer evento
+        futuro $F$ determinado por $X_{n+1},\ldots,X_{n+k}$;
+  \item mantemos $F$ geral e estendemos a igualdade a qualquer evento passado
+        $H$ determinado por $X_0,\ldots,X_{n-1}$.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{Etapa 1 ($H$ e $F$ cilindros).}
+Suponha que $H=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$ e
+$F=\{X_{n+1}=j_1,\ldots,X_{n+k}=j_k\}$, com $i_0,\ldots,i_{n-1},j_1,\ldots,j_k\in S$
+e $\mathbb{P}(\{X_n=i\}\cap H)>0$. O ponto-chave é que, aplicada à trajetória
+completa $F\cap\{X_n=i\}\cap H$, a fórmula \eqref{eq:distribuicao-conjunta} se
+fatora no produto de um bloco do passado por um bloco do futuro, ligados apenas
+pelo estado presente $i$:
 \[
 \begin{aligned}
   \mathbb{P}\bigl(F\cap\{X_n=i\}\cap H\bigr)
-  &=\mathbb{P}\bigl(X_0=i_0,\ldots,X_{n-1}=i_{n-1},X_n=i,
+  &=\mathbb{P}\bigl(X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i,\,
       X_{n+1}=j_1,\ldots,X_{n+k}=j_k\bigr)
   \\[0.2cm]
-  &=\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}\,
-    p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}.
+  &=\bigl(\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}\bigr)
+    \bigl(p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}\bigr).
 \end{aligned}
 \]
-O denominador é a probabilidade da mesma trajetória truncada em $n$,
-$\mathbb{P}(\{X_n=i\}\cap H)=\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}$.
-Dividindo, todos os fatores do passado se cancelam e sobra
+Pela mesma fórmula \eqref{eq:distribuicao-conjunta} no instante $n$, o bloco do
+passado é precisamente o denominador da probabilidade condicional em
+\eqref{eq:markov-estendida}:
 \[
-  \mathbb{P}\bigl(F\mid X_n=i,H\bigr)
-  =p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}.
+  \mathbb{P}\bigl(\{X_n=i\}\cap H\bigr)
+  =\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i)
+  =\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}>0.
 \]
-Falta identificar esse valor com $\mathbb{P}(F\mid X_n=i)$. Para isso somamos
-sobre as configurações possíveis do passado, com o Teorema da Partição:
+Dividindo a primeira expressão pela segunda, todo o bloco do passado se cancela
+(o cancelamento é legítimo porque o denominador é positivo, independentemente de
+algum fator do bloco do futuro ser nulo), e obtemos
+\begin{equation}\label{eq:markov-est-cilindro-H}
+  \mathbb{P}(F\mid X_n=i,\,H)
+  =\frac{\mathbb{P}\bigl(F\cap\{X_n=i\}\cap H\bigr)}
+        {\mathbb{P}\bigl(\{X_n=i\}\cap H\bigr)}
+  =p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}.
+\end{equation}
+
+Falta mostrar que o lado direito de \eqref{eq:markov-estendida}, isto é,
+$\mathbb{P}(F\mid X_n=i)$, produz o mesmo bloco do futuro. Assim como na
+demonstração do \Cref{thm:distribuicao-conjunta}, o evento $\{X_n=i\}\cap F$ não
+especifica as coordenadas anteriores ao instante $n$, de modo que não podemos
+aplicar \eqref{eq:distribuicao-conjunta} diretamente a ele. Para contornar isso,
+decompomos $\{X_n=i\}\cap F$ segundo todos os passados possíveis
+$(X_0,\ldots,X_{n-1})=(u_0,\ldots,u_{n-1})$:
+\[
+  \{X_n=i\}\cap F
+  =\bigcup_{u_0,\ldots,u_{n-1}\in S}
+   \{X_0=u_0,\ldots,X_{n-1}=u_{n-1},\,X_n=i,\,
+     X_{n+1}=j_1,\ldots,X_{n+k}=j_k\}.
+\]
+Esses eventos são dois a dois disjuntos e a união é enumerável (pois $S^n$ é
+enumerável). Aplicando a aditividade enumerável e a fórmula
+\eqref{eq:distribuicao-conjunta}, obtemos
 \begin{align*}
-  \mathbb{P}\bigl(\{X_n=i\}\cap F\bigr)
-  &=\sum_{i_0,\ldots,i_{n-1}\in S}
-    \mathbb{P}(X_0=i_0,\ldots,X_n=i,X_{n+1}=j_1,\ldots,X_{n+k}=j_k)
+  \MoveEqLeft[2] \mathbb{P}\bigl(\{X_n=i\}\cap F\bigr)
+  \\[0.15cm]
+  &=\sum_{u_0,\ldots,u_{n-1}\in S}
+    \mathbb{P}(X_0=u_0,\ldots,X_{n-1}=u_{n-1},\,X_n=i,\,
+      X_{n+1}=j_1,\ldots,X_{n+k}=j_k)
+  \\[0.3cm]
+  &=\sum_{u_0,\ldots,u_{n-1}\in S}
+    \lambda_{u_0}p_{u_0u_1}\cdots p_{u_{n-1}i}\,
+    p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}
   \\[0.3cm]
   &=p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}
-    \sum_{i_0,\ldots,i_{n-1}\in S}
-    \lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}
+    \sum_{u_0,\ldots,u_{n-1}\in S}
+    \lambda_{u_0}p_{u_0u_1}\cdots p_{u_{n-1}i}
   \\[0.3cm]
-  &=\mathbb{P}(X_n=i)\,p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k},
+  &=p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}
+    \sum_{u_0,\ldots,u_{n-1}\in S}
+    \mathbb{P}(X_0=u_0,\ldots,X_{n-1}=u_{n-1},\,X_n=i)
+  \\[0.3cm]
+  &=p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}\,\mathbb{P}(X_n=i),
 \end{align*}
-pois o fator do futuro não depende dos índices do somatório, os termos são não
-negativos e a soma restante é $\mathbb{P}(X_n=i)$, pelo Teorema da Partição. Logo
-$\mathbb{P}(F\mid X_n=i)=p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}$, o valor obtido
-acima, e isso prova \eqref{eq:markov-estendida} para cilindros.
+onde, na segunda igualdade, usamos \eqref{eq:distribuicao-conjunta} no instante
+$n+k$; na terceira, colocamos o bloco do futuro em evidência, pois ele não
+depende dos índices $u_0,\ldots,u_{n-1}$ (e todos os termos são não negativos);
+na quarta, reescrevemos cada parcela com \eqref{eq:distribuicao-conjunta} no
+instante $n$; e, na última, somamos sobre todos os passados possíveis, que
+formam uma partição de $\{X_n=i\}$. Dividindo ambos os lados por
+$\mathbb{P}(X_n=i)>0$, encontramos
+\begin{equation}\label{eq:markov-est-cilindro-presente}
+  \mathbb{P}(F\mid X_n=i)
+  =\frac{\mathbb{P}\bigl(\{X_n=i\}\cap F\bigr)}{\mathbb{P}(X_n=i)}
+  =p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}.
+\end{equation}
+Comparando \eqref{eq:markov-est-cilindro-H} e
+\eqref{eq:markov-est-cilindro-presente}, concluímos que
+\eqref{eq:markov-estendida} vale quando $H$ e $F$ são cilindros.
 
-Para eventos determinados por um número finito de coordenadas, a extensão é por
-aditividade enumerável, aplicada duas vezes. Primeiro em $F$: com $H$ e
-$\{X_n=i\}$ fixos, a probabilidade condicional é uma medida de probabilidade, de
-modo que a igualdade, válida para cada cilindro que compõe $F$, vale para a união
-enumerável. Depois em $H$: como a probabilidade condicional não é aditiva no
-evento condicionante, somamos as probabilidades conjuntas. Se
-$H=\bigsqcup_r H_r$ é a decomposição de $H$ em cilindros, então
+\smallskip
+\noindent\textbf{Etapa 2 ($H$ cilindro, $F$ geral).}
+Mantemos $H=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$ com
+$\mathbb{P}(\{X_n=i\}\cap H)>0$, e consideramos agora um evento qualquer $F$
+determinado por $X_{n+1},\ldots,X_{n+k}$. Dizer que $F$ é determinado por essas
+$k$ variáveis significa que existe um subconjunto $B\subseteq S^k$ tal que
+$F=\{(X_{n+1},\ldots,X_{n+k})\in B\}$. Escrevendo
+$F_{\mathbf{j}}=\{X_{n+1}=j_1,\ldots,X_{n+k}=j_k\}$ para cada
+$\mathbf{j}=(j_1,\ldots,j_k)\in B$, decompomos $F$ em cilindros futuros:
 \[
-  \mathbb{P}(F\cap\{X_n=i\}\cap H)
-  =\sum_r\mathbb{P}(F\cap\{X_n=i\}\cap H_r),
+  F=\bigcup_{\mathbf{j}\in B} F_{\mathbf{j}},
 \]
-e o mesmo vale com $F$ substituído por $\Omega$. Para cada $r$, a igualdade já
-provada dá
+onde os eventos $F_{\mathbf{j}}$ são dois a dois disjuntos e a união é no máximo
+enumerável (pois $B\subseteq S^k$ e $S^k$ é enumerável).
+
+Nesta etapa a extensão é direta porque $F$ aparece à esquerda da barra de
+condicionamento: com $\{X_n=i\}\cap H$ e $\{X_n=i\}$ fixos (e de probabilidade
+positiva), tanto $\mathbb{P}(\,\cdot\mid X_n=i,\,H)$ quanto
+$\mathbb{P}(\,\cdot\mid X_n=i)$ são medidas de probabilidade e, portanto,
+satisfazem a aditividade enumerável. Aplicando a Etapa~1 a cada cilindro
+$F_{\mathbf{j}}$, temos
+\begin{align*}
+  \mathbb{P}(F\mid X_n=i,\,H)
+  &=\mathbb{P}\Bigl(\bigcup_{\mathbf{j}\in B}F_{\mathbf{j}}\;\Big|\;
+      X_n=i,\,H\Bigr)
+   =\sum_{\mathbf{j}\in B}\mathbb{P}(F_{\mathbf{j}}\mid X_n=i,\,H)
+  \\[0.3cm]
+  &=\sum_{\mathbf{j}\in B}\mathbb{P}(F_{\mathbf{j}}\mid X_n=i)
+   =\mathbb{P}\Bigl(\bigcup_{\mathbf{j}\in B}F_{\mathbf{j}}\;\Big|\;
+      X_n=i\Bigr)
+   =\mathbb{P}(F\mid X_n=i),
+\end{align*}
+o que estabelece \eqref{eq:markov-estendida} para todo evento futuro $F$ quando
+$H$ é um cilindro.
+
+\smallskip
+\noindent\textbf{Etapa 3 ($H$ e $F$ gerais).}
+Seja agora $H$ um evento qualquer determinado por $X_0,\ldots,X_{n-1}$, com
+$\mathbb{P}(\{X_n=i\}\cap H)>0$. De modo análogo à Etapa~2, existe um
+subconjunto $A\subseteq S^n$ tal que $H=\{(X_0,\ldots,X_{n-1})\in A\}$, e
+escrevendo $H_{\mathbf{i}}=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$ para cada
+$\mathbf{i}=(i_0,\ldots,i_{n-1})\in A$, obtemos a decomposição em cilindros
+passados
 \[
-  \mathbb{P}(F\cap\{X_n=i\}\cap H_r)
-  =\mathbb{P}(F\mid X_n=i)\,\mathbb{P}(\{X_n=i\}\cap H_r);
+  H=\bigcup_{\mathbf{i}\in A} H_{\mathbf{i}},
 \]
-somando sobre $r$ e dividindo por $\mathbb{P}(\{X_n=i\}\cap H)$, obtemos
-\eqref{eq:markov-estendida}.
+união no máximo enumerável de eventos dois a dois disjuntos.
+
+Aqui não podemos simplesmente repetir o argumento da Etapa~2 somando
+$\mathbb{P}(F\mid X_n=i,\,H_{\mathbf{i}})$ sobre $\mathbf{i}\in A$: o evento $H$
+está no \emph{condicionante}, e a probabilidade condicional não é aditiva no
+evento condicionante (somar quantidades todas iguais a $\mathbb{P}(F\mid X_n=i)$
+multiplicaria o valor pelo número de parcelas). Para recuperar a aditividade,
+eliminamos o denominador $\mathbb{P}(\{X_n=i\}\cap H)$ e reescrevemos o objetivo
+\eqref{eq:markov-estendida} em forma multiplicativa: basta provar que
+\[
+  \mathbb{P}\bigl(F\cap\{X_n=i\}\cap H\bigr)
+  =\mathbb{P}(F\mid X_n=i)\,\mathbb{P}\bigl(\{X_n=i\}\cap H\bigr),
+\]
+pois nessa forma $H$ aparece dentro de probabilidades usuais, que são
+enumeravelmente aditivas.
+
+Verificamos primeiro essa forma multiplicativa para cada cilindro
+$H_{\mathbf{i}}$ com $\mathbf{i}\in A$:
+\begin{equation}\label{eq:markov-est-prod-cilindro}
+  \mathbb{P}\bigl(F\cap\{X_n=i\}\cap H_{\mathbf{i}}\bigr)
+  =\mathbb{P}(F\mid X_n=i)\,\mathbb{P}\bigl(\{X_n=i\}\cap H_{\mathbf{i}}\bigr).
+\end{equation}
+De fato, se $\mathbb{P}(\{X_n=i\}\cap H_{\mathbf{i}})>0$, a Etapa~2 fornece
+$\mathbb{P}(F\mid X_n=i,\,H_{\mathbf{i}})=\mathbb{P}(F\mid X_n=i)$, e
+multiplicar ambos os lados por $\mathbb{P}(\{X_n=i\}\cap H_{\mathbf{i}})$ dá
+\eqref{eq:markov-est-prod-cilindro}. Se
+$\mathbb{P}(\{X_n=i\}\cap H_{\mathbf{i}})=0$, ambos os lados de
+\eqref{eq:markov-est-prod-cilindro} se anulam (o esquerdo, por monotonicidade,
+pois $F\cap\{X_n=i\}\cap H_{\mathbf{i}}\subseteq\{X_n=i\}\cap H_{\mathbf{i}}$).
+
+Como os eventos $F\cap\{X_n=i\}\cap H_{\mathbf{i}}$ ($\mathbf{i}\in A$) são dois
+a dois disjuntos e têm união $F\cap\{X_n=i\}\cap H$, a aditividade enumerável e
+\eqref{eq:markov-est-prod-cilindro} dão
+\begin{align*}
+  \mathbb{P}\bigl(F\cap\{X_n=i\}\cap H\bigr)
+  &=\sum_{\mathbf{i}\in A}
+    \mathbb{P}\bigl(F\cap\{X_n=i\}\cap H_{\mathbf{i}}\bigr)
+  \\[0.3cm]
+  &=\sum_{\mathbf{i}\in A}
+    \mathbb{P}(F\mid X_n=i)\,\mathbb{P}\bigl(\{X_n=i\}\cap H_{\mathbf{i}}\bigr)
+  \\[0.3cm]
+  &=\mathbb{P}(F\mid X_n=i)
+    \sum_{\mathbf{i}\in A}\mathbb{P}\bigl(\{X_n=i\}\cap H_{\mathbf{i}}\bigr)
+  \\[0.3cm]
+  &=\mathbb{P}(F\mid X_n=i)\,\mathbb{P}\bigl(\{X_n=i\}\cap H\bigr),
+\end{align*}
+onde, na terceira igualdade, colocamos em evidência o fator
+$\mathbb{P}(F\mid X_n=i)$, que não depende de $\mathbf{i}$ (e todos os termos
+são não negativos), e, na última, aplicamos novamente a aditividade enumerável à
+união disjunta $\{X_n=i\}\cap H=\bigcup_{\mathbf{i}\in A}(\{X_n=i\}\cap H_{\mathbf{i}})$.
+Dividindo ambos os lados por $\mathbb{P}(\{X_n=i\}\cap H)>0$, obtemos
+\eqref{eq:markov-estendida} e concluímos a demonstração.
 \end{proof}
+
+
+\bigskip 
 
 Se $F$ depende de infinitas coordenadas, a igualdade ainda vale para eventos da
 forma $F=\bigcap_{r\geqslant1}\{X_{n+r}\in A_r\}$. As versões truncadas
@@ -1122,8 +1375,12 @@ qualquer informação sobre como a cadeia chegou a $i$, e ainda assim, ao
 condicionar em $X_n=i$, essa informação deixa de pesar. É isso que permitirá condicionar no estado presente e esquecer como a cadeia
 chegou ali.
 
+
+\bigskip 
 Os exercícios a seguir pedem o reconhecimento de cadeias de Markov em situações
 concretas e o uso da matriz de transição e das distribuições conjuntas.
+
+\bigskip 
 
 \begin{exercise}\label{exercise:maximo-dado}
 Um dado honesto é lançado repetidamente e $X_n=\max\{R_1,\ldots,R_n\}$ denota o
@@ -1329,11 +1586,11 @@ finito resolvido por indução.
 
 \begin{example}[Transições do passeio aleatório]\label{ex:passeio-transicoes}
 Retomamos o passeio de \Cref{ex:passeio-cadeia}, com $S=\mathbb{Z}$,
-$\mathbb{P}(\xi=1)=p$ e $\mathbb{P}(\xi=-1)=q=1-p$. Como a lei dos incrementos
+$\mathbb{P}(X_1=1)=p$ e $\mathbb{P}(X_1=-1)=q=1-p$. Como a lei dos incrementos
 não distingue pontos de partida, as transições dependem apenas da distância. Para
 um passeio iniciado em $0$,
 \[
-p_{0,j-i}(n)=\mathbb{P}(X_n=j-i\mid X_0=0),
+p_{0,j-i}(n)=\mathbb{P}(S_n=j-i\mid S_0=0),
 \]
 e a mesma probabilidade vale para um passeio iniciado em $i$, isto é,
 $p_{ij}(n)=p_{0,j-i}(n)$.
@@ -1383,9 +1640,10 @@ $\tfrac1{16}+\tfrac14+\tfrac1{16}=\tfrac6{16}$.
 
 \begin{example}[Transições em dois passos na ramificação]\label{ex:ramificacao-transicoes}
 Retomamos o processo de \Cref{ex:ramificacao-cadeia}, com
-$S=\{0,1,2,\ldots\}$ e $p_{ij}=\mathbb{P}(\xi_1+\cdots+\xi_i=j)$, em que os
-$\xi_u$ são independentes, identicamente distribuídas e independentes do passado.
-Seja $G(s)=\mathbb{E}[s^{\xi}]$ e $[s^j]H(s)$ o coeficiente de $s^j$ em $H$.
+$S=\{0,1,2,\ldots\}$ e $p_{ij}=\mathbb{P}(C_{1,1}+\cdots+C_{1,i}=j)$, em que as
+variáveis $C_{1,u}$ são independentes, identicamente distribuídas (com a mesma
+distribuição de $C$) e independentes de $Z_0$.
+Seja $G(s)=\mathbb{E}[s^{C}]$ e $[s^j]H(s)$ o coeficiente de $s^j$ em $H$.
 
 Por \eqref{eq:chapman-kolmogorov}, $p_{ij}(2)=\sum_k p_{ik}p_{kj}$. Multiplicando
 por $s^j$, somando em $j$ e trocando a ordem das somas, o que é lícito porque os
@@ -1395,9 +1653,9 @@ termos são não negativos,
 =\sum_{k\geqslant0}p_{ik}\sum_{j\geqslant0}p_{kj}\,s^j
 =\sum_{k\geqslant0}p_{ik}\,G(s)^k.
 \]
-O último membro é a função geradora de $X_1$ condicionada a $X_0=i$, avaliada no
-ponto $G(s)$ em vez de $s$. Como $X_1$ é soma de $i$ cópias independentes de
-$\xi$, essa função geradora é $G(\cdot)^i$, donde
+O último membro é a função geradora de $Z_1$ condicionada a $Z_0=i$, avaliada no
+ponto $G(s)$ em vez de $s$. Como $Z_1$ é soma de $i$ cópias independentes de
+$C$, essa função geradora é $G(\cdot)^i$, donde
 \[
 p_{ij}(2)=[s^j]\,G\bigl(G(s)\bigr)^i.
 \]
@@ -1513,7 +1771,7 @@ com os respectivos pesos.
     \draw[seta] (n2) .. controls (5.65,0.85) and (5.65,-0.85) .. (n2);
     \node[font=\small] at (5.98,0) {$1-\beta$};
   \end{tikzpicture}
-  \caption{Diagrama de transição da cadeia de dois estados. Os laços
+  \caption{Grafo de transição da cadeia de dois estados. Os laços
     correspondem às probabilidades $1-\alpha$ e $1-\beta$ de permanecer no
     estado, e as setas cruzadas, às probabilidades $\alpha$ e $\beta$ de trocar
     de estado.}
@@ -1992,10 +2250,10 @@ Conclua por que a posição $S_3$, sem a direção percorrida até esse instante
 não determina a distribuição condicional de $S_4$.
 
 \item\label{prob:ramificacao-matriz}
-Considere um processo de ramificação cuja prole $\xi$ tem função de
+Considere um processo de ramificação cuja prole $C$ tem função de
 probabilidade
 \[
-  \mathbb{P}(\xi=k)=p(1-p)^k=pq^k,
+  \mathbb{P}(C=k)=p(1-p)^k=pq^k,
   \qquad k\geqslant0,
 \]
 com $0<p<1$ e $q=1-p$. Trata-se da geométrica deslocada, que conta o número de
