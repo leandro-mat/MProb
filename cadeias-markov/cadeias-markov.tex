@@ -290,7 +290,7 @@ precisa estar contida no estado para que a descrição local funcione.
 \subsection{O Presente como Única Informação Relevante}\label{subsec:presente}
 
 Antes de escrever a definição, consideremos uma situação cotidiana. Suponha
-que queiramos prever o tempo de amanhã em uma cidade e que o modelo
+que estamos interessados em prever o tempo de amanhã em uma cidade e que o modelo
 disponível diga apenas o seguinte: se hoje faz sol, amanhã faz sol com
 probabilidade alta, fica nublado com probabilidade menor e chove com
 probabilidade pequena; se hoje há nuvens, as três possibilidades ficam mais
@@ -340,43 +340,56 @@ presente, o futuro passa a ser independente do passado.
     x=1cm, y=1cm,
     >=Stealth,
     font=\small,
-    estado/.style={circle, draw=black!50, line width=0.6pt, fill=white,
-      minimum size=0.66cm, inner sep=0pt, font=\scriptsize},
-    presente/.style={circle, draw=teal, line width=1.15pt, fill=teal!16,
-      minimum size=0.82cm, inner sep=0pt, font=\scriptsize, text=text},
+    bloco/.style={draw=border, line width=0.6pt, rounded corners=7pt},
+    estado/.style={circle, draw=black!42, line width=0.65pt, fill=white,
+      minimum size=0.88cm, inner sep=0pt, font=\scriptsize, text=text},
+    presente/.style={circle, draw=teal!90!black, line width=1.1pt,
+      fill=teal!14, minimum size=1.08cm, inner sep=0pt,
+      font=\small\bfseries, text=teal!55!black},
+    transicao/.style={->, black!48, line width=0.65pt,
+      shorten >=2.5pt, shorten <=2.5pt},
+    etiqueta/.style={font=\scriptsize\bfseries, text=muted},
   ]
-    % Estados
+    % Blocos que organizam as três regiões temporais
+    \draw[bloco, fill=black!2] (-0.60,-0.92) rectangle (3.90,0.78);
+    \draw[bloco, fill=teal!6, draw=teal!28] (4.55,-0.92) rectangle (6.45,0.78);
+    \draw[bloco, fill=black!2] (7.10,-0.92) rectangle (11.80,0.78);
+
+    % Estados da cadeia
     \node[estado] (x0) at (0,0) {$X_0$};
-    \node[font=\scriptsize, text=muted] (cd1) at (1.35,0) {$\cdots$};
-    \node[estado] (xn1) at (2.65,0) {$X_{n-1}$};
-    \node[presente] (xn) at (4.55,0) {$X_n$};
-    \node[estado] (xp1) at (6.90,0) {$X_{n+1}$};
-    \node[font=\scriptsize, text=muted] (cd2) at (8.30,0) {$\cdots$};
+    \node[font=\small, text=muted] (cd1) at (1.55,0) {$\cdots$};
+    \node[estado] (xn1) at (3.10,0) {$X_{n-1}$};
+    \node[presente] (xn) at (5.50,0) {$X_n$};
+    \node[estado] (xp1) at (7.90,0) {$X_{n+1}$};
+    \node[font=\small, text=muted] (cd2) at (9.35,0) {$\cdots$};
+    \node[estado] (xfut) at (10.80,0) {$X_{n+k}$};
 
     % Transições entre estados vizinhos
-    \draw[->, black!45, line width=0.5pt] (x0) -- (1.05,0);
-    \draw[->, black!45, line width=0.5pt] (1.65,0) -- (xn1);
-    \draw[->, black!45, line width=0.5pt] (xn1) -- (xn);
-    \draw[->, black!45, line width=0.5pt] (xn) -- (xp1);
-    \draw[->, black!45, line width=0.5pt] (xp1) -- (7.95,0);
+    \draw[transicao] (x0) -- (1.12,0);
+    \draw[transicao] (1.98,0) -- (xn1);
+    \draw[transicao] (xn1) -- (xn);
+    \draw[transicao] (xn) -- (xp1);
+    \draw[transicao] (xp1) -- (8.92,0);
+    \draw[transicao] (9.78,0) -- (xfut);
 
-    % Arco que representa a influência do passado sobre o futuro
-    \draw[->, black!45, dashed, line width=0.6pt]
-      (1.20,0.62) .. controls (2.40,2.20) and (6.70,2.20) .. (7.90,0.62);
+    % Dependência possível antes de condicionar no presente
+    \draw[->, black!40, line width=0.7pt, dash pattern=on 4pt off 3pt]
+      ([yshift=2pt]xn1.north) .. controls (4.15,2.35) and (6.85,2.35)
+      .. ([yshift=2pt]xp1.north);
 
-    % Corte no arco, logo acima do estado presente
-    \draw[teal!85!black, line width=1.2pt] (4.55,1.58) -- (4.55,2.02);
-    \node[font=\footnotesize, text=teal!85!black, anchor=south]
-      at (4.55,2.06) {condicionalmente independentes, dado $X_n$};
+    % O condicionamento em X_n interrompe a comunicação entre os dois lados
+    \draw[teal!50, line width=0.6pt, dash pattern=on 1pt off 3pt]
+      (xn.north) -- (5.50,1.47);
+    \draw[white, line width=5pt] (5.38,1.56) -- (5.62,2.09);
+    \draw[teal!85!black, line width=1.5pt] (5.38,1.56) -- (5.62,2.09);
+    \node[font=\footnotesize\bfseries, text=teal!70!black, anchor=south]
+      at (5.50,2.13) {condicionar em $X_n$};
 
     % Rótulos dos blocos
-    \draw[black!30, decorate, decoration={brace, amplitude=4pt, mirror}]
-      (-0.42,-0.62) -- (3.08,-0.62);
-    \node[font=\footnotesize, text=muted] at (1.33,-1.06) {passado};
-    \node[font=\footnotesize, text=muted] at (4.55,-1.06) {presente};
-    \draw[black!30, decorate, decoration={brace, amplitude=4pt, mirror}]
-      (6.35,-0.62) -- (8.55,-0.62);
-    \node[font=\footnotesize, text=muted] at (7.45,-1.06) {futuro};
+    \node[etiqueta] at (1.65,-0.65) {Passado};
+    \node[etiqueta, text=teal!70!black] at (5.50,-0.65) {Presente};
+    \node[etiqueta] at (9.45,-0.65) {Futuro};
+
   \end{tikzpicture}
   \caption{Esquema da propriedade de Markov. O passado e o futuro se comunicam
     apenas através do estado presente, destacado ao centro. A seta tracejada
@@ -388,15 +401,16 @@ presente, o futuro passa a ser independente do passado.
 Duas observações ajudam a situar o alcance da hipótese. A primeira é que ela é
 restritiva: existem processos perfeitamente naturais que não a satisfazem, e
 mais adiante nesta seção construiremos um exemplo concreto de passeio aleatório
-com inércia que a viola. A segunda é que, apesar disso, a classe dos processos que
+com inércia que viola esta condição. 
+A segunda é que, apesar disso, a classe dos processos que
 a satisfazem é ampla o bastante para incluir boa parte dos modelos usados em
 aplicações, e para ela a teoria é completa em um sentido preciso: duas listas
 de números, uma distribuição inicial e uma matriz de transição, determinam
 todas as probabilidades do processo. Veremos essa afirmação tomar forma
 quando estudarmos as distribuições conjuntas e as probabilidades de transição.
 
-Com a motivação em mãos, podemos enunciar a definição. O espaço de estados é
-um conjunto enumerável $S$, finito ou infinito, e o processo é uma sequência
+Com a motivação em mãos, podemos enunciar a definição. O espaço de estados será
+considerado um conjunto enumerável $S$, finito ou infinito, e o processo é uma sequência
 de variáveis aleatórias indexada pelos inteiros não negativos, todas definidas
 no mesmo espaço de probabilidade.
 
@@ -415,9 +429,9 @@ $\mathbb{P}(X_0=i_0,\ldots,X_n=i_n)>0$, vale
 
 \smallskip
 \noindent\textbf{Homogeneidade.}
-Dizemos que a cadeia é \emph{homogênea} quando, para todos $i,j\in S$, a
-probabilidade $\mathbb{P}(X_{n+1}=j\mid X_n=i)$ não depende de $n$, sempre
-que $\mathbb{P}(X_n=i)>0$. Nestas notas de aula todas as cadeias que
+Dizemos que a cadeia é \emph{homogênea} quando, para cada par $i,j\in S$, o
+valor de $\mathbb{P}(X_{n+1}=j\mid X_n=i)$ é o mesmo para todo
+$n\geqslant0$ tal que $\mathbb{P}(X_n=i)>0$. Nestas notas de aula todas as cadeias que
 consideramos são homogêneas, de modo que a palavra \emph{homogênea} será
 omitida quando não houver risco de confusão.
 \end{definition}
@@ -433,13 +447,14 @@ particular: a propriedade precisa valer em todas as situações que o modelo
 admite, com a única restrição de que a história considerada tenha
 probabilidade positiva.
 
-A hipótese de homogeneidade não faz parte da propriedade de Markov, e sim da
-convenção de trabalho. Sem ela, a probabilidade de ir de $i$ para $j$ em um
-passo poderia depender do instante em que a transição ocorre, e a matriz que
-vamos construir ainda nesta seção não descreveria o processo. Com ela, uma
-única tabela de números, indexada pelos pares de estados, resume o mecanismo
-de transição em qualquer instante, e é isso que permite comparar o processo
-consigo mesmo ao longo do tempo.
+A hipótese de homogeneidade não faz parte da propriedade de Markov, ela especifica
+uma classe particular de cadeias onde os cálculos são mais simples. 
+Sem a condição de homogeneidade, a probabilidade de ir de $i$ para $j$ em um
+passo poderia depender do instante em que esta transição ocorre, e a matriz que
+vamos construir, ainda nesta seção, não seria suficiente para descrever completamente
+o processo. Como veremos considerar a hipótese de homogeneidade permitirá 
+entender diversas propriedades do processo por meio de uma matriz, 
+indexada pelos pares de estados.
 
 Um caso extremo ajuda a entender o que a definição permite. Se as variáveis
 $X_0,X_1,X_2,\ldots$ são independentes, então a igualdade em
@@ -508,32 +523,32 @@ completo. O objetivo é reconhecer essa estrutura em situações concretas e fix
 ao mesmo tempo, o vocabulário da \Cref{def:cadeia-markov}.
 
 \begin{example}[Passeio aleatório]\label{ex:passeio-cadeia}
-Seja $S=\mathbb{Z}$ e considere variáveis aleatórias $\xi_1,\xi_2,\ldots$
+Seja $S=\mathbb{Z}$ e considere variáveis aleatórias $X_1,X_2,\ldots$
 independentes e identicamente distribuídas, com valores em $\{-1,1\}$ e tais
 que
 \[
-\mathbb{P}(\xi_1=1)=p,\qquad \mathbb{P}(\xi_1=-1)=q,\qquad p+q=1.
+\mathbb{P}(X_1=1)=p,\qquad \mathbb{P}(X_1=-1)=q,\qquad p+q=1.
 \]
-Fixe $x_0\in\mathbb{Z}$, ponha $X_0=x_0$ e defina, para $n\geqslant0$,
+Fixe $s_0\in\mathbb{Z}$, ponha $S_0=s_0$ e defina, para $n\geqslant0$,
 \[
-X_{n+1}=X_n+\xi_{n+1}.
+S_{n+1}=S_n+X_{n+1}.
 \]
 Queremos verificar a propriedade de Markov e identificar a matriz de
-transição. Note primeiro que $X_n=x_0+\xi_1+\cdots+\xi_n$ é uma função de
-$X_0,\xi_1,\ldots,\xi_n$.
+transição. Note primeiro que $S_n=s_0+X_1+\cdots+X_n$ é uma função de
+$S_0,X_1,\ldots,X_n$.
 
 Fixemos $n\geqslant0$ e estados $i_0,\ldots,i_{n-1},i$ com
-$\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1},X_n=i)>0$. Para abreviar o passado,
-escrevemos $H=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$. Como $X_n=i$, o evento
-$\{X_{n+1}=i+1\}$ coincide com $\{\xi_{n+1}=1\}$, de modo que
+$\mathbb{P}(S_0=i_0,\ldots,S_{n-1}=i_{n-1},S_n=i)>0$. Para abreviar o passado,
+escrevemos $H=\{S_0=i_0,\ldots,S_{n-1}=i_{n-1}\}$. Como $S_n=i$, o evento
+$\{S_{n+1}=i+1\}$ coincide com $\{X_{n+1}=1\}$, de modo que
 \[
-\mathbb{P}(X_{n+1}=i+1\mid H,\,X_n=i)
-=\mathbb{P}(\xi_{n+1}=1\mid H,\,X_n=i)=p.
+\mathbb{P}(S_{n+1}=i+1\mid H,\,S_n=i)
+=\mathbb{P}(X_{n+1}=1\mid H,\,S_n=i)=p.
 \]
-O incremento $\xi_{n+1}$ é independente do vetor
-$(X_0,\xi_1,\ldots,\xi_n)$, e o evento que condicionamos depende apenas desse
+O incremento $X_{n+1}$ é independente do vetor
+$(S_0,X_1,\ldots,X_n)$, e o evento que condicionamos depende apenas desse
 vetor; por isso o valor $p$ não depende de $i_0,\ldots,i_{n-1}$ nem de $n$. O mesmo argumento dá
-$\mathbb{P}(X_{n+1}=i-1\mid X_n=i)=q$. Assim $(X_n)_{n\geqslant0}$ é cadeia de
+$\mathbb{P}(S_{n+1}=i-1\mid S_n=i)=q$. Assim $(S_n)_{n\geqslant0}$ é cadeia de
 Markov homogênea, com
 \[
 p_{i,i+1}=p,\qquad p_{i,i-1}=q,
@@ -639,34 +654,34 @@ P=\begin{pmatrix}
     peso/.style={font=\scriptsize, text=text, inner sep=2pt, fill=white},
   ]
     \node[estado] (sol) at (0,0) {sol};
-    \node[estado] (nuv) at (5.6,0) {nuvem};
-    \node[estado] (chu) at (2.8,3.9) {chuva};
+    \node[estado] (nuv) at (8.6,0) {nuvem};
+    \node[estado] (chu) at (4.3,3.9) {chuva};
 
     % Transições entre sol e nuvem
-    \draw[seta] (sol) to[out=-28, in=208]
-      node[peso, below] {$0{,}2$} (nuv);
-    \draw[seta] (nuv) to[out=152, in=28]
-      node[peso, above] {$0{,}3$} (sol);
+    \draw[seta] (sol) to[bend right=18]
+      node[peso, below=2pt] {$0{,}2$} (nuv);
+    \draw[seta] (nuv) to[bend right=11]
+      node[peso, above=2pt] {$0{,}3$} (sol);
 
     % Transições entre sol e chuva
-    \draw[seta] (sol) to[out=108, in=256]
-      node[peso, left] {$0{,}1$} (chu);
-    \draw[seta] (chu) to[out=288, in=72]
-      node[peso, right] {$0{,}2$} (sol);
+    \draw[seta] (sol) to[bend left=22]
+      node[peso, above left=1pt] {$0{,}1$} (chu);
+    \draw[seta] (chu) to[bend left=13]
+      node[peso, below right=1pt] {$0{,}2$} (sol);
 
     % Transições entre nuvem e chuva
-    \draw[seta] (nuv) to[out=72, in=332]
-      node[peso, right] {$0{,}3$} (chu);
-    \draw[seta] (chu) to[out=12, in=108]
-      node[peso, left] {$0{,}3$} (nuv);
+    \draw[seta] (chu) to[bend left=22]
+      node[peso, above right=1pt] {$0{,}3$} (nuv);
+    \draw[seta] (nuv) to[bend left=13]
+      node[peso, below left=1pt] {$0{,}3$} (chu);
 
     % Laços, com o rótulo fora do laço
     \draw[seta] (sol) .. controls (-1.95,0.80) and (-1.95,-0.80) .. (sol);
-    \node[peso, anchor=east] at (-1.62,0) {$0{,}7$};
-    \draw[seta] (nuv) .. controls (7.55,0.80) and (7.55,-0.80) .. (nuv);
-    \node[peso, anchor=west] at (7.22,0) {$0{,}4$};
-    \draw[seta] (chu) .. controls (1.55,5.35) and (4.05,5.35) .. (chu);
-    \node[peso] at (2.8,5.42) {$0{,}5$};
+    \node[peso, anchor=east] at (-1.82,0) {$0{,}7$};
+    \draw[seta] (nuv) .. controls (10.55,0.80) and (10.55,-0.80) .. (nuv);
+    \node[peso, anchor=west] at (10.42,0) {$0{,}4$};
+    \draw[seta] (chu) .. controls (3.05,5.35) and (5.55,5.35) .. (chu);
+    \node[peso] at (4.3,5.42) {$0{,}5$};
   \end{tikzpicture}
   \caption{Diagrama de transição da cadeia do clima com três estados. As setas
     indicam as transições com probabilidade positiva e os laços indicam a
