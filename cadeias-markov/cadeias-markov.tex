@@ -242,8 +242,9 @@ hipótese de positividade embutida nas probabilidades condicionais. Mostramos
 que a distribuição inicial e a matriz de transição determinam as probabilidades
 de todas as trajetórias finitas e demonstramos a propriedade de Markov
 estendida, que permite condicionar no estado presente e esquecer o passado.
-Para operar com matrizes possivelmente infinitas, revisamos as operações
-matriciais e as somas enumeráveis de termos não negativos. Em seguida, definimos
+Para operar com matrizes possivelmente infinitas, fixamos a noção de soma sobre
+conjuntos enumeráveis de termos não negativos e estendemos as operações
+matriciais usuais a matrizes indexadas pelo espaço de estados. Em seguida, definimos
 as potências da matriz de transição, demonstramos sua interpretação
 probabilística para transições em $n$ passos e estabelecemos as equações de
 Chapman--Kolmogorov (com apoio no Teorema de Extensão de Kolmogorov no caso de
@@ -511,13 +512,59 @@ arbitrário do passado, além do estado presente, ao calcular a probabilidade de
 um evento determinado por um bloco finito de variáveis futuras; esse teorema
 será a ferramenta de cálculo da \Cref{sec:probabilidades-transicao}.
 
-Como $S$ é enumerável, os eventos $\{X_n=k\}$, $k\in S$, formam uma família
-finita ou enumerável de eventos dois a dois disjuntos cuja união é $\Omega$
-(alguns possivelmente vazios ou de probabilidade nula; dizemos por brevidade
-que formam uma partição no sentido amplo de $\Omega$). Nas próximas subseções,
-vamos usar decomposições desse tipo para calcular probabilidades mesmo quando já
-estamos condicionando em um evento. O lema a seguir foi demonstrado na seção
-sobre a ruína do jogador das notas de aula sobre
+Antes de prosseguir com decomposições sobre o espaço de estados $S$, convém
+registrar com precisão o significado das somas indexadas por conjuntos
+enumeráveis que aparecerão ao longo destas notas (como somas sobre $S$, sobre
+$S^n$ ou sobre famílias enumeráveis de eventos).
+
+\begin{remark}[Somas sobre conjuntos enumeráveis]\label{rem:somas-enumeraveis}
+Seja $I$ um conjunto finito ou enumerável e seja $(a_s)_{s\in I}$ uma família
+de números reais não negativos indexada por $I$. Definimos a soma dessa família
+em $[0,+\infty]$ por
+\begin{equation}\label{eq:soma-enumeravel}
+  \sum_{s\in I} a_s
+  \equiv \sup\left\{
+    \sum_{s\in F} a_s : F\subseteq I \text{ é um subconjunto finito}
+  \right\},
+\end{equation}
+com a convenção de que a soma sobre $F=\varnothing$ vale $0$. Quando $I$ é
+finito, essa expressão coincide com a soma usual; quando $I$ é infinito
+enumerável, ela coincide com a soma da série $\sum_{k=1}^{\infty} a_{s_k}$ para
+qualquer enumeração $I=\{s_1,s_2,\ldots\}$ de $I$. Em particular, para termos
+não negativos, o valor da soma não depende da ordem escolhida para listar os
+elementos de $I$, e não há questão de convergência condicional.
+
+A exigência de não negatividade permite operar com essas somas como operamos
+com somas finitas. Em particular, se $(b_s)_{s\in I}$ é outra família de números
+reais não negativos e $\alpha\geqslant 0$ é um escalar, então vale a linearidade
+\[
+  \sum_{s\in I}(a_s+\alpha b_s)
+  =\sum_{s\in I} a_s+\alpha\sum_{s\in I} b_s
+\]
+em $[0,+\infty]$, adotando-se a convenção usual $0\cdot(+\infty)=0$ (ambos os
+lados podem valer $+\infty$). Além disso, se $I$ e $J$ são conjuntos
+enumeráveis e $a(s,t)\geqslant 0$ para todos $s\in I$ e $t\in J$, vale a troca
+na ordem de somas:
+\begin{equation}\label{eq:troca-ordem-somas}
+  \sum_{s\in I}\sum_{t\in J} a(s,t) = \sum_{t\in J}\sum_{s\in I} a(s,t).
+\end{equation}
+A identidade \eqref{eq:troca-ordem-somas} é uma manifestação do Teorema de
+Tonelli em espaços de medida $\sigma$-finitos; no contexto enumerável, ela
+também pode ser obtida diretamente das propriedades elementares do supremo,
+verificação que deixamos para o leitor interessado.
+\end{remark}
+
+\medskip
+
+Outra ferramenta recorrente nas próximas subseções será decompor um evento de
+acordo com o estado ocupado pela cadeia em um dado instante, mesmo quando já
+estamos condicionando em alguma informação anterior. Como o espaço de estados
+$S$ é enumerável, os eventos $\{X_n=k\}$, $k\in S$, formam uma família finita
+ou enumerável de eventos dois a dois disjuntos cuja união é $\Omega$ (alguns
+possivelmente vazios ou de probabilidade nula; dizemos por brevidade que formam
+uma partição no sentido amplo de $\Omega$). Para aplicar o Teorema da Partição
+a uma probabilidade condicional, recordamos o lema a seguir, demonstrado na
+seção sobre a ruína do jogador das notas de aula sobre
 \href{https://mat.unb.br/~cioletti/ensino/passeios-aleatorios.pdf}{\emph{Passeios Aleatórios}}.
 
 
@@ -924,6 +971,8 @@ cadeia de Markov, ao contrário do que a intuição sugere. Perdemos informaçã
 ao projetar, e a informação perdida era exatamente a que a próxima transição
 consultava.
 
+\bigskip 
+
 Em aplicações, a escolha do espaço de estados é parte da modelagem e costuma
 exigir mais cuidado que o cálculo das probabilidades de transição. O critério
 prático é que o estado resuma toda a informação do passado capaz de influenciar
@@ -956,6 +1005,9 @@ números $p_{ij}$ formam a \emph{matriz de transição} $P=(p_{ij})_{i,j\in S}$,
 cuja linha $i$ reúne as probabilidades de saída de $i$, e a distribuição
 inicial é o vetor $\lambda=(\lambda_i)_{i\in S}$.
 
+\bigskip 
+
+
 \begin{definition}[Matriz estocástica]\label{def:matriz-estocastica}
 Seja $S$ um conjunto enumerável. Uma matriz $P=(p_{ij})_{i,j\in S}$ é chamada
 \emph{estocástica} quando
@@ -963,8 +1015,8 @@ Seja $S$ um conjunto enumerável. Uma matriz $P=(p_{ij})_{i,j\in S}$ é chamada
   \item $p_{ij}\geqslant0$ para todos $i,j\in S$; e
   \item $\displaystyle\sum_{j\in S}p_{ij}=1$ para todo $i\in S$,
 \end{enumerate}
-com a soma em (b) entendida como série de termos não negativos quando $S$ é
-infinito. As colunas não têm soma prescrita: a condição (b) incide apenas
+com a soma em (b) entendida no sentido da \Cref{rem:somas-enumeraveis} quando
+$S$ é infinito. As colunas não têm soma prescrita: a condição (b) incide apenas
 sobre as linhas.
 \end{definition}
 
@@ -994,7 +1046,7 @@ espaço amostral, pois $X_0$ toma valores em $S$. Pela aditividade enumerável,
   =\mathbb{P}(\Omega)=1 .
 \]
 
-\smallskip
+\bigskip
 \noindent\textbf{Parte 2.}
 Fixamos $i\in S$. Se $i$ nunca é visitado, a linha correspondente é
 $\delta_{ij}$ pela convenção adotada, e a soma vale $1$. Caso contrário,
@@ -1013,6 +1065,9 @@ onde usamos a homogeneidade para escrever
 $\mathbb{P}(X_{n+1}=j\mid X_n=i)=p_{ij}$.
 \end{proof}
 
+
+\bigskip 
+
 A \Cref{prop:matriz-estocastica} explica as duas exigências da
 \Cref{def:matriz-estocastica}: as entradas de $P$ são probabilidades, e a linha
 $i$ soma $1$ porque, uma vez em $i$, a cadeia está em algum estado no passo
@@ -1024,11 +1079,14 @@ usam a convenção transposta, com a soma prescrita nas colunas; a diferença é
 apenas de notação, mas convém conferir a convenção antes de comparar fórmulas
 com outras referências.
 
+\bigskip 
+
 \begin{remark}[Matrizes infinitas]\label{rem:matrizes-infinitas}
-Quando $S$ é infinito, cada soma de linha em \Cref{prop:matriz-estocastica} é
-uma série de termos não negativos. Não há questão de convergência condicional, e
-a proposição garante que a soma vale $1$. Podemos, portanto, somar ao longo de
-cada linha sem discutir convergência absoluta.
+Quando $S$ é infinito, cada soma de linha na \Cref{prop:matriz-estocastica} é
+uma soma de termos não negativos no sentido da \Cref{rem:somas-enumeraveis};
+portanto, não depende da enumeração escolhida nem envolve convergência
+condicional, e a proposição garante que ela vale $1$. Podemos, assim, somar ao
+longo de cada linha sem discutir convergência absoluta.
 
 O mesmo cuidado vale para os produtos: as entradas de um produto de matrizes
 não negativas são séries de termos não negativos. Nos cálculos probabilísticos
@@ -1036,6 +1094,8 @@ destas notas, os produtos que aparecem são potências de uma matriz estocástic
 como veremos na \Cref{subsec:n-passos}, essas séries convergem em todos os
 casos.
 \end{remark}
+
+\bigskip 
 
 \begin{remark}[Existência]\label{rem:existencia}
 Dadas uma distribuição $\lambda$ sobre $S$ e uma matriz estocástica
@@ -1214,20 +1274,27 @@ presente e em qualquer evento do passado, sem exigir que esse passado seja uma
 trajetória completa. Para $n\geqslant1$, dizemos que um evento $H$ é
 \emph{determinado por} $X_0,\ldots,X_{n-1}$ quando existe um subconjunto
 $A\subseteq S^n$ tal que $H=\{(X_0,\ldots,X_{n-1})\in A\}$ (em termos de
-$\sigma$-álgebras, isso equivale a $H\in\sigma(X_0,\ldots,X_{n-1})$); em
+$\sigma$-álgebras, isso equivale a $H\in\sigma(X_0,\ldots,X_{n-1})$). Em
 palavras, conhecer os valores $X_0,\ldots,X_{n-1}$ basta para decidir se $H$
-ocorreu. Por convenção, para $n=0$ não há coordenadas anteriores a $X_0$, e a
+ocorreu. 
+
+Por convenção, para $n=0$ não há coordenadas anteriores a $X_0$, e a
 $\sigma$-álgebra vazia $\sigma(\varnothing)=\{\varnothing,\Omega\}$ determina
 apenas os eventos $\varnothing$ e $\Omega$. Do mesmo modo, para $k\geqslant1$,
 um evento $F$ é \emph{determinado por} $X_{n+1},\ldots,X_{n+k}$ quando existe
 $B\subseteq S^k$ tal que $F=\{(X_{n+1},\ldots,X_{n+k})\in B\}$ (isto é,
-$F\in\sigma(X_{n+1},\ldots,X_{n+k})$). Chamamos de \emph{cilindro} (passado ou
+$F\in\sigma(X_{n+1},\ldots,X_{n+k})$). 
+
+
+Chamamos de \emph{cilindro} (passado ou
 futuro) um evento que especifica um único valor para cada coordenada considerada,
 isto é, um evento da forma $\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$ ou
 $\{X_{n+1}=j_1,\ldots,X_{n+k}=j_k\}$. Como $S$ é enumerável, $S^n$ e $S^k$
 também são enumeráveis, de modo que todo evento determinado por um bloco finito
 de coordenadas se decompõe na união no máximo enumerável e dois a dois disjunta
 dos cilindros correspondentes aos elementos de $A$ ou $B$.
+
+\bigskip 
 
 \begin{theorem}[Propriedade de Markov estendida]\label{thm:markov-estendida}
 Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov homogênea em $S$, com
@@ -1247,6 +1314,8 @@ $H=\Omega$. No primeiro caso,
 $\mathbb{P}(\{X_0=i\}\cap\varnothing)=0$, contrariando a hipótese
 $\mathbb{P}(\{X_0=i\}\cap H)>0$. No segundo caso, $\{X_0=i\}\cap\Omega=\{X_0=i\}$
 e a igualdade \eqref{eq:markov-estendida} é imediata.
+
+\bigskip 
 
 Suponha agora $n\geqslant1$. Como $\{X_n=i\}\cap H\subseteq\{X_n=i\}$, a
 hipótese $\mathbb{P}(\{X_n=i\}\cap H)>0$ implica $\mathbb{P}(X_n=i)>0$, de modo
@@ -1290,11 +1359,14 @@ pelo estado presente $i$:
 Pela mesma fórmula \eqref{eq:distribuicao-conjunta} no instante $n$, o bloco do
 passado é precisamente o denominador da probabilidade condicional em
 \eqref{eq:markov-estendida}:
-\[
+\begin{align*}
   \mathbb{P}\bigl(\{X_n=i\}\cap H\bigr)
-  =\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i)
-  =\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}>0.
-\]
+  &=\mathbb{P}(X_0=i_0,\ldots,X_{n-1}=i_{n-1},\,X_n=i)
+  \\[0.3cm]
+  &=\lambda_{i_0}p_{i_0i_1}\cdots p_{i_{n-1}i}
+  \\[0.3cm]
+  &>0.
+\end{align*}
 Dividindo a primeira expressão pela segunda, todo o bloco do passado se cancela
 (o cancelamento é legítimo porque o denominador é positivo, independentemente de
 algum fator do bloco do futuro ser nulo), e obtemos
@@ -1349,19 +1421,25 @@ na quarta, reescrevemos cada parcela com \eqref{eq:distribuicao-conjunta} no
 instante $n$; e, na última, somamos sobre todos os passados possíveis, que
 decompõem $\{X_n=i\}$ em eventos dois a dois disjuntos. Dividindo ambos os lados por
 $\mathbb{P}(X_n=i)>0$, encontramos
-\begin{equation}\label{eq:markov-est-cilindro-presente}
+\begin{align}
   \mathbb{P}(F\mid X_n=i)
-  =\frac{\mathbb{P}\bigl(\{X_n=i\}\cap F\bigr)}{\mathbb{P}(X_n=i)}
-  =p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}.
-\end{equation}
+  &=\frac{\mathbb{P}\bigl(\{X_n=i\}\cap F\bigr)}{\mathbb{P}(X_n=i)}
+  \notag\\[0.3cm]
+  &=
+  p_{ij_1}p_{j_1j_2}\cdots p_{j_{k-1}j_k}.
+  \label{eq:markov-est-cilindro-presente}
+\end{align}
 Comparando \eqref{eq:markov-est-cilindro-H} e
 \eqref{eq:markov-est-cilindro-presente}, concluímos que
 \eqref{eq:markov-estendida} vale quando $H$ e $F$ são cilindros.
 
-\smallskip
+\bigskip
 \noindent\textbf{Etapa 2 ($H$ cilindro, $F$ geral).}
 Mantemos $H=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1}\}$ com
-$\mathbb{P}(\{X_n=i\}\cap H)>0$, e consideramos agora um evento qualquer $F$
+\[
+  \mathbb{P}(\{X_n=i\}\cap H)>0
+\]
+e consideramos agora um evento qualquer $F$
 determinado por $X_{n+1},\ldots,X_{n+k}$. Dizer que $F$ é determinado por essas
 $k$ variáveis significa que existe um subconjunto $B\subseteq S^k$ tal que
 $F=\{(X_{n+1},\ldots,X_{n+k})\in B\}$. Escrevendo
@@ -1527,34 +1605,32 @@ indexadas por $S$, tomar potências $P^n$ e formar o produto à esquerda
 $\lambda P$. Como $S$ pode ser infinito enumerável, convém fixar primeiro esse
 ferramental algébrico.
 
-Começamos recordando como são definidas algumas operações com matrizes
+\bigskip 
+
+
+Vamos começar recordando como são definidas algumas operações com matrizes
 quadradas de ordem $n\times n$, da forma $A= (a_{ij})_{i,j\in\{1,\ldots ,n\}}$,
 onde cada $a_{ij}$ é um número real.
-Para facilitar, vamos denotar o conjunto de todas essas matrizes por
+Para facilitar a notação, vamos denotar o conjunto de todas essas matrizes por
 $\mathbb{M}_{n\times n}(\mathbb{R})$.
-Na verdade, todas as definições e resultados apresentados nesta seção possuem
-generalizações imediatas para o caso de matrizes em
-$\mathbb{M}_{n\times n}(\mathbb{C})$, isto é, matrizes quadradas com entradas
-complexas.
-
 Em seguida, estendemos a soma, a multiplicação por escalar, o produto de
 matrizes não negativas, suas potências e o produto à esquerda $\lambda P$ para
 matrizes cujas entradas são indexadas por pares de elementos de um conjunto
-finito ou enumerável $S$ arbitrário, registrando as propriedades de somas
-enumeráveis de termos não negativos (como a troca na ordem de somas) que serão
-utilizadas na \Cref{sec:probabilidades-transicao}.
+finito ou enumerável $S$ arbitrário, fazendo uso das propriedades dos somatórios
+sobre conjuntos enumeráveis introduzidos na \Cref{rem:somas-enumeraveis}.
 
 
 \bigskip 
 
 Lembramos que a multiplicação de duas matrizes $A,B\in \mathbb{M}_{n\times n}(\mathbb{R})$
-fornece a matriz $(AB)$ cujos elementos são dados pela seguinte expressão 
+fornece uma matriz $(AB)\in \mathbb{M}_{n\times n}(\mathbb{R})$ 
+cujos elementos são dados pela seguinte expressão 
 \begin{align}\label{form-prod-matriz-padrao}
 (AB)_{ij} = \sum_{k=1}^n a_{ik}b_{kj},\qquad \forall i,j\in \{1,\ldots, n\}.
 \end{align}
 
-Ou seja, o elemento $ij$ da matriz produto $(AB)$ é simplesmente o produto 
-interno da linha $i$ da matriz $A$ com a coluna $j$ da matriz $B$. A
+Ou seja, o elemento $ij$ da matriz produto $(AB)$ é simplesmente o ``produto 
+interno'' da linha $i$ da matriz $A$ com a coluna $j$ da matriz $B$. A
 \Cref{fig:produto-matrizes} representa esse cálculo: a linha $2$ de $A$ e a
 coluna $3$ de $B$ estão destacadas, e a soma correspondente aparece isolada em
 $AB$.
@@ -1668,53 +1744,24 @@ $Q = (q_{ij})_{i,j\in S}$, definimos a matriz $P+Q$ como a matriz de entradas
 \end{align*}
 ou seja, simplesmente somando as entradas correspondentes. O mesmo vale para a
 subtração e para a multiplicação por escalar. Já o produto é um pouco mais
-delicado quando $S$ é um conjunto infinito enumerável.
-
-Antes de prosseguir, recordamos que a soma de uma família de números reais
-não negativos $(a_s)_{s\in S}$, indexada por um conjunto enumerável $S$, é
-definida da seguinte forma:
-\begin{align*}
-\sum_{s\in S} a_s \equiv \sup\left\{ \sum_{s\in F}a_{s}\ :\ F\subseteq S \ \text{é um subconjunto finito}\right\}.
-\end{align*}
-A exigência de não negatividade dos elementos, nesta definição, permite operar
-com esses tipos de somas como operamos com somas finitas. Por exemplo, se
-$(b_{s})_{s\in S}$ é uma família arbitrária de números reais não negativos e
-$\alpha$ é um escalar não negativo, temos
-\begin{align*}
-\sum_{s\in S} (a_{s}+\alpha b_{s}) =
-\sum_{s\in S} a_{s} + \alpha \sum_{s\in S} b_{s}.
-\end{align*}
-Observamos que, tanto na definição quanto na propriedade acima, esses supremos
-podem valer $+\infty$. Na igualdade acima, adotamos a convenção usual
-$0\cdot(+\infty)=0$, e a identidade vale em $[0,+\infty]$ (em particular, ambos
-os lados podem ser $+\infty$).
-Outra propriedade importante que vamos utilizar ao longo destas notas é a seguinte.
-Se para cada par de índices $s,t\in S$, temos associado um número real $a(s,t)\geqslant 0$, então
-\begin{equation}\label{eq:troca-ordem-somas}
-  \sum_{s\in S}\sum_{t\in S} a(s,t) = \sum_{t\in S}\sum_{s\in S} a(s,t).
-\end{equation}
-A propriedade acima é mais uma manifestação do Teorema de Tonelli em
-espaços de medida $\sigma$-finitos. No contexto de $S$ enumerável, ela
-também pode ser obtida diretamente das propriedades elementares do supremo.
-Deixamos a prova deste fato para o leitor interessado.
-
-
-\bigskip
-
+delicado quando $S$ é um conjunto infinito enumerável, pois envolve somas sobre
+todo o conjunto $S$.
 
 No caso em que as entradas das matrizes $P=(p_{ij})_{i,j\in S}$ e
 $Q=(q_{ij})_{i,j\in S}$ são não negativas, isto é, $p_{ij}\geqslant 0$ e
-$q_{ij}\geqslant 0$ para todos $i,j\in S$, definimos, em analogia a
-\eqref{form-prod-matriz-padrao}, o elemento $(i,j)$ da matriz produto $PQ$ pela
-expressão
+$q_{ij}\geqslant 0$ para todos $i,j\in S$, recorremos à definição de soma sobre
+conjuntos enumeráveis \eqref{eq:soma-enumeravel} da \Cref{rem:somas-enumeraveis}
+e definimos, em analogia a \eqref{form-prod-matriz-padrao}, o elemento $(i,j)$
+da matriz produto $PQ$ pela expressão
 \begin{align*}
 (PQ)_{ij} \equiv \sum_{k\in S}p_{ik}q_{kj},
 \end{align*}
-onde a soma acima deve ser entendida como $+\infty$ quando o supremo que a
-define não for finito. É claro que esse último caso só pode aparecer se o
-conjunto de índices $S$ for infinito enumerável. Além disso, para três matrizes
-não negativas $P$, $Q$ e $R$ indexadas por $S$, a troca de ordem de somas
-\eqref{eq:troca-ordem-somas} implica que o produto é associativo:
+onde a soma acima assume valores em $[0,+\infty]$, sendo entendida como
+$+\infty$ quando o supremo em \eqref{eq:soma-enumeravel} não for finito. É
+claro que esse último caso só pode aparecer se o conjunto de índices $S$ for
+infinito enumerável. Além disso, para três matrizes não negativas $P$, $Q$ e $R$
+indexadas por $S$, a troca de ordem de somas \eqref{eq:troca-ordem-somas}
+(da \Cref{rem:somas-enumeraveis}) implica que o produto é associativo:
 \[
   \bigl((PQ)R\bigr)_{ij}
   =\sum_{l\in S}\Bigl(\sum_{k\in S}p_{ik}q_{kl}\Bigr)r_{lj}
@@ -2739,7 +2786,8 @@ $\kappa_1,\ldots,\kappa_N$ de $P$ (em $\mathbb{C}$) sejam distintos. Essa hipót
 garante que $P$ seja diagonalizável sobre $\mathbb{C}$ e evita o uso da forma
 de Jordan. Escolhemos a ordenação com $\kappa_1=1$, o que é possível pelo
 \Cref{lem:autovalores}. Então existe uma matriz invertível
-$U\in\mathbb{M}_{N\times N}(\mathbb{C})$ tal que
+$U\in\mathbb{M}_{N\times N}(\mathbb{C})$ (de ordem $N\times N$, com entradas
+complexas) tal que
 \begin{equation}\label{eq:diagonalizacao}
   P=U^{-1}KU,\qquad K=\operatorname{diag}(\kappa_1,\ldots,\kappa_N).
 \end{equation}
