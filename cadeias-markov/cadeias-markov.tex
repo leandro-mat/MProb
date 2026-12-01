@@ -319,14 +319,10 @@ falha, e a falha costuma ser um sinal de que a modelagem deixou de fora uma
 variável importante. Voltaremos a esse ponto quando discutirmos os exemplos em
 que a propriedade não vale.
 
-A formulação informal é esta: um processo tem a propriedade de Markov quando,
-condicionado ao valor presente $X_n$, o futuro
-$(X_r)_{r>n}$ é independente do passado $(X_m)_{m<n}$. O presente funciona
-como um porteiro entre os dois lados. O passado só alcança o futuro
-atravessando o estado atual, e uma vez conhecido esse estado, a história que
-levou até ele deixa de importar para o que vem depois. Em outras palavras, o futuro do
-processo, dado o presente, não depende do passado: a informação contida em
-$X_0,\ldots,X_n$ é inteiramente resumida por $X_n$.
+Em termos informais, a \textbf{propriedade de Markov} diz que, dado o estado
+presente $X_n$, o futuro $(X_r)_{r>n}$ é independente do passado $(X_m)_{m<n}$.
+A definição a seguir formula a condição para o próximo estado, $X_{n+1}$.
+Mais adiante, vamos deduzir a versão para eventos que dependem de vários passos.
 
 A \Cref{fig:passado-presente-futuro} representa esse esquema. À esquerda
 ficam as variáveis do passado, à direita as do futuro e, ao centro, o estado
@@ -419,14 +415,19 @@ no mesmo espaço de probabilidade.
 Seja $S$ um conjunto enumerável, que chamamos de \emph{espaço de estados}, e
 seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma sequência de variáveis aleatórias
 definidas em um mesmo espaço de probabilidade $(\Omega,\mathcal{F},\mathbb{P})$
-e com valores em $S$. Dizemos que $\mathbf{X}$ é uma \emph{cadeia de Markov}
-com espaço de estados $S$ se, para todo $n\geqslant0$ e todos
-$i_0,i_1,\ldots,i_{n+1}\in S$ tais que
+e com valores em $S$.
+
+\smallskip
+\noindent\textbf{Propriedade de Markov.}
+Dizemos que $\mathbf{X}$ satisfaz a propriedade de Markov se, para todo
+$n\geqslant0$ e todos $i_0,i_1,\ldots,i_{n+1}\in S$ tais que
 $\mathbb{P}(X_0=i_0,\ldots,X_n=i_n)>0$, vale
 \begin{equation}\label{eq:propriedade-markov}
   \mathbb{P}(X_{n+1}=i_{n+1}\mid X_0=i_0,\ldots,X_n=i_n)
   =\mathbb{P}(X_{n+1}=i_{n+1}\mid X_n=i_n).
 \end{equation}
+Uma sequência que satisfaz essa propriedade é chamada de \emph{cadeia de Markov}
+com espaço de estados $S$.
 
 \smallskip
 \noindent\textbf{Homogeneidade.}
@@ -505,15 +506,42 @@ em forma estendida, o \Cref{thm:markov-estendida}, que permite condicionar em
 eventos que dependem de todo o passado e de todo o futuro e que será a
 ferramenta de cálculo da próxima seção.
 
-A enumerabilidade de $S$ também merece um comentário, porque é ela que torna
-as somas que faremos legítimas. Com $S$ enumerável, podemos decompor um evento
-segundo os valores possíveis de $X_n$, obter uma família enumerável de eventos
-dois a dois disjuntos e aplicar o Teorema da Partição. Se $S$ fosse não
-enumerável, essa decomposição não seria enumerável, o Teorema da Partição não
-se aplicaria na forma em que o conhecemos e o tratamento exigiria somas e
-integrais que não fazem parte do nosso instrumental. Todos os exemplos e
-exercícios destas notas de aula têm espaço de estados finito ou enumerável, e
-é por isso que podemos trabalhar com matrizes e séries sem dificuldade.
+Como $S$ é enumerável, os eventos $\{X_n=k\}$, $k\in S$, formam uma partição
+finita ou enumerável do espaço amostral. Nas próximas subseções, vamos usar
+partições desse tipo para calcular probabilidades mesmo quando já estamos
+condicionando em um evento. O lema a seguir foi demonstrado na seção sobre a
+ruína do jogador das notas de aula sobre
+\href{https://mat.unb.br/~cioletti/ensino/passeios-aleatorios.pdf}{\emph{Passeios Aleatórios}}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lemma}[Condicionar uma probabilidade condicional]\label{lem:condicionar-condicional}
+Seja $(\Omega,\mathcal{F},\mathbb{P})$ um espaço de probabilidade e seja
+$C\in\mathcal{F}$ com $\mathbb{P}(C)>0$. A aplicação
+$\mathbb{Q}(A)=\mathbb{P}(A\mid C)$, para $A\in\mathcal{F}$, é uma medida de
+probabilidade em $(\Omega,\mathcal{F})$. Se $D\in\mathcal{F}$ e
+$\mathbb{Q}(D)>0$, então, para todo $A\in\mathcal{F}$,
+\[
+  \mathbb{Q}(A\mid D)=\mathbb{P}(A\mid C\cap D).
+\]
+\end{lemma}
+\end{minipage}
+
+Se $(B_k)_{k\in K}$ é uma partição finita ou enumerável de $\Omega$ em
+eventos, aplicamos o Teorema da Partição à medida $\mathbb{Q}$ do
+\Cref{lem:condicionar-condicional}.
+Escrevendo $\mathbb{P}(A\mid C,B_k)$ para $\mathbb{P}(A\mid C\cap B_k)$,
+obtemos
+\begin{equation}\label{eq:particao-condicional}
+  \mathbb{P}(A\mid C)
+  =\sum_{k\in K}\mathbb{P}(A\cap B_k\mid C)
+  =\sum_{\substack{k\in K\\\mathbb{P}(B_k\mid C)>0}}
+     \mathbb{P}(A\mid C,B_k)\,\mathbb{P}(B_k\mid C).
+\end{equation}
+Na primeira soma, repartimos $A$ conforme a parte $B_k$ que ocorre. Na
+segunda, calculamos cada parcela como o produto de duas probabilidades.
+Se $\mathbb{P}(B_k\mid C)=0$, a parcela $\mathbb{P}(A\cap B_k\mid C)$ é zero,
+e o índice $k$ fica fora da segunda soma. Tomando $C=\Omega$, recuperamos
+a fórmula usual do Teorema da Partição.
 
 \subsection{Exemplos}\label{subsec:exemplos-markov}
 
@@ -899,8 +927,8 @@ com distribuição inicial $\lambda$ e matriz de transição $P$. Então:
 
 \begin{proof}
 A não negatividade em ambos os itens é imediata, pois $\lambda_i$ e $p_{ij}$ são
-probabilidades. O conteúdo está nas somas, e em cada caso usamos o Teorema da
-Partição com uma partição enumerável do espaço amostral.
+probabilidades. Para as somas, usamos a primeira igualdade de
+\eqref{eq:particao-condicional} com $A=\Omega$.
 
 \smallskip
 \noindent\textbf{Parte 1.}
@@ -917,10 +945,10 @@ espaço amostral, pois $X_0$ toma valores em $S$. Pela aditividade enumerável,
 \noindent\textbf{Parte 2.}
 Fixamos $i\in S$. Se $i$ nunca é visitado, a linha correspondente é
 $\delta_{ij}$ pela convenção adotada, e a soma vale $1$. Caso contrário,
-escolhemos $n\geqslant0$ com $\mathbb{P}(X_n=i)>0$ e condicionamos em
-$\{X_n=i\}$, que produz uma nova medida de probabilidade, para a qual vale a
-aditividade enumerável. Como os eventos $\{X_{n+1}=j\}$, $j\in S$, são dois a
-dois disjuntos e cobrem $\Omega$,
+escolhemos $n\geqslant0$ com $\mathbb{P}(X_n=i)>0$. Pelo
+\Cref{lem:condicionar-condicional}, $\mathbb{P}(\,\cdot\mid X_n=i)$ é uma
+medida de probabilidade. Como os eventos $\{X_{n+1}=j\}$, $j\in S$, formam
+uma partição de $\Omega$, temos
 \begin{align*}
     \sum_{j\in S}p_{ij}
   &=\sum_{j\in S}\mathbb{P}(X_{n+1}=j\mid X_n=i)
@@ -1273,9 +1301,9 @@ $\mathbf{j}=(j_1,\ldots,j_k)\in B$, decompomos $F$ em cilindros futuros:
 onde os eventos $F_{\mathbf{j}}$ são dois a dois disjuntos e a união é no máximo
 enumerável (pois $B\subseteq S^k$ e $S^k$ é enumerável).
 
-Nesta etapa a extensão é direta porque $F$ aparece à esquerda da barra de
-condicionamento: com $\{X_n=i\}\cap H$ e $\{X_n=i\}$ fixos (e de probabilidade
-positiva), tanto $\mathbb{P}(\,\cdot\mid X_n=i,\,H)$ quanto
+Nesta etapa, fixamos os eventos condicionantes $\{X_n=i\}\cap H$ e
+$\{X_n=i\}$, ambos de probabilidade positiva. Pelo
+\Cref{lem:condicionar-condicional}, tanto $\mathbb{P}(\,\cdot\mid X_n=i,\,H)$ quanto
 $\mathbb{P}(\,\cdot\mid X_n=i)$ são medidas de probabilidade e, portanto,
 satisfazem a aditividade enumerável. Aplicando a Etapa~1 a cada cilindro
 $F_{\mathbf{j}}$, temos
@@ -1575,10 +1603,10 @@ estes tipos de somas como operamos com somas finitas. Por exemplo, se $(b_{s})_{
 Observamos que tanto na definição quanto na propriedade acima estes supremos podem 
 ser $(+\infty)$. No caso da propriedade acima isto significa que ambos lados podem ser $(+\infty)$.
 Outra propriedade importante que vamos utilizar ao longo destas notas é a seguinte.
-Se para cada par de índices $s,t\in S$, temos associado um número real $a(s,t)\geqslant 0$, então 
-\begin{align*}
-\sum_{s\in S}\sum_{t\in S} a(s,t) = \sum_{t\in S}\sum_{s\in S} a(s,t).
-\end{align*}
+Se para cada par de índices $s,t\in S$, temos associado um número real $a(s,t)\geqslant 0$, então
+\begin{equation}\label{eq:troca-ordem-somas}
+  \sum_{s\in S}\sum_{t\in S} a(s,t) = \sum_{t\in S}\sum_{s\in S} a(s,t).
+\end{equation}
 A propriedade acima é mais uma manifestação do Teorema de Tonelli em
 espaços de medida $\sigma$-finito. No contexto de $S$ enumerável ele 
 também pode ser obtido diretamente das propriedades elementares do supremo.
@@ -1652,7 +1680,9 @@ condicionamos no seu valor e somamos sobre todos os valores possíveis. Em
 outras palavras, resolvemos primeiro o problema mais fácil, com $X_1$
 conhecido, e depois somamos sobre os valores que $X_1$ pode assumir.
 
-Repartimos o evento $\{X_2=j\}$ conforme o valor de $X_1$:
+Pela primeira igualdade de \eqref{eq:particao-condicional} e considerando a decomposição 
+do evento $\{X_2=j\}$ em termos da partição induzida pela variável aleatória $X_1$, 
+mantendo $X_0=i$ fixo, temos
 \[
   \mathbb{P}(X_2=j\mid X_0=i)
   =\sum_{k\in S}\mathbb{P}(X_2=j,\,X_1=k\mid X_0=i).
@@ -1694,46 +1724,62 @@ $P\cdot P$, como vimos na \Cref{sec:operacoes-matrizes} e portanto
 \[
   \mathbb{P}(X_2=j\mid X_0=i)=(P^2)_{ij}.
 \]
-Não se trata de uma coincidência. A propriedade de Markov foi o que permitiu
-esquecer $i$ no segundo fator, deixando apenas $k$; é isso que permite
-escrever a soma de produtos de entradas de $P$ como um produto de matrizes. Se
-o segundo fator dependesse de $i$, a soma não seria a entrada de $P^2$. Observe
-também que o resultado depende apenas de $P$, e não de $\lambda$; a
-distribuição inicial só foi usada para garantir que a probabilidade condicional 
-estava bem-definida.
+A propriedade de Markov permite usar o mesmo fator $p_{kj}$ sempre que a
+cadeia chega a $k$ no primeiro passo, qualquer que tenha sido o estado de
+partida. É por isso que, na soma sobre $k$, as entradas da linha $i$ de $P$
+são multiplicadas pelas entradas correspondentes da coluna $j$ de $P$.
+A condição $\lambda_i>0$ garante que podemos condicionar em $X_0=i$. Uma vez
+fixado o estado de partida, a probabilidade em dois passos depende apenas
+de $P$.
 
-O padrão está montado: cada passo adicional acrescenta um estado intermediário
-e uma soma sobre os valores que ele pode assumir.
+Para calcular a probabilidade de chegar a $j$ em três passos, podemos
+aproveitar o cálculo de dois passos. Separamos as trajetórias pelo estado
+$k$ no instante $2$. A probabilidade de ir de $i$ a $k$ nos dois primeiros
+passos é $(P^2)_{ik}$. Pela propriedade de Markov, a probabilidade de ir de
+$k$ a $j$ no último passo é $p_{kj}$. Somando os produtos 
+$(P^2)_{ik}\cdot p_{kj}$
+sobre $k$, obtemos a entrada $(i,j)$ de $P^2P=P^3$.
 
-O resultado central da seção, as equações de Chapman--Kolmogorov, estende esse
-cálculo a quaisquer $m$ e $n$: somamos sobre o estado intermediário o produto das
-transições em $m$ passos pelas transições em $n$ passos, o que em forma matricial
-é $P(m+n)=P(m)P(n)$, identidade já embutida na definição $P(n)=P^n$. O problema
-se reduz, assim, a potências de $P$, que a \Cref{subsec:metodo-matricial} trata.
+Na próxima subseção, vamos provar que essa interpretação vale para qualquer
+potência $P^n$. Em seguida, vamos enunciar e demonstrar as equações de
+Chapman--Kolmogorov, que dizem como combinar dois trechos de comprimentos
+quaisquer somando sobre o estado intermediário.
 
 \subsection{Transições em \texorpdfstring{$n$}{n} Passos}\label{subsec:n-passos}
 
-Começamos por dar nome ao objeto de interesse. A definição é algébrica: a matriz
-em $n$ passos é a $n$-ésima potência da matriz de transição. O teorema seguinte
-mostra que ela tem o significado probabilístico esperado, e é aí que a
-propriedade de Markov entra.
+Para passar de $n$ a $n+1$ passos, podemos separar o último passo, como
+fizemos no cálculo de três passos. Se $P^n$ reúne as probabilidades em $n$
+passos, então $(P^n)_{ik}$ dá a probabilidade de ir de $i$ a $k$ nos primeiros
+$n$ passos. Pela propriedade de Markov, a probabilidade do último passo, de
+$k$ a $j$, é $p_{kj}$. Multiplicamos as duas probabilidades e somamos sobre os
+estados $k$, obtendo a entrada $(i,j)$ de $P^nP=P^{n+1}$.
+
+Essa multiplicação por $P$ a cada novo passo sugere a definição a seguir, em
+que tomamos $P^n$ como a matriz de transição em $n$ passos. Na proposição
+seguinte, verificamos que as séries que aparecem no cálculo de $P^n$ convergem
+quando $S$ é infinito. Em seguida, no teorema de interpretação probabilística,
+provamos por indução que as entradas de $P^n$ dão as probabilidades de
+transição em $n$ passos.
 
 \begin{definition}[Transições em $n$ passos]\label{def:transicao-n-passos}
-Para $n\geqslant0$, a \emph{matriz de transição em $n$ passos} é
+Para $n\geqslant0$, vamos chamar de \emph{matriz de transição em $n$ passos} a
+matriz definida por 
 \begin{equation}\label{eq:transicao-n-passos}
-  P(n)=P^n,
+  P(n)\equiv P^n,
 \end{equation}
 onde $P^0=I$ é a matriz identidade e $P^n$ é o produto de $n$ cópias de $P$.
-Escrevemos $p_{ij}(n)$ para a entrada $(i,j)$ de $P(n)$. Em particular,
+Vamos usar a notação $p_{ij}(n)$ para designar a entrada $(i,j)$ da matriz $P(n)$. Em particular,
 $p_{ij}(0)=\delta_{ij}$, o delta de Kronecker, e $p_{ij}(1)=p_{ij}$.
 \end{definition}
 
-A convenção em $n=0$ registra que em zero passos a cadeia não saiu do lugar, e
-para $n=1$ recuperamos $P$, por \eqref{eq:transicao}. Quando $S$ é infinito, o
+A convenção feita para $n=0$ serve para unificar a notação das fórmulas
+e pode ser interpretada da seguinte forma: em zero passos a cadeia não saiu do lugar.
+Para $n=1$, temos exatamente a matriz de probabilidades de transição em um passo, 
+por \eqref{eq:transicao}. Quando $S$ é infinito, o
 produto de matrizes envolve séries, e convém saber que elas convergem.
 
 \begin{proposition}\label{prop:potencia-estocastica}
-Se $P$ é estocástica, então $P^n$ está bem definida e é estocástica para todo
+Se $P$ é uma matriz estocástica, então $P^n$ está bem definida e também é uma matriz estocástica para todo
 $n\geqslant0$.
 \end{proposition}
 
@@ -1744,15 +1790,16 @@ $(i,j)$ de $P^{n+1}$ é a série
 \[
   \sum_{k\in S}p_{ik}(n)\,p_{kj},
 \]
-cujos termos são não negativos. Como $p_{kj}\leqslant1$, a soma é limitada por
+cujos termos são não negativos. Como $0\leqslant p_{kj}\leqslant1$, a soma é limitada por
 $\sum_{k\in S}p_{ik}(n)=1$, logo converge. Para as somas de linha,
 \[
   \sum_{j\in S}\sum_{k\in S}p_{ik}(n)\,p_{kj}
   =\sum_{k\in S}p_{ik}(n)\sum_{j\in S}p_{kj}
-  =\sum_{k\in S}p_{ik}(n)=1,
+  =\sum_{k\in S}p_{ik}(n)=1.
 \]
-onde a troca de ordem é legítima porque os termos são não negativos. Logo
-$P^{n+1}$ está bem definida e é estocástica.
+Na primeira igualdade, aplicamos \eqref{eq:troca-ordem-somas} para trocar a
+ordem das somas, pois os termos $p_{ik}(n)\,p_{kj}$ são não negativos.
+Logo $P^{n+1}$ está bem definida e é estocástica.
 \end{proof}
 
 A proposição resolve a pendência de \Cref{rem:matrizes-infinitas}: os produtos
@@ -1760,33 +1807,53 @@ que aparecem nestas notas são potências de uma matriz estocástica, e suas
 entradas são séries convergentes de termos não negativos.
 
 \begin{theorem}[Interpretação probabilística]\label{thm:interpretacao}
-Sejam $i,j\in S$ e $m,n\geqslant0$. Se $\mathbb{P}(X_m=i)>0$, então
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov homogênea com
+espaço de estados enumerável $S$, distribuição inicial $\lambda$ e matriz de
+transição $P$. Denote por $p_{ij}(n)$ a entrada $(i,j)$ de $P^n$.
+Fixe um instante $m\geqslant0$ e um estado $i\in S$ com
+$\mathbb{P}(X_m=i)>0$. Então, para todo inteiro $n\geqslant0$ e todo
+$j\in S$, vale
 \begin{equation}\label{eq:interpretacao}
   \mathbb{P}(X_{m+n}=j\mid X_m=i)=p_{ij}(n).
 \end{equation}
-Em particular, se $\lambda_i>0$, então
+Em particular, tomando $m=0$ e supondo $\lambda_i>0$, temos
 $p_{ij}(n)=\mathbb{P}(X_n=j\mid X_0=i)$.
 \end{theorem}
 
 \begin{proof}
-Indução sobre $n$. Para $n=0$, o membro esquerdo é
-$\mathbb{P}(X_m=j\mid X_m=i)$, que vale $\delta_{ij}=p_{ij}(0)$. Para $n=1$,
-ele é $\mathbb{P}(X_{m+1}=j\mid X_m=i)=p_{ij}=p_{ij}(1)$, pela homogeneidade.
-Suponha $n\geqslant1$ e o resultado válido para $n$; condicione em $X_{m+n}$:
-\begin{align*}
+Fixamos $m$ e $i$ como no enunciado e provamos \eqref{eq:interpretacao} por
+indução sobre $n$. Em zero passos, a cadeia ainda está em $i$, de modo que
+$\mathbb{P}(X_m=j\mid X_m=i)=\delta_{ij}=p_{ij}(0)$. Para $n=1$, a
+homogeneidade dá $\mathbb{P}(X_{m+1}=j\mid X_m=i)=p_{ij}=p_{ij}(1)$.
+
+Suponha que \eqref{eq:interpretacao} valha para algum $n\geqslant1$ e para
+todo estado de chegada. Para aproveitar a hipótese de indução, separamos
+os primeiros $n$ passos do último.
+Aplicaremos \eqref{eq:particao-condicional} à partição dada pelos valores de
+$X_{m+n}$, mantendo $X_m=i$ como condição de partida.
+
+Pela hipótese de indução, a probabilidade de chegar ao estado $k$ nos primeiros $n$
+passos é $\mathbb{P}(X_{m+n}=k\mid X_m=i)=p_{ik}(n)$. Se $p_{ik}(n)>0$,
+o evento $\{X_m=i\}\cap\{X_{m+n}=k\}$ tem probabilidade positiva. Para
+calcular a probabilidade do último passo, aplicamos o
+\Cref{thm:markov-estendida} no instante $m+n$ e usamos a homogeneidade.
+Obtemos
+\[
+  \mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k,\,X_m=i)
+  =\mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k)
+  =p_{kj}.
+\]
+
+Na segunda soma de \eqref{eq:particao-condicional}, a parcela de cada estado
+intermediário $k$ com $p_{ik}(n)>0$ é $p_{ik}(n)\,p_{kj}$. Podemos somar sobre
+todo $S$, pois esse produto vale zero quando $p_{ik}(n)=0$. Pela regra do
+produto de matrizes, obtemos
+\[
   \mathbb{P}(X_{m+n+1}=j\mid X_m=i)
-  &=\sum_{k\in S}\mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k,\,X_m=i)\,
-    \mathbb{P}(X_{m+n}=k\mid X_m=i)
-  \\[0.3cm]
-  &=\sum_{k\in S}p_{kj}\,p_{ik}(n)
-  \;=\;p_{ij}(n+1).
-\end{align*}
-No primeiro passo usamos o Teorema da Partição; as parcelas com
-$\mathbb{P}(\{X_{m+n}=k\}\cap\{X_m=i\})=0$ são nulas e não precisam de
-interpretação. No segundo, a propriedade de Markov estendida substitui a
-primeira condicional por $\mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k)=p_{kj}$, pela
-homogeneidade, e a hipótese de indução identifica o segundo fator com
-$p_{ik}(n)$. A última igualdade é a definição do produto de matrizes.
+  =\sum_{k\in S}p_{ik}(n)\,p_{kj}
+  =(P^nP)_{ij}
+  =p_{ij}(n+1).
+\]
 \end{proof}
 
 O teorema diz que $p_{ij}(n)$ é a probabilidade de ir de $i$ para $j$ em $n$
@@ -1801,19 +1868,24 @@ Sejam $i,j\in S$ e $m,n\geqslant0$. Então
 \end{theorem}
 
 \begin{proof}
-Suponha primeiro $\mathbb{P}(X_0=i)>0$. Pelo \Cref{thm:interpretacao}, o membro
-esquerdo é $\mathbb{P}(X_{m+n}=j\mid X_0=i)$. Se $m=0$, a identidade se reduz a
-$p_{ij}(n)=\sum_k\delta_{ik}p_{kj}(n)$, que é imediata. Suponha $m\geqslant1$.
-Condicionando no estado intermediário $X_m$ e usando o Teorema da Partição,
+Suponha primeiro $\mathbb{P}(X_0=i)>0$. Pelo \Cref{thm:interpretacao}, o lado esquerdo
+da igualdade acima é $\mathbb{P}(X_{m+n}=j\mid X_0=i)$. Se $m=0$, a identidade se reduz a
+$p_{ij}(n)=\sum_k\delta_{ik}p_{kj}(n)$. Se $n=0$, a soma é
+$\sum_k p_{ik}(m)\delta_{kj}=p_{ij}(m)$. Suponha agora $m,n\geqslant1$.
+Aplicamos \eqref{eq:particao-condicional} à partição pelos valores de $X_m$,
+mantendo $X_0=i$ fixo. Pelo \Cref{thm:interpretacao}, os termos com
+$\mathbb{P}(X_m=k\mid X_0=i)>0$ são os que têm $p_{ik}(m)>0$. Assim,
 \[
   \mathbb{P}(X_{m+n}=j\mid X_0=i)
-  =\sum_{k\in S}\mathbb{P}(X_m=k\mid X_0=i)\,
+  =\sum_{\substack{k\in S\\p_{ik}(m)>0}}
+    \mathbb{P}(X_m=k\mid X_0=i)\,
     \mathbb{P}(X_{m+n}=j\mid X_m=k,\,X_0=i).
 \]
 A propriedade de Markov estendida, aplicada com $H=\{X_0=i\}$ e
 $F=\{X_{m+n}=j\}$, remove $X_0=i$ do segundo fator, e o
 \Cref{thm:interpretacao} identifica os dois fatores com $p_{ik}(m)$ e
-$p_{kj}(n)$. As parcelas com $\mathbb{P}(X_m=k)=0$ são nulas.
+$p_{kj}(n)$. Na soma de produtos $p_{ik}(m)\,p_{kj}(n)$, podemos incluir os
+estados com $p_{ik}(m)=0$, cujas parcelas são nulas.
 
 Se $\mathbb{P}(X_0=i)=0$, tomamos a cadeia auxiliar de \Cref{rem:existencia} com
 distribuição inicial $\delta_i$ e a mesma matriz $P$. A identidade vale para ela,
