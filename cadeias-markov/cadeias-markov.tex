@@ -996,10 +996,12 @@ convergem, como mostra a \Cref{prop:potencia-estocastica}.
 
 \begin{remark}[Existência]\label{rem:existencia}
 Dada uma distribuição $\lambda$ sobre $S$ e uma matriz estocástica $P$, existe um
-espaço de probabilidade e uma cadeia de Markov nele com esses dados. A construção
+espaço de probabilidade e uma cadeia de Markov tomando valores em $S$, tal
+que $\lambda$ é sua distribuição inicial e $P$ sua matriz de transição. A construção
 usa um teorema geral de extensão de medidas (devido a Kolmogorov), aplicado ao
-espaço produto $S^{\{0,1,2,\ldots\}}$, e não a faremos aqui: nestas notas partimos
-sempre de uma cadeia dada e extraímos dela $(\lambda,P)$.
+espaço produto $S^{\{0,1,2,\ldots\}}$ e a apresentação detalhada desta construção foge
+ao escopo deste texto. Ao leitor interessado nesta construção pode
+consultar as referências \cite{MR2893652} e \cite{TEK2025MatUnb}.
 \end{remark}
 
 \subsection{Distribuições Conjuntas e a Propriedade de Markov Estendida}%
@@ -1637,7 +1639,15 @@ de uma matriz arbitrária $P=(p_{ij})_{i,j\in S}$
 \end{align*}
 
 
-
+Mais a frente será conveniente considerar
+uma família $(\lambda_i)_{i\in S}$ de números reais, indexada em $S$, como
+um ``vetor linha''. A razão disto é que se $P= (p_{ij})_{i,j\in S}$ é uma matriz
+também indexada em $S$, então podemos interpretar a notação $\lambda P$
+como sendo o produto à esquerda do vetor $\lambda$ pela matriz $P$ cuja $j$-ésima
+coordenada é dada pela seguinte expressão
+\begin{align}\label{form-prod-vet-matriz-esquerda}
+(\lambda P)_{j} = \sum_{k\in S}\lambda_{k}p_{kj}.
+\end{align}  
 
 
 
@@ -1917,7 +1927,9 @@ passos, qualquer que seja o instante de partida, e que essa probabilidade não
 depende de $\lambda$. 
 
 \begin{theorem}[Equações de Chapman--Kolmogorov]\label{thm:chapman-kolmogorov}
-Sejam $i,j\in S$ e $m,n\geqslant0$. Então
+Sejam $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov homogênea com
+espaço de estados enumerável $S$ e $P=(p_{ij})_{i,j\in S}$ sua matriz de transição. Para cada
+$i,j\in S$ e $m,n\geqslant0$ temos
 \begin{equation}\label{eq:chapman-kolmogorov}
   p_{ij}(m+n)=\sum_{k\in S}p_{ik}(m)\,p_{kj}(n).
 \end{equation}
@@ -1936,13 +1948,28 @@ correspondem a $p_{ik}(m)=0$, obtemos
   p_{ij}(m+n)=\sum_{k\in S}p_{ik}(m)\,p_{kj}(n).
 \]
 
-Se $\mathbb{P}(X_0=i)=0$, tomamos a cadeia auxiliar de \Cref{rem:existencia} com
-distribuição inicial $\delta_i$ e a mesma matriz $P$. A identidade vale para ela,
-e o membro esquerdo é, por definição, a entrada $(i,j)$ de $P(m+n)$; logo a série
-do membro direito converge e vale essa entrada.
+Suponha agora que $\mathbb{P}(X_0=i)=0$. Nesse caso, não podemos aplicar o
+argumento anterior diretamente à cadeia $\mathbf{X}$, pois a probabilidade
+condicional dado $\{X_0=i\}$ não está definida. Observe, porém, que os números
+$p_{ij}(m+n)$, $p_{ik}(m)$ e $p_{kj}(n)$ em \eqref{eq:chapman-kolmogorov} são,
+pela \Cref{def:transicao-n-passos}, entradas de potências de $P$; eles dependem
+apenas da matriz de transição $P$, e não da distribuição inicial da cadeia.
+Basta, portanto, verificar \eqref{eq:chapman-kolmogorov} para alguma cadeia de
+Markov homogênea com a mesma matriz de transição $P$ que parta de $i$ com
+probabilidade positiva. Como $P$ é uma matriz estocástica (pela
+\Cref{prop:matriz-estocastica}), a \Cref{rem:existencia} garante a existência
+de um espaço de probabilidade, com medida $\tilde{\mathbb{P}}$, e de uma cadeia
+de Markov homogênea auxiliar $\mathbf{Y}=(Y_n)_{n\geqslant0}$ em $S$ com matriz
+de transição $P$ e distribuição inicial concentrada no estado $i$, isto é, com
+$\tilde{\mathbb{P}}(Y_0=i)=1$ e $\tilde{\mathbb{P}}(Y_0=k)=0$ para todo
+$k\neq i$. Uma vez que $\tilde{\mathbb{P}}(Y_0=i)=1>0$, a cadeia $\mathbf{Y}$
+satisfaz a hipótese do caso já demonstrado. Aplicando o mesmo raciocínio a
+$\mathbf{Y}$, concluímos que a série $\sum_{k\in S}p_{ik}(m)\,p_{kj}(n)$
+converge e vale $p_{ij}(m+n)$, o que estabelece \eqref{eq:chapman-kolmogorov}
+também quando $\mathbb{P}(X_0=i)=0$.
 \end{proof}
 
-A identidade diz que a entrada $(i,j)$ de $P(m+n)$ pode ser calculada somando
+A identidade diz que a entrada $ij$ da matriz $P(m+n)$ pode ser calculada somando
 sobre o estado intermediário, e a prova mostra que a série envolvida converge. Em
 outras palavras, a associatividade do produto de matrizes vale para as potências
 de uma matriz estocástica, e somar sobre o estado intermediário corresponde a
@@ -1960,11 +1987,18 @@ isto é, a distribuição de $X_n$ é o vetor-linha $\lambda P^n$.
 \end{corollary}
 
 \begin{proof}
-Os eventos $\{X_0=i\}$ são dois a dois disjuntos e sua união tem probabilidade
-$1$, logo $\mathbb{P}(X_n=j)=\sum_i\mathbb{P}(X_n=j,\,X_0=i)$. Para cada $\lambda_i>0$,
+A coleção de eventos $\{X_0=i\}$, com $i \in S$ define uma partição do espaço amostral.
+Logo, para cada $j\in S$ fixado, temos a seguinte igualdade 
+\begin{align*}
+\mathbb{P}(X_n=j)= \sum_{i\in S} \mathbb{P}(X_n=j,\,X_0=i).
+\end{align*}
+Além do mais, para cada $\lambda_i>0$,
 a parcela correspondente neste somatório é igual a $\lambda_i\,p_{ij}(n)$, pelo \Cref{thm:interpretacao}. 
-Se $\lambda_i=0$, ela é nula e não contribui. A igualdade matricial segue de
-$P(n)=P^n$.
+Se $\lambda_i=0$, a parcela correspondente é nula e portanto não contribui
+e não altera o valor do somatório e portanto vale \eqref{eq:distribuicao-xn}.
+Para a igualdade matricial, basta observar que $P(n)=P^n$ e 
+usar a fórmula \eqref{form-prod-vet-matriz-esquerda} do produto 
+à esquerda de um vetor por uma matriz.
 \end{proof}
 
 Os três exemplos seguintes exercitam o teorema: um caso com fórmula fechada, um
@@ -1972,18 +2006,31 @@ caso em que as transições são coeficientes de uma função geradora e um caso
 finito resolvido por indução.
 
 \begin{example}[Transições do passeio aleatório]\label{ex:passeio-transicoes}
-Retomamos o passeio de \Cref{ex:passeio-cadeia}, com $S=\mathbb{Z}$,
-$\mathbb{P}(X_1=1)=p$ e $\mathbb{P}(X_1=-1)=q=1-p$. Como a lei dos incrementos
-não distingue pontos de partida, as transições dependem apenas da distância. Para
-um passeio iniciado em $0$,
+Retomamos o passeio aleatório do \Cref{ex:passeio-cadeia}, com espaço de
+estados $S=\mathbb{Z}$, incrementos independentes e identicamente distribuídos
+$X_1,X_2,\ldots$ em $\{-1,1\}$ tais que $\mathbb{P}(X_1=1)=p$ e
+$\mathbb{P}(X_1=-1)=q=1-p$, e posições dadas por $S_{n+1}=S_n+X_{n+1}$ (logo
+$S_n=S_0+X_1+\cdots+X_n$ para $n\geqslant1$). Em $n\geqslant1$ passos, o
+deslocamento $S_n-S_0=X_1+\cdots+X_n$ depende apenas dos incrementos e é
+independente do ponto de partida. Assim, a probabilidade de transição
+$p_{ij}(n)$ depende de $i$ e $j$ somente pelo deslocamento $j-i$:
 \[
-p_{0,j-i}(n)=\mathbb{P}(S_n=j-i\mid S_0=0),
+  p_{ij}(n)=\mathbb{P}(X_1+\cdots+X_n=j-i)=p_{0,j-i}(n),
 \]
-e a mesma probabilidade vale para um passeio iniciado em $i$, isto é,
-$p_{ij}(n)=p_{0,j-i}(n)$.
-Nas notas de aula sobre passeios aleatórios, a distribuição de $S_n$ foi obtida
-pelo argumento binomial. Sem repetir aquela dedução, o resultado é
+igualdade que também vale para $n=0$, pois $p_{ij}(0)=\delta_{ij}$.
+
+Se, em $n$ passos, o passeio dá $r$ passos $+1$ e os demais $n-r$ passos $-1$,
+seu deslocamento total é $r-(n-r)=2r-n$. Para ir de $i$ até $j$ em $n$ passos,
+precisamos então de $2r-n=j-i$, isto é,
 \[
+  r=\frac{n+j-i}{2}.
+\]
+Esse número é um inteiro em $\{0,1,\ldots,n\}$ se, e somente se,
+$|j-i|\leqslant n$ e $n+j-i$ é par; nesse caso, o número de passos $-1$ é
+$n-r=\frac{1}{2}(n-j+i)$. Pelo argumento binomial já obtido nas notas de aula
+sobre passeios aleatórios (com a convenção $0^0=1$ quando $p\in\{0,1\}$),
+temos
+\begin{equation}\label{eq:passeio-transicao-n}
 p_{ij}(n)=
 \begin{cases}
 \dbinom{n}{\frac{1}{2}(n+j-i)}\,
@@ -1992,76 +2039,239 @@ p^{\frac{1}{2}(n+j-i)}\,q^{\frac{1}{2}(n-j+i)},
 \\[0.7cm]
 0, & \text{caso contrário}.
 \end{cases}
-\]
+\end{equation}
 
-Vamos verificar \eqref{eq:chapman-kolmogorov} com essa fórmula. Escrevemos
-$k=i+a$; o fator $p_{ik}(m)$ só é positivo se $m+a$ é par e $|a|\leqslant m$, e o
-fator $p_{kj}(n)$ só é positivo se $n+j-i-a$ é par e $|j-i-a|\leqslant n$, de
-modo que apenas alguns $a$ contribuem. Quando $p_{ij}(m+n)>0$, temos
-$j-i\equiv m+n\pmod 2$ e as duas condições são compatíveis.
-
-Para tais $a$, os fatores valem
-\begin{align*}
-\binom{m}{\frac{1}{2}(m+a)}p^{\frac{1}{2}(m+a)}q^{\frac{1}{2}(m-a)} 
-\qquad \text{e}\qquad 
-\binom{n}{\frac{1}{2}(n+j-i-a)}p^{\frac{1}{2}(n+j-i-a)}
-q^{\frac{1}{2}(n-j+i+a)}.
-\end{align*} 
-Reunindo as potências de $p$ e de $q$,
-\begin{align*}
-\sum_{k\in S}p_{ik}(m)\,p_{kj}(n)
-= p^{\frac{1}{2}(m+n+j-i)}\,q^{\frac{1}{2}(m+n-j+i)}
-\sum_{a}\binom{m}{\tfrac{1}{2}(m+a)}
-\binom{n}{\tfrac{1}{2}(n+j-i-a)}.
-\end{align*}
-Com $r=\tfrac{1}{2}(m+a)$ e $N=\tfrac{1}{2}(m+n+j-i)$, a soma é
-$\sum_r\binom{m}{r}\binom{n}{N-r}=\binom{m+n}{N}$, a identidade de Vandermonde.
-Logo o membro direito de \eqref{eq:chapman-kolmogorov} fica
+Vamos verificar diretamente as equações de Chapman--Kolmogorov
+\eqref{eq:chapman-kolmogorov}, isto é,
 \[
-\binom{m+n}{\frac{1}{2}(m+n+j-i)}
-p^{\frac{1}{2}(m+n+j-i)}q^{\frac{1}{2}(m+n-j+i)},
+  p_{ij}(m+n)=\sum_{k\in\mathbb{Z}}p_{ik}(m)\,p_{kj}(n),
 \]
-que é exatamente $p_{ij}(m+n)$.
+a partir de \eqref{eq:passeio-transicao-n}, para quaisquer $i,j\in\mathbb{Z}$
+e $m,n\geqslant0$.
 
-Podemos verificar a validade desta afirmações em alguns casos particulares. 
-Por exemplo, podemos considerar o caso $i=j=0$, $m=n=2$ e $p=\tfrac12$. 
-Neste caso a fórmula afirma que 
-$$p_{00}(4)=\binom{4}{2}2^{-4}=\frac{6}{16}$$ 
-e a soma direta sobre $k\in\{-2,0,2\}$, com
-$p_{0,\pm2}(2)=\tfrac14$ e $p_{0,0}(2)=\tfrac12$, vale
-já que 
-$$\frac1{16}+\frac14+\frac1{16}=\frac6{16}.$$
+\smallskip
+\noindent\textbf{Caso 1.}
+Suponha que $|j-i|>m+n$ ou que $m+n+j-i$ seja ímpar. Por
+\eqref{eq:passeio-transicao-n}, o membro esquerdo é $p_{ij}(m+n)=0$. Para
+qualquer estado intermediário $k\in\mathbb{Z}$, valem a desigualdade
+triangular $|j-i|\leqslant |k-i|+|j-k|$ e a identidade
+\[
+  (m+k-i)+(n+j-k)=m+n+j-i.
+\]
+Se $|j-i|>m+n$, nenhum $k$ pode satisfazer simultaneamente $|k-i|\leqslant m$ e
+$|j-k|\leqslant n$; se $m+n+j-i$ é ímpar, os inteiros $m+k-i$ e $n+j-k$ não
+podem ser ambos pares. Em qualquer uma das situações, pelo menos um dos fatores
+$p_{ik}(m)$ ou $p_{kj}(n)$ é nulo para todo $k\in\mathbb{Z}$, de modo que o
+somatório também vale $0$.
+
+\smallskip
+\noindent\textbf{Caso 2.}
+Suponha agora que $|j-i|\leqslant m+n$ e que $m+n+j-i$ seja par. Para
+simplificar a notação, defina
+\[
+  N=\frac{m+n+j-i}{2}.
+\]
+Pelas condições deste caso, $N$ é um inteiro em $\{0,1,\ldots,m+n\}$ (o número
+total de passos $+1$ necessários para ir de $i$ até $j$ em $m+n$ passos), e
+\eqref{eq:passeio-transicao-n} dá
+\[
+  p_{ij}(m+n)=\binom{m+n}{N}\,p^{N}\,q^{m+n-N}.
+\]
+No membro direito de \eqref{eq:chapman-kolmogorov}, identifiquemos os estados
+intermediários $k\in\mathbb{Z}$ que podem contribuir para a soma. Por
+\eqref{eq:passeio-transicao-n}, $p_{ik}(m)$ só pode ser não nulo quando
+$|k-i|\leqslant m$ e $m+k-i$ é par, o que equivale a existir um inteiro
+$r\in\{0,1,\ldots,m\}$ (o número de passos $+1$ nos primeiros $m$ passos) tal
+que
+\[
+  r=\frac{m+k-i}{2},
+  \qquad\text{ou seja,}\qquad
+  k=i+2r-m.
+\]
+Para esse estado intermediário $k$, o número de passos $+1$ necessários nos
+últimos $n$ passos, de $k$ até $j$, é
+\[
+  \frac{n+j-k}{2}
+  =\frac{n+j-(i+2r-m)}{2}
+  =\frac{m+n+j-i}{2}-r
+  =N-r.
+\]
+Como $N$ e $r$ são inteiros, $n+j-k=2(N-r)$ já é automaticamente par; além
+disso, $|j-k|\leqslant n$ equivale a $0\leqslant N-r\leqslant n$, isto é,
+$N-n\leqslant r\leqslant N$. Combinando essa exigência com
+$0\leqslant r\leqslant m$, vemos que os estados $k$ que podem contribuir estão
+em correspondência um a um com os inteiros $r$ tais que
+\[
+  \max\{0,\,N-n\}\leqslant r\leqslant \min\{m,\,N\}.
+\]
+
+Para cada um desses valores de $r$ (com $k=i+2r-m$), a fórmula
+\eqref{eq:passeio-transicao-n} fornece
+\[
+  p_{ik}(m)=\binom{m}{r}\,p^{r}\,q^{m-r}
+  \qquad\text{e}\qquad
+  p_{kj}(n)=\binom{n}{N-r}\,p^{N-r}\,q^{n-(N-r)}.
+\]
+Ao multiplicar os dois fatores, as potências de $p$ e de $q$ se agrupam e
+deixam de depender de $r$ (o que reflete o fato de todas as trajetórias de $i$
+a $j$ em $m+n$ passos terem exatamente $N$ passos $+1$ e $m+n-N$ passos $-1$):
+\[
+  p_{ik}(m)\,p_{kj}(n)
+  =p^{N}\,q^{m+n-N}\,\binom{m}{r}\binom{n}{N-r}.
+\]
+Somando sobre todos os $r$ admissíveis e colocando $p^{N}q^{m+n-N}$ em
+evidência, obtemos
+\[
+  \sum_{k\in\mathbb{Z}}p_{ik}(m)\,p_{kj}(n)
+  =p^{N}\,q^{m+n-N}
+   \sum_{r=\max\{0,\,N-n\}}^{\min\{m,\,N\}}\binom{m}{r}\binom{n}{N-r}.
+\]
+A soma restante é igual a $\binom{m+n}{N}$, pela identidade de Vandermonde:
+escolher $N$ posições para os passos $+1$ dentre os $m+n$ passos totais
+equivale a escolher $r$ delas entre os $m$ primeiros passos e as $N-r$
+restantes entre os $n$ últimos, somando sobre todos os valores possíveis de $r$
+(exatamente aqueles com $0\leqslant r\leqslant m$ e $0\leqslant N-r\leqslant n$).
+Logo,
+\[
+  \sum_{k\in\mathbb{Z}}p_{ik}(m)\,p_{kj}(n)
+  =\binom{m+n}{N}\,p^{N}\,q^{m+n-N}
+  =p_{ij}(m+n).
+\]
+
+Para ilustrar com um caso particular, considere $i=j=0$, $m=n=2$ e
+$p=q=\tfrac{1}{2}$. Em $4$ passos, voltar à origem exige $N=2$ passos $+1$ e
+$2$ passos $-1$, de modo que \eqref{eq:passeio-transicao-n} dá
+\[
+  p_{00}(4)=\binom{4}{2}\left(\frac{1}{2}\right)^{4}=\frac{6}{16}=\frac{3}{8}.
+\]
+Por outro lado, após $2$ passos a partir de $0$, os únicos estados
+intermediários alcançáveis são $k\in\{-2,0,2\}$ (correspondentes a
+$r\in\{0,1,2\}$). Como
+$p_{0,-2}(2)=p_{-2,0}(2)=\tfrac{1}{4}$, $p_{0,0}(2)=\tfrac{1}{2}$ e
+$p_{0,2}(2)=p_{2,0}(2)=\tfrac{1}{4}$, a soma de Chapman--Kolmogorov fornece
+\begin{align*}
+  \sum_{k\in\mathbb{Z}}p_{0k}(2)\,p_{k0}(2)
+  &=p_{0,-2}(2)\,p_{-2,0}(2)+p_{0,0}(2)\,p_{0,0}(2)+p_{0,2}(2)\,p_{2,0}(2)\\
+  &=\frac{1}{4}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{1}{2}
+    +\frac{1}{4}\cdot\frac{1}{4}
+   =\frac{1}{16}+\frac{1}{4}+\frac{1}{16}=\frac{6}{16}=\frac{3}{8},
+\end{align*}
+confirmando o valor obtido pela fórmula fechada.
 \end{example}
 
 
 \bigskip 
 
-\begin{example}[Transições em dois passos na ramificação]\label{ex:ramificacao-transicoes}
-Retomamos o processo de \Cref{ex:ramificacao-cadeia}, com
-$S=\{0,1,2,\ldots\}$ e $p_{ij}=\mathbb{P}(C_{1,1}+\cdots+C_{1,i}=j)$, em que as
-variáveis $C_{1,u}$ são independentes, identicamente distribuídas (com a mesma
-distribuição de $C$) e independentes de $Z_0$.
-Seja $G(s)=\mathbb{E}[s^{C}]$ e $[s^j]H(s)$ o coeficiente de $s^j$ em $H$.
+\begin{example}[Transições em dois passos no processo de ramificação]\label{ex:ramificacao-transicoes}
+Retomamos o processo de ramificação do \Cref{ex:ramificacao-cadeia}, com espaço
+de estados $S=\{0,1,2,\ldots\}$ e tamanhos de geração $(Z_n)_{n\geqslant0}$.
+Para cada $i\geqslant1$ e $j\geqslant0$, a probabilidade de transição em um
+passo é
+\[
+  p_{ij}=\mathbb{P}(C_{1,1}+\cdots+C_{1,i}=j),
+\]
+em que as variáveis aleatórias $C_{1,1},C_{1,2},\ldots$ são independentes,
+identicamente distribuídas (com a mesma distribuição de uma variável $C$
+tomando valores em $S$) e independentes de $Z_0$; para $i=0$, vale
+$p_{0j}=\mathds{1}_{\{j=0\}}$.
 
-Por \eqref{eq:chapman-kolmogorov}, $p_{ij}(2)=\sum_k p_{ik}p_{kj}$. Multiplicando
-por $s^j$, somando em $j$ e trocando a ordem das somas, o que é lícito porque os
-termos são não negativos,
+Queremos descrever as probabilidades de transição em dois passos, dadas pelas
+equações de Chapman--Kolmogorov \eqref{eq:chapman-kolmogorov}:
 \[
-\sum_{j\geqslant0}p_{ij}(2)\,s^j
-=\sum_{k\geqslant0}p_{ik}\sum_{j\geqslant0}p_{kj}\,s^j
-=\sum_{k\geqslant0}p_{ik}\,G(s)^k.
+  p_{ij}(2)=\sum_{k\geqslant0}p_{ik}\,p_{kj}.
 \]
-O último membro é a função geradora de $Z_1$ condicionada a $Z_0=i$, avaliada no
-ponto $G(s)$ em vez de $s$. Como $Z_1$ é soma de $i$ cópias independentes de
-$C$, essa função geradora é $G(\cdot)^i$, donde
+Em geral, não há uma fórmula fechada simples para $p_{ij}$ nem para essa soma.
+Porém, como $p_{ij}$ é a distribuição de uma soma de $i$ cópias independentes
+de $C$, convém usar a \emph{função geradora de probabilidade} de $C$, definida
+para $s\in[0,1]$ por
 \[
-p_{ij}(2)=[s^j]\,G\bigl(G(s)\bigr)^i.
+  G(s)=\mathbb{E}[s^{C}]=\sum_{m\geqslant0}\mathbb{P}(C=m)\,s^{m}
 \]
-Neste exemplo, as equações de Chapman--Kolmogorov dizem que a função geradora em
-dois passos é a composição das funções geradoras de um passo. A mesma leitura
-vale para mais passos, iterando $G$. Nas notas de aula sobre o processo de
-ramificação, essa composição foi usada para estudar o tamanho da população ao
-longo das gerações.
+(adotando a convenção usual $0^{0}=1$), pois funções geradoras transformam
+somas de variáveis independentes em produtos.
+
+Vamos começar calculando a função geradora associada a uma linha arbitraria da matriz
+de transição $P$, isto é, $\sum_{m\geqslant0}p_{rm}\,t^{m}$, para $r\in S$ e
+$t\in[0,1]$. Se $r=0$, temos $p_{0m}=\mathds{1}_{\{m=0\}}$, donde
+$\sum_{m\geqslant0}p_{0m}\,t^{m}=t^{0}=1=G(t)^{0}$. Se $r\geqslant1$, como
+$p_{rm}=\mathbb{P}(C_{1,1}+\cdots+C_{1,r}=m)$ e as variáveis
+$C_{1,1},\ldots,C_{1,r}$ são independentes e têm a mesma distribuição de $C$,
+obtemos
+\begin{align*}
+  \sum_{m\geqslant0}p_{rm}\,t^{m}
+  &=\sum_{m\geqslant0}\mathbb{P}(C_{1,1}+\cdots+C_{1,r}=m)\,t^{m}
+   =\mathbb{E}\bigl[t^{C_{1,1}+\cdots+C_{1,r}}\bigr]\\
+  &=\mathbb{E}\bigl[t^{C_{1,1}}\cdots t^{C_{1,r}}\bigr]
+   =\prod_{u=1}^{r}\mathbb{E}\bigl[t^{C_{1,u}}\bigr]
+   =G(t)^{r}.
+\end{align*}
+Assim, para todo $r\geqslant0$ e todo $t\in[0,1]$, vale a identidade de um
+passo
+\begin{equation}\label{eq:ramificacao-fgeradora-1passo}
+  \sum_{m\geqslant0}p_{rm}\,t^{m}=G(t)^{r}.
+\end{equation}
+
+Agora, vamos fixar $i\in S$ e $s\in[0,1]$, e calcular a função geradora da linha
+$i$ de $P^{2}$, isto é, $\sum_{j\geqslant0}p_{ij}(2)\,s^{j}$. Substituindo
+$p_{ij}(2)=\sum_{k\geqslant0}p_{ik}\,p_{kj}$ e trocando a ordem das somas (o
+que é lícito por \eqref{eq:troca-ordem-somas}, pois
+$p_{ik}\,p_{kj}\,s^{j}\geqslant0$ para todo $s\in[0,1]$), chegamos a
+\begin{align*}
+  \sum_{j\geqslant0}p_{ij}(2)\,s^{j}
+  &=\sum_{j\geqslant0}\Bigl(\sum_{k\geqslant0}p_{ik}\,p_{kj}\Bigr)s^{j}
+   =\sum_{k\geqslant0}p_{ik}\sum_{j\geqslant0}p_{kj}\,s^{j}\\
+  &\overset{\eqref{eq:ramificacao-fgeradora-1passo}}{=}
+   \sum_{k\geqslant0}p_{ik}\,G(s)^{k},
+\end{align*}
+onde aplicamos \eqref{eq:ramificacao-fgeradora-1passo} na soma interna com
+$r=k$ e $t=s$. Como $s\in[0,1]$ e
+$G(s)=\sum_{m\geqslant0}\mathbb{P}(C=m)\,s^{m}$, temos
+$0\leqslant G(s)\leqslant G(1)=1$; logo o número $t=G(s)$ também pertence a
+$[0,1]$. Aplicando \eqref{eq:ramificacao-fgeradora-1passo} uma segunda vez,
+agora com $r=i$ e $t=G(s)$, obtemos
+\begin{equation}\label{eq:ramificacao-fgeradora-2passos}
+  \sum_{j\geqslant0}p_{ij}(2)\,s^{j}
+  =\sum_{k\geqslant0}p_{ik}\,G(s)^{k}
+  =\bigl(G(G(s))\bigr)^{i},
+  \qquad s\in[0,1].
+\end{equation}
+
+Como uma série de potências em $[0,1]$ determina univocamente seus
+coeficientes, cada probabilidade $p_{ij}(2)$ é o coeficiente de $s^{j}$ na
+expansão em série de potências de $\bigl(G(G(s))\bigr)^{i}$. Denotando por
+$[s^{j}]\,H(s)$ o coeficiente de $s^{j}$ na série de potências de $H(s)$,
+podemos escrever
+\[
+  p_{ij}(2)=[s^{j}]\,\bigl(G(G(s))\bigr)^{i}.
+\]
+
+A identidade \eqref{eq:ramificacao-fgeradora-2passos} tem uma interpretação
+direta. Partindo de um único indivíduo ($i=1$), a função geradora da segunda
+geração é a composição $G(G(s))$ da função geradora de um passo com
+ela mesma; partindo de $i$ indivíduos, obtemos a potência
+$(G(G(s)))^{i}$, pois as $i$ linhagens evoluem de forma independente.
+Repetindo o mesmo argumento por indução sobre $n$ com
+\eqref{eq:chapman-kolmogorov}, vê-se que a função geradora em $n$ passos
+partindo de $i$ indivíduos é $(G^{(n)}(s))^{i}$, onde $G^{(n)}$
+denota a $n$-ésima iterada de $G$ (com $G^{(1)}=G$ e
+$G^{(n+1)}=G\circ G^{(n)}$). Nas notas de aula sobre o processo de ramificação,
+essa iteração de funções geradoras foi usada para estudar o tamanho da
+população ao longo das gerações.
+
+Para ilustrar o cálculo dos coeficientes, considere o caso simples em que cada
+indivíduo morre sem deixar descendentes com probabilidade $q$ ou se divide em
+dois indivíduos com probabilidade $p=1-q$, isto é, $\mathbb{P}(C=0)=q$ e
+$\mathbb{P}(C=2)=p$. Então $G(s)=q+ps^{2}$ e, partindo de um indivíduo ($i=1$),
+\[
+  G\bigl(G(s)\bigr)
+  =q+p(q+ps^{2})^{2}
+  =(q+pq^{2})+2p^{2}q\,s^{2}+p^{3}s^{4}.
+\]
+Lendo os coeficientes das potências de $s$, obtemos imediatamente
+$p_{10}(2)=q+pq^{2}$, $p_{12}(2)=2p^{2}q$, $p_{14}(2)=p^{3}$ e $p_{1j}(2)=0$
+para todos os demais $j\geqslant0$ (por exemplo, $p_{10}(2)=q+pq^{2}$ soma os
+dois modos de a população se extinguir até a segunda geração: o indivíduo
+inicial morre na primeira geração, ou se divide em dois que morrem na segunda).
 \end{example}
 
 \begin{example}[Cadeia triangular]\label{ex:cadeia-triangular}
@@ -2079,7 +2289,7 @@ a terceira sejam $(1,0,0)$ e $(0,0,1)$. Como $P^{n+1}=P\cdot P^n$,
 cada linha de $P^{n+1}$ é combinação das linhas de $P^n$ com pesos dados pela
 linha correspondente de $P$. Para a segunda,
 \[
-p_{2\cdot}(n+1)=\tfrac12\,p_{2\cdot}(n)+\tfrac12\,p_{3\cdot}(n)
+p_{2\bullet}(n+1)=\tfrac12\,p_{2\bullet}(n)+\tfrac12\,p_{3\bullet}(n)
 =\Bigl(0,\,2^{-(n+1)},\,1-2^{-(n+1)}\Bigr),
 \]
 enquanto a primeira e a terceira não mudam, pois $P$ tem $1$ na diagonal nessas
@@ -2112,17 +2322,17 @@ ponto ao estudar a convergência das cadeias nas próximas notas de aula.
 Encerramos a subseção com a convenção de álgebra linear destas notas.
 
 \begin{remark}[Vetores-linha e álgebra linear]\label{rem:algebra-linear}
-Adotamos a convenção de que as distribuições sobre $S$ são vetores-linha e agem à
+Adotamos anteriormente a convenção de que as distribuições sobre $S$ são vetores-linha e agem à
 esquerda das matrizes: se $X_0$ tem distribuição $\lambda$, então $X_1$ tem
 distribuição $\lambda P$ e $X_n$ tem distribuição $\lambda P^n$, isto é,
 $\mathbb{P}(X_n=j)=(\lambda P^n)_j$, que é \eqref{eq:distribuicao-xn}. A matriz
 $P$ codifica, assim, o operador linear que leva a distribuição de $X_n$ à de
-$X_{n+1}$; condicionando em um estado, lemos uma linha de $P^n$.
+$X_{n+1}$.
 
-Quando for preciso distinguir os tipos de vetor, escrevemos $\lambda'$ para a
-transposta de $\lambda$, um vetor-coluna, e o mesmo objeto aparece como
-$\lambda P^n$ ou como $(\lambda P^n)'$; vale ainda $(AB)'=B'A'$, convenção que
-mantemos sem comentários nas subseções seguintes.
+Quando for preciso distinguir os tipos de vetores, vamos usar a notação 
+$\lambda^{T}$ para designar o vetor transposto de $\lambda$, que pode ser pensado 
+como um vetor-coluna. Neste contexto um pouco mais geral, de matrizes indexadas em $S$,
+também vale a igualdade $(AB)^{T}=B^{T}A^{T}$.
 \end{remark}
 
 \subsection{O Exemplo de Dois Estados}\label{subsec:dois-estados}
@@ -2186,21 +2396,19 @@ Expandindo o produto, obtemos
 \[ \kappa^2-(2-\alpha-\beta)\kappa+(1-\alpha-\beta)=0. \]
 As raízes são
 \[ \kappa_1=1,\qquad \kappa_2=1-\alpha-\beta. \]
-De fato, a substituição de $\kappa_1=1$ no polinômio fornece
-\[ 1-(2-\alpha-\beta)+(1-\alpha-\beta)=0, \]
-e a substituição de $\kappa_2$ também o anula. Como a soma e o produto dessas
-raízes são $2-\alpha-\beta$ e $1-\alpha-\beta$, elas são todas as raízes.
 
-Temos $\kappa_1\neq\kappa_2$, pois $\alpha+\beta>0$. Logo, $P$ é diagonalizável,
+Note que $\kappa_1\neq\kappa_2$, pois $\alpha+\beta>0$. Logo, $P$ é diagonalizável,
 e existem uma matriz invertível $U$ e $K=\operatorname{diag}(1,\kappa_2)$ tais
 que $P=U^{-1}KU$. Consequentemente,
 \[ P^n=U^{-1}\begin{pmatrix}1&0\\0&\kappa_2^n\end{pmatrix}U. \]
-Como as entradas de $U^{-1}$ e de $U$ não dependem de $n$, a entrada $p_{11}(n)$
-tem a forma
+Como as entradas de $U^{-1}$ e de $U$ não dependem de $n$, podemos afirmar que a entrada $p_{11}(n)$
+é da forma
 \[ p_{11}(n)=A+B\kappa_2^n. \]
-Em vez de calcular $U$, determinamos $A$ e $B$ pelos valores que já conhecemos:
+Em vez de calcular $U$, vamos determinar os valores de $A$ e $B$ 
+usando as informações que conhecemos:
 \[ p_{11}(0)=1,\qquad p_{11}(1)=1-\alpha. \]
-Isso fornece o sistema
+Substituindo estes valores na igualdade $p_{11}(n)=A+B\kappa_2^n$, ficamos com 
+o seguinte sistema linear
 \[ A+B=1,\qquad A+B(1-\alpha-\beta)=1-\alpha. \]
 Subtraindo as equações, obtemos $B(\alpha+\beta)=\alpha$ e, portanto,
 \[ A=\frac{\beta}{\alpha+\beta},\qquad B=\frac{\alpha}{\alpha+\beta}. \]
@@ -2212,7 +2420,7 @@ $p_{22}(1)=1-\beta$, completa o cálculo:
 \[
   P^n=\frac{1}{\alpha+\beta}
   \begin{pmatrix}
-    \beta+\alpha\kappa_2^n&\alpha-\alpha\kappa_2^n\\
+    \beta+\alpha\kappa_2^n&\alpha-\alpha\kappa_2^n\\[0.2cm]
     \beta-\beta\kappa_2^n&\alpha+\beta\kappa_2^n
   \end{pmatrix}.
 \]
@@ -2298,7 +2506,7 @@ valem mesmo sem diagonalização.
 Seja $P$ uma matriz estocástica $N\times N$, e considere seus autovalores,
 possivelmente complexos.
 \begin{enumerate}[label=(\alph*)]
-  \item O número $1$ é autovalor de $P$, com autovetor à direita $\mathbf{1}'$.
+  \item O número $1$ é autovalor de $P$, com autovetor à direita $\mathbf{1}^{T}$.
   \item Todo autovalor $\kappa$ de $P$ satisfaz $|\kappa|\leqslant1$.
   \item Se todas as entradas de $P$ são positivas, então todo autovalor
   $\kappa\neq1$ satisfaz $|\kappa|<1$.
@@ -2309,8 +2517,8 @@ possivelmente complexos.
 \smallskip
 \noindent\textbf{Parte 1.}
 Como cada linha de $P$ soma $1$, temos, para cada $i$,
-\[ (P\mathbf{1}')_i=\sum_{j=1}^Np_{ij}=1. \]
-Logo, $P\mathbf{1}'=\mathbf{1}'$. Como $\mathbf{1}'\neq0$, isso prova que $1$
+\[ (P\mathbf{1}^{T})_i=\sum_{j=1}^Np_{ij}=1. \]
+Logo, $P\mathbf{1}^{T}=\mathbf{1}^{T}$. Como $\mathbf{1}^{T}\neq0$, isso prova que $1$
 é autovalor.
 
 \smallskip
@@ -2348,7 +2556,7 @@ Todos os números complexos $p_{ij}x_j$ são não nulos, pois já sabemos que
 $|x_j|=|x_i|>0$. A igualdade na desigualdade triangular implica que todos têm
 o mesmo argumento. Como os pesos $p_{ij}$ são reais e positivos, os próprios
 $x_j$ têm o mesmo argumento; como também têm o mesmo módulo, segue que
-$x_j=x_i$ para todo $j$. Portanto, $x=x_i\mathbf{1}'$.
+$x_j=x_i$ para todo $j$. Portanto, $x=x_i\mathbf{1}^{T}$.
 Pela Parte 1, $Px=x$, enquanto a definição de autovetor dá $Px=\kappa x$.
 Como $x\neq0$, concluímos que $\kappa=1$. Assim, se $\kappa\neq1$, não podemos
 ter $|\kappa|=1$; junto com a Parte 2, isso fornece $|\kappa|<1$.
@@ -2383,25 +2591,25 @@ $k\geqslant2$, a equação \eqref{eq:potencia-matriz} fornece o limite entrada a
 Resta identificar a estrutura de $L$. Para isso, usaremos a informação
 probabilística de que as linhas de $P$ somam $1$.
 
-Como $P\mathbf{1}'=\mathbf{1}'$ e $UP=KU$, temos
-\[ KU\mathbf{1}'=U\mathbf{1}'. \]
+Como $P\mathbf{1}^{T}=\mathbf{1}^{T}$ e $UP=KU$, temos
+\[ KU\mathbf{1}^{T}=U\mathbf{1}^{T}. \]
 Na $k$-ésima coordenada, essa igualdade diz que
-\[ \kappa_k(U\mathbf{1}')_k=(U\mathbf{1}')_k. \]
+\[ \kappa_k(U\mathbf{1}^{T})_k=(U\mathbf{1}^{T})_k. \]
 Para $k\geqslant2$, temos $\kappa_k\neq1$, pois $|\kappa_k|<1$;
-logo, $(U\mathbf{1}')_k=0$. Portanto,
-\[ U\mathbf{1}'=(c,0,\ldots,0)' \]
+logo, $(U\mathbf{1}^{T})_k=0$. Portanto,
+\[ U\mathbf{1}^{T}=(c,0,\ldots,0)^{T} \]
 para algum escalar $c$. Além disso, $c\neq0$, pois $U$ é invertível e
-$\mathbf{1}'\neq0$. Multiplicando a igualdade por $U^{-1}$, obtemos
-\[ \mathbf{1}'=cU^{-1}e_1, \]
-onde $e_1=(1,0,\ldots,0)'$. Isso mostra que a primeira coluna de $U^{-1}$,
-que é $U^{-1}e_1$, é o vetor constante $(1/c)\mathbf{1}'$.
+$\mathbf{1}^{T}\neq0$. Multiplicando a igualdade por $U^{-1}$, obtemos
+\[ \mathbf{1}^{T}=cU^{-1}e_1, \]
+onde $e_1=(1,0,\ldots,0)^{T}$. Isso mostra que a primeira coluna de $U^{-1}$,
+que é $U^{-1}e_1$, é o vetor constante $(1/c)\mathbf{1}^{T}$.
 
 Se $(U_{11},\ldots,U_{1N})$ denota a primeira linha de $U$, podemos calcular
 \[
-  L=\frac{1}{c}\mathbf{1}'(U_{11},\ldots,U_{1N})=\mathbf{1}'\pi,
+  L=\frac{1}{c}\mathbf{1}^{T}(U_{11},\ldots,U_{1N})=\mathbf{1}^{T}\pi,
   \qquad \pi=\left(\frac{U_{11}}{c},\ldots,\frac{U_{1N}}{c}\right).
 \]
-O produto $\mathbf{1}'\pi$ é uma matriz cujas linhas são todas iguais a $\pi$.
+O produto $\mathbf{1}^{T}\pi$ é uma matriz cujas linhas são todas iguais a $\pi$.
 Consequentemente,
 \[ p_{ij}(n)\longrightarrow\pi_j \]
 para cada $j$, sem dependência de $i$. Em particular, $\pi_j\geqslant0$,
@@ -2409,17 +2617,17 @@ porque é o limite de números não negativos.
 
 Vamos verificar as duas propriedades algébricas de $\pi$ que generalizam o
 exemplo de dois estados. Como $P^nP=P^{n+1}$, a passagem ao limite dá $LP=L$.
-Substituindo $L=\mathbf{1}'\pi$, obtemos
-\[ \mathbf{1}'(\pi P)=\mathbf{1}'\pi. \]
+Substituindo $L=\mathbf{1}^{T}\pi$, obtemos
+\[ \mathbf{1}^{T}(\pi P)=\mathbf{1}^{T}\pi. \]
 Comparando qualquer linha dessas matrizes, concluímos que $\pi P=\pi$.
-Além disso, $P^n\mathbf{1}'=\mathbf{1}'$ para todo $n$, pois $P^n$ também é
-estocástica. No limite, $L\mathbf{1}'=\mathbf{1}'$. Por outro lado,
-\[ L\mathbf{1}'=\mathbf{1}'\pi\mathbf{1}'
-  =\left(\sum_{j=1}^N\pi_j\right)\mathbf{1}', \]
+Além disso, $P^n\mathbf{1}^{T}=\mathbf{1}^{T}$ para todo $n$, pois $P^n$ também é
+estocástica. No limite, $L\mathbf{1}^{T}=\mathbf{1}^{T}$. Por outro lado,
+\[ L\mathbf{1}^{T}=\mathbf{1}^{T}\pi\mathbf{1}^{T}
+  =\left(\sum_{j=1}^N\pi_j\right)\mathbf{1}^{T}, \]
 e, portanto, $\sum_{j=1}^N\pi_j=1$. Assim, $\pi$ é uma distribuição sobre $S$,
 e todas as linhas do limite coincidem com essa distribuição.
 Se $\lambda$ é a distribuição inicial, concluímos ainda que
-\[ \lambda P^n\longrightarrow\lambda\mathbf{1}'\pi
+\[ \lambda P^n\longrightarrow\lambda\mathbf{1}^{T}\pi
   =\Bigl(\sum_{i=1}^N\lambda_i\Bigr)\pi=\pi. \]
 Logo, as probabilidades marginais de $X_n$ têm o mesmo limite, qualquer que seja $\lambda$.
 
@@ -2515,8 +2723,8 @@ Sugestão: numere os vértices e use a matriz
 \[
   P=
   \begin{pmatrix}
-    0 & \tfrac12 & \tfrac12\\
-    \tfrac12 & 0 & \tfrac12\\
+    0 & \tfrac12 & \tfrac12\\[0.2cm]
+    \tfrac12 & 0 & \tfrac12\\[0.2cm]
     \tfrac12 & \tfrac12 & 0
   \end{pmatrix}.
 \]
@@ -2569,9 +2777,9 @@ Considere uma cadeia em $S=\{1,2,3,4\}$ com matriz de transição
 \[
   P=
   \begin{pmatrix}
-    \tfrac12 & \tfrac12 & 0 & 0\\
-    0 & \tfrac12 & \tfrac12 & 0\\
-    0 & 0 & \tfrac12 & \tfrac12\\
+    \tfrac12 & \tfrac12 & 0 & 0\\[0.2cm]
+    0 & \tfrac12 & \tfrac12 & 0\\[0.2cm]
+    0 & 0 & \tfrac12 & \tfrac12\\[0.2cm]
     0 & 0 & 0 & 1
   \end{pmatrix}.
 \]
