@@ -534,10 +534,10 @@ obtemos
 \begin{equation}\label{eq:particao-condicional}
   \mathbb{P}(A\mid C)
   =\sum_{k\in K}\mathbb{P}(A\cap B_k\mid C)
-  =\sum_{\substack{k\in K\\\mathbb{P}(B_k\mid C)>0}}
+  =\sum_{\substack{k\in K\\[0.1cm] \mathbb{P}(B_k\mid C)>0}}
      \mathbb{P}(A\mid C,B_k)\,\mathbb{P}(B_k\mid C).
 \end{equation}
-Na primeira soma, repartimos $A$ conforme a parte $B_k$ que ocorre. Na
+Na primeira soma, decompomos $A$ conforme a parte $B_k$ que ocorre. Na
 segunda, calculamos cada parcela como o produto de duas probabilidades.
 Se $\mathbb{P}(B_k\mid C)=0$, a parcela $\mathbb{P}(A\cap B_k\mid C)$ é zero,
 e o índice $k$ fica fora da segunda soma. Tomando $C=\Omega$, recuperamos
@@ -1680,30 +1680,65 @@ condicionamos no seu valor e somamos sobre todos os valores possíveis. Em
 outras palavras, resolvemos primeiro o problema mais fácil, com $X_1$
 conhecido, e depois somamos sobre os valores que $X_1$ pode assumir.
 
-Pela primeira igualdade de \eqref{eq:particao-condicional} e considerando a decomposição 
-do evento $\{X_2=j\}$ em termos da partição induzida pela variável aleatória $X_1$, 
-mantendo $X_0=i$ fixo, temos
+A proposição a seguir dá a fórmula para essa decomposição. Podemos escolher
+qualquer instante entre a partida e a chegada para dividir o percurso em dois
+trechos.
+
+\begin{proposition}[Decomposição pelo estado intermediário]\label{prop:estado-intermediario}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov homogênea com
+espaço de estados enumerável $S$. Sejam $r,s,t$ três instantes com
+$0\leqslant r<s<t$. Se $i,j\in S$ e $\mathbb{P}(X_r=i)>0$, então
+\begin{equation}\label{eq:estado-intermediario}
+  \mathbb{P}(X_t=j\mid X_r=i)
+  =\sum_{\substack{k\in S\\[0.1cm]\mathbb{P}(X_s=k\mid X_r=i)>0}}
+    \mathbb{P}(X_t=j\mid X_s=k)\, \mathbb{P}(X_s=k\mid X_r=i).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Mantemos fixada a condição de partida $X_r=i$ e repartimos o evento de
+chegada $\{X_t=j\}$ conforme o estado ocupado no instante $s$. Os eventos
+$\{X_s=k\}$, $k\in S$, são dois a dois disjuntos e sua união é $\Omega$,
+pois a cadeia ocupa exatamente um estado no instante $s$. Na primeira
+igualdade de \eqref{eq:particao-condicional}, tomamos $C=\{X_r=i\}$,
+$A=\{X_t=j\}$ e $B_k=\{X_s=k\}$. Isso dá
+\begin{align}\label{eq-aux1-soma-markov}
+  \mathbb{P}(X_t=j\mid X_r=i)
+  =\sum_{k\in S}\mathbb{P}(X_t=j,\,X_s=k\mid X_r=i).
+\end{align}
+
+Se $\mathbb{P}(X_s=k\mid X_r=i)=0$, a parcela correspondente é zero, pois
+$\{X_t=j,\,X_s=k\}\subseteq\{X_s=k\}$.
+Para cada $k$ com $\mathbb{P}(X_s=k\mid X_r=i)>0$, o evento
+$\{X_r=i\}\cap\{X_s=k\}$ tem probabilidade positiva. Podemos então
+usar a regra do produto, como na segunda soma de
+\eqref{eq:particao-condicional}, para escrever a parcela na forma
 \[
-  \mathbb{P}(X_2=j\mid X_0=i)
-  =\sum_{k\in S}\mathbb{P}(X_2=j,\,X_1=k\mid X_0=i).
+  \mathbb{P}(X_t=j,\,X_s=k\mid X_r=i)
+  =\mathbb{P}(X_t=j\mid X_r=i,\,X_s=k)\,
+   \mathbb{P}(X_s=k\mid X_r=i).
 \]
-Fixemos $k$ com $p_{ik}>0$; as parcelas com $p_{ik}=0$ são nulas e não
-contribuem. Pela regra do produto para probabilidades condicionais, a parcela
-correspondente se fatora em
+O fator $\mathbb{P}(X_s=k\mid X_r=i)$ descreve o primeiro trecho, de $i$ a
+$k$. Para simplificar o fator do segundo trecho, tomamos o instante $s$
+como presente. Como $r<s<t$, o evento $H=\{X_r=i\}$ pertence ao passado e
+$F=\{X_t=j\}$ pertence ao futuro. Pelo \Cref{thm:markov-estendida},
 \[
-  \mathbb{P}(X_2=j,\,X_1=k\mid X_0=i)
-  =\mathbb{P}(X_1=k\mid X_0=i)\cdot
-   \mathbb{P}(X_2=j\mid X_1=k,\,X_0=i).
+  \mathbb{P}(X_t=j\mid X_r=i,\,X_s=k)
+  =\mathbb{P}(X_t=j\mid X_s=k).
 \]
-O primeiro fator é $p_{ik}$. No segundo, o \Cref{thm:markov-estendida},
-aplicado no instante presente $1$ com $H=\{X_0=i\}$ e $F=\{X_2=j\}$, permite
-apagar o passado $X_0$:
+
+Usando as duas últimas igualdades em \eqref{eq-aux1-soma-markov} ficamos com 
 \[
-  \mathbb{P}(X_2=j\mid X_1=k,\,X_0=i)
-  =\mathbb{P}(X_2=j\mid X_1=k).
+  \mathbb{P}(X_t=j\mid X_r=i)
+  =\sum_{\substack{k\in S\\[0.1cm]\mathbb{P}(X_s=k\mid X_r=i)>0}}
+    \mathbb{P}(X_t=j\mid X_s=k)\,\mathbb{P}(X_s=k\mid X_r=i).
 \]
-Pela homogeneidade, essa probabilidade é a mesma de ir de $k$ a $j$ em um
-passo a partir do instante $0$, isto é, $p_{kj}$. Reunindo as igualdades,
+\end{proof}
+
+Vamos voltar ao caso de dois passos. Aplicamos \eqref{eq:estado-intermediario}
+com $r=0$, $s=1$ e $t=2$. O fator do trecho de $i$ a $k$ é $p_{ik}$. Pela
+homogeneidade, o do trecho de $k$ a $j$ é $p_{kj}$. Podemos incluir na soma
+os estados com $p_{ik}=0$, pois o produto correspondente é zero. Assim,
 \[
   \mathbb{P}(X_2=j\mid X_0=i)
   =\sum_{k\in S}p_{ik}\,p_{kj}.
@@ -1733,12 +1768,11 @@ fixado o estado de partida, a probabilidade em dois passos depende apenas
 de $P$.
 
 Para calcular a probabilidade de chegar a $j$ em três passos, podemos
-aproveitar o cálculo de dois passos. Separamos as trajetórias pelo estado
-$k$ no instante $2$. A probabilidade de ir de $i$ a $k$ nos dois primeiros
-passos é $(P^2)_{ik}$. Pela propriedade de Markov, a probabilidade de ir de
-$k$ a $j$ no último passo é $p_{kj}$. Somando os produtos 
-$(P^2)_{ik}\cdot p_{kj}$
-sobre $k$, obtemos a entrada $(i,j)$ de $P^2P=P^3$.
+aproveitar o cálculo de dois passos. Aplicamos \eqref{eq:estado-intermediario}
+com o corte no instante $2$. A probabilidade de ir de $i$ a $k$ nos dois
+primeiros passos é $(P^2)_{ik}$. Pela homogeneidade, a probabilidade de ir de
+$k$ a $j$ no último passo é $p_{kj}$. Somando os produtos
+$(P^2)_{ik}\,p_{kj}$ sobre $k$, obtemos a entrada $(i,j)$ de $P^2P=P^3$.
 
 Na próxima subseção, vamos provar que essa interpretação vale para qualquer
 potência $P^n$. Em seguida, vamos enunciar e demonstrar as equações de
@@ -1827,32 +1861,54 @@ $\mathbb{P}(X_m=j\mid X_m=i)=\delta_{ij}=p_{ij}(0)$. Para $n=1$, a
 homogeneidade dá $\mathbb{P}(X_{m+1}=j\mid X_m=i)=p_{ij}=p_{ij}(1)$.
 
 Suponha que \eqref{eq:interpretacao} valha para algum $n\geqslant1$ e para
-todo estado de chegada. Para aproveitar a hipótese de indução, separamos
-os primeiros $n$ passos do último.
-Aplicaremos \eqref{eq:particao-condicional} à partição dada pelos valores de
-$X_{m+n}$, mantendo $X_m=i$ como condição de partida.
+todo estado de chegada. Para usar a hipótese de indução nos primeiros $n$
+passos, separamos o último passo, aplicando a
+\Cref{prop:estado-intermediario} com $(r,s,t)=(m,m+n,m+n+1)$.
+\begin{multline}\label{eq-aux2-markov}
+  \mathbb{P}(X_{m+n+1}=j\mid X_m=i)\\
+  \overset{\eqref{eq:estado-intermediario}}{=}
+  \sum_{\substack{k\in S\\[0.1cm]\mathbb{P}(X_{m+n}=k\mid X_m=i)>0}}
+    \mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k)\,
+    \mathbb{P}(X_{m+n}=k\mid X_m=i).
+\end{multline}
 
-Pela hipótese de indução, a probabilidade de chegar ao estado $k$ nos primeiros $n$
-passos é $\mathbb{P}(X_{m+n}=k\mid X_m=i)=p_{ik}(n)$. Se $p_{ik}(n)>0$,
-o evento $\{X_m=i\}\cap\{X_{m+n}=k\}$ tem probabilidade positiva. Para
-calcular a probabilidade do último passo, aplicamos o
-\Cref{thm:markov-estendida} no instante $m+n$ e usamos a homogeneidade.
-Obtemos
-\[
-  \mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k,\,X_m=i)
-  =\mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k)
-  =p_{kj}.
-\]
+Para cada $k$ nessa soma, $\mathbb{P}(X_{m+n}=k)>0$. Podemos, assim, usar
+a homogeneidade no primeiro fator que aparece no somatório acima. 
+No fator correspondente aos primeiros $n$ passos, usamos a hipótese de indução,
+obtendo
+\begin{align*}
+  \mathbb{P}(X_{m+n+1}=j\mid X_{m+n}=k)
+  \overset{\eqref{eq:transicao}}{=}p_{kj}
+  \qquad \text{e} \qquad 
+  \mathbb{P}(X_{m+n}=k\mid X_m=i)
+  \overset{\eqref{eq:interpretacao}}{=}p_{ik}(n).
+\end{align*}
 
-Na segunda soma de \eqref{eq:particao-condicional}, a parcela de cada estado
-intermediário $k$ com $p_{ik}(n)>0$ é $p_{ik}(n)\,p_{kj}$. Podemos somar sobre
-todo $S$, pois esse produto vale zero quando $p_{ik}(n)=0$. Pela regra do
-produto de matrizes, obtemos
+Substituindo estas igualdades em \eqref{eq-aux2-markov} 
+ficamos com 
+\begin{align*}
+\mathbb{P}(X_{m+n+1}=j\mid X_m=i)
+=
+\sum_{\substack{k\in S\\[0.1cm]p_{ik}(n)>0}}
+p_{kj}\,
+p_{ik}(n). 
+\end{align*} 
+É claro que podemo incluir na soma acima os estados $k$'s para os quais $p_{ik}(n)=0$, 
+pois isto não altera o valor do somatório. Logo 
+segue da igualdade acima que 
+\begin{align*}
+\mathbb{P}(X_{m+n+1}=j\mid X_m=i)
+=
+\sum_{k\in S}
+p_{ik}(n)\, p_{kj}. 
+\end{align*} 
+Pela fórmula do produto de matrizes apresentado na \Cref{sec:operacoes-matrizes} podemos identificar
+o somatório acima como a entrada $(i,j)$ da matriz $P^nP$, ou seja,
 \[
   \mathbb{P}(X_{m+n+1}=j\mid X_m=i)
   =\sum_{k\in S}p_{ik}(n)\,p_{kj}
   =(P^nP)_{ij}
-  =p_{ij}(n+1).
+  \overset{\eqref{eq:transicao-n-passos}}{=}p_{ij}(n+1).
 \]
 \end{proof}
 
@@ -1872,20 +1928,13 @@ Suponha primeiro $\mathbb{P}(X_0=i)>0$. Pelo \Cref{thm:interpretacao}, o lado es
 da igualdade acima é $\mathbb{P}(X_{m+n}=j\mid X_0=i)$. Se $m=0$, a identidade se reduz a
 $p_{ij}(n)=\sum_k\delta_{ik}p_{kj}(n)$. Se $n=0$, a soma é
 $\sum_k p_{ik}(m)\delta_{kj}=p_{ij}(m)$. Suponha agora $m,n\geqslant1$.
-Aplicamos \eqref{eq:particao-condicional} à partição pelos valores de $X_m$,
-mantendo $X_0=i$ fixo. Pelo \Cref{thm:interpretacao}, os termos com
-$\mathbb{P}(X_m=k\mid X_0=i)>0$ são os que têm $p_{ik}(m)>0$. Assim,
+Aplicamos \eqref{eq:estado-intermediario} com $r=0$, $s=m$ e $t=m+n$.
+Pelo \Cref{thm:interpretacao}, as probabilidades dos dois trechos são
+$p_{ik}(m)$ e $p_{kj}(n)$. Incluindo na soma as parcelas nulas que
+correspondem a $p_{ik}(m)=0$, obtemos
 \[
-  \mathbb{P}(X_{m+n}=j\mid X_0=i)
-  =\sum_{\substack{k\in S\\p_{ik}(m)>0}}
-    \mathbb{P}(X_m=k\mid X_0=i)\,
-    \mathbb{P}(X_{m+n}=j\mid X_m=k,\,X_0=i).
+  p_{ij}(m+n)=\sum_{k\in S}p_{ik}(m)\,p_{kj}(n).
 \]
-A propriedade de Markov estendida, aplicada com $H=\{X_0=i\}$ e
-$F=\{X_{m+n}=j\}$, remove $X_0=i$ do segundo fator, e o
-\Cref{thm:interpretacao} identifica os dois fatores com $p_{ik}(m)$ e
-$p_{kj}(n)$. Na soma de produtos $p_{ik}(m)\,p_{kj}(n)$, podemos incluir os
-estados com $p_{ik}(m)=0$, cujas parcelas são nulas.
 
 Se $\mathbb{P}(X_0=i)=0$, tomamos a cadeia auxiliar de \Cref{rem:existencia} com
 distribuição inicial $\delta_i$ e a mesma matriz $P$. A identidade vale para ela,
@@ -1912,9 +1961,9 @@ isto é, a distribuição de $X_n$ é o vetor-linha $\lambda P^n$.
 
 \begin{proof}
 Os eventos $\{X_0=i\}$ são dois a dois disjuntos e sua união tem probabilidade
-$1$, logo $\mathbb{P}(X_n=j)=\sum_i\mathbb{P}(X_n=j,\,X_0=i)$. Se $\lambda_i>0$,
-a parcela é $\lambda_i\,p_{ij}(n)$, pelo \Cref{thm:interpretacao}; se
-$\lambda_i=0$, ela é nula e não contribui. A forma matricial segue de
+$1$, logo $\mathbb{P}(X_n=j)=\sum_i\mathbb{P}(X_n=j,\,X_0=i)$. Para cada $\lambda_i>0$,
+a parcela correspondente neste somatório é igual a $\lambda_i\,p_{ij}(n)$, pelo \Cref{thm:interpretacao}. 
+Se $\lambda_i=0$, ela é nula e não contribui. A igualdade matricial segue de
 $P(n)=P^n$.
 \end{proof}
 
@@ -1939,7 +1988,8 @@ p_{ij}(n)=
 \begin{cases}
 \dbinom{n}{\frac{1}{2}(n+j-i)}\,
 p^{\frac{1}{2}(n+j-i)}\,q^{\frac{1}{2}(n-j+i)},
-& \text{se } |j-i|\leqslant n \text{ e } n+j-i \text{ é par},\\[0.3cm]
+& \text{se } |j-i|\leqslant n \text{ e } n+j-i \text{ é par},
+\\[0.7cm]
 0, & \text{caso contrário}.
 \end{cases}
 \]
@@ -1951,14 +2001,17 @@ modo que apenas alguns $a$ contribuem. Quando $p_{ij}(m+n)>0$, temos
 $j-i\equiv m+n\pmod 2$ e as duas condições são compatíveis.
 
 Para tais $a$, os fatores valem
-$\binom{m}{\frac{1}{2}(m+a)}p^{\frac{1}{2}(m+a)}q^{\frac{1}{2}(m-a)}$ e
-$\binom{n}{\frac{1}{2}(n+j-i-a)}p^{\frac{1}{2}(n+j-i-a)}
-q^{\frac{1}{2}(n-j+i+a)}$. Reunindo as potências de $p$ e de $q$,
+\begin{align*}
+\binom{m}{\frac{1}{2}(m+a)}p^{\frac{1}{2}(m+a)}q^{\frac{1}{2}(m-a)} 
+\qquad \text{e}\qquad 
+\binom{n}{\frac{1}{2}(n+j-i-a)}p^{\frac{1}{2}(n+j-i-a)}
+q^{\frac{1}{2}(n-j+i+a)}.
+\end{align*} 
+Reunindo as potências de $p$ e de $q$,
 \begin{align*}
 \sum_{k\in S}p_{ik}(m)\,p_{kj}(n)
-&= p^{\frac{1}{2}(m+n+j-i)}\,q^{\frac{1}{2}(m+n-j+i)}
-\\[0.3cm]
-&\quad\times\sum_{a}\binom{m}{\tfrac{1}{2}(m+a)}
+= p^{\frac{1}{2}(m+n+j-i)}\,q^{\frac{1}{2}(m+n-j+i)}
+\sum_{a}\binom{m}{\tfrac{1}{2}(m+a)}
 \binom{n}{\tfrac{1}{2}(n+j-i-a)}.
 \end{align*}
 Com $r=\tfrac{1}{2}(m+a)$ e $N=\tfrac{1}{2}(m+n+j-i)$, a soma é
@@ -1970,11 +2023,18 @@ p^{\frac{1}{2}(m+n+j-i)}q^{\frac{1}{2}(m+n-j+i)},
 \]
 que é exatamente $p_{ij}(m+n)$.
 
-Como controle, tomemos $i=j=0$, $m=n=2$ e $p=\tfrac12$. A fórmula dá
-$p_{00}(4)=\binom{4}{2}2^{-4}=6/16$, e a soma direta sobre $k\in\{-2,0,2\}$, com
+Podemos verificar a validade desta afirmações em alguns casos particulares. 
+Por exemplo, podemos considerar o caso $i=j=0$, $m=n=2$ e $p=\tfrac12$. 
+Neste caso a fórmula afirma que 
+$$p_{00}(4)=\binom{4}{2}2^{-4}=\frac{6}{16}$$ 
+e a soma direta sobre $k\in\{-2,0,2\}$, com
 $p_{0,\pm2}(2)=\tfrac14$ e $p_{0,0}(2)=\tfrac12$, vale
-$\tfrac1{16}+\tfrac14+\tfrac1{16}=\tfrac6{16}$.
+já que 
+$$\frac1{16}+\frac14+\frac1{16}=\frac6{16}.$$
 \end{example}
+
+
+\bigskip 
 
 \begin{example}[Transições em dois passos na ramificação]\label{ex:ramificacao-transicoes}
 Retomamos o processo de \Cref{ex:ramificacao-cadeia}, com
@@ -2560,7 +2620,7 @@ $1$ e $2a-1$. Mostre que, se $0<a<1$, então
 \[
   P(a)^n\longrightarrow
   \begin{pmatrix}
-    \tfrac12 & \tfrac12\\
+    \tfrac12 & \tfrac12\\[0.2cm]
     \tfrac12 & \tfrac12
   \end{pmatrix}.
 \]
