@@ -392,32 +392,33 @@ $p_{ij}(n)$ é a soma desses produtos sobre todos os caminhos.
 
 Nada na definição exige que $S$ seja finito. Se $S$ é infinito, as
 somas sobre caminhos são séries de termos não negativos, e a fórmula
-continua válida. Assim, $i\to j$ significa que existe um caminho
-finito de setas positivas de $i$ até $j$.
+continua válida. Assim, $i\to j$ significa que existe um caminho orientado
+finito no grafo de transição cujo os pesos de cada aresta é positivo e este caminho
+conecta $i$ a $j$.
 
-A relação $\to$ não é simétrica em geral: o fato de $i$ alcançar $j$
-não garante que $j$ alcance $i$. A relação de comunicação é a versão
-simétrica de $\to$.
+A relação ``$\to$'' não é simétrica em geral: o fato de $i$ acessar $j$
+não garante que $j$ acesse $i$. A relação de comunicação é a versão
+simétrica de ``$\to$''.
 
 \begin{definition}[Estados que se Comunicam]\label{def:comunicam}
 Dizemos que $i$ e $j$ se comunicam, e escrevemos $i\leftrightarrow j$,
 se $i\to j$ e $j\to i$.
 \end{definition}
 
-A relação $\leftrightarrow$ é a que organiza a estrutura do espaço de
+A relação de comunicação ``$\leftrightarrow$'' é a que organiza a estrutura do espaço de
 estados, pois é simétrica por definição e, como veremos, transitiva.
 A proposição seguinte mostra que ela pode ser usada para classificar
 os estados em grupos que se visitam mutuamente.
 
-\begin{proposition}[Relação de Equivalência]\label{prop:comunicacao-equivalencia}
-A relação $\leftrightarrow$ é reflexiva, simétrica e transitiva.
+\begin{proposition}\label{prop:comunicacao-equivalencia}
+A relação de comunicação ``$\leftrightarrow$'' em $S$ é uma relação 
+reflexiva, simétrica e transitiva. Portanto uma relação de equivalência em $S$.
 \end{proposition}
 
 \begin{proof}
 A reflexividade segue de $i\to i$, válido para todo $i\in S$ porque
 $p_{ii}(0)=1$. A simetria é imediata da definição: se
-$i\leftrightarrow j$, então $i\to j$ e $j\to i$, e a mesma conjunção
-vale com $i$ e $j$ trocados.
+$i\leftrightarrow j$, então $i\to j$ e $j\to i$.
 
 Resta a transitividade. Suponha $i\leftrightarrow j$ e
 $j\leftrightarrow k$. Então $i\to j$ e $j\to k$; escolha
@@ -439,11 +440,13 @@ transitividade está provada.
 \end{proof}
 
 Na verdade, a desigualdade usada na prova mostra algo mais geral: a
-relação $\to$ já é transitiva. Se $i\to j$ e $j\to k$, a concatenação
-dos caminhos dá $i\to k$. A relação $\to$ é, portanto, reflexiva e
-transitiva, mas não simétrica; ela é uma pré-ordem. A relação
-$\leftrightarrow$ é a sua parte simétrica, e a proposição diz que essa
-parte simétrica é uma equivalência.
+relação ``$\to$'' já é transitiva. Se $i\to j$ e $j\to k$, a concatenação
+dos caminhos dá $i\to k$. A relação ``$\to$'' é, portanto, reflexiva e
+transitiva, mas não simétrica. Este tipo de relação é chamada de pré-ordem. 
+O leitor deve ter cuidado para não confundir relação de pré-ordem com relação 
+de ordem parcial são conceitos de relação distintos.
+Já a  relação ``$\leftrightarrow$'' consiste na parte simétrica da relação ``$\to$'', 
+e a proposição diz que essa parte simétrica define uma relação de equivalência.
 
 A prova mostra por que a transitividade não é imediata. Se $i$ chega a
 $j$ em $m$ passos e $j$ chega a $k$ em $n$ passos, podemos concatenar
@@ -454,16 +457,16 @@ também pode chegar a $k$ por outros estados intermediários. Por isso a
 equação de Chapman--Kolmogorov fornece uma desigualdade, e não uma
 igualdade: o termo $l=j$ é apenas uma das parcelas da soma.
 
-\begin{definition}[Classes de Comunicação]\label{def:classe-comunicacao}
+\begin{definition}[Classes Comunicantes]\label{def:classe-comunicacao}
 Para $i\in S$, a classe de comunicação de $i$ é
 \[
 C_i=\{j\in S: i\leftrightarrow j\}.
 \]
 As classes de comunicação são as classes de equivalência da relação
-$\leftrightarrow$.
+``$\leftrightarrow$''.
 \end{definition}
 
-Como $\leftrightarrow$ é uma relação de equivalência, as classes $C_i$
+Como ``$\leftrightarrow$'' é uma relação de equivalência, as classes $C_i$
 formam uma partição de $S$: cada estado pertence a exatamente uma
 classe, e duas classes ou coincidem ou são disjuntas. Além disso,
 $C_i=C_j$ se, e somente se, $i\leftrightarrow j$; em particular, se
@@ -504,7 +507,7 @@ frequente porque impede que a análise se fragmente em partes que não se
 comunicam; quando ela falha, as classes de comunicação fornecem a
 decomposição natural em subproblemas.
 
-Vale insistir em um ponto que a definição de $\to$ deixa claro:
+Vale insistir em um ponto que a definição de ``$\to$'' deixa claro:
 comunicação é uma noção de possibilidade. Dois estados podem se
 comunicar e, ainda assim, a cadeia, partindo de um deles, pode ter
 probabilidade positiva de nunca visitar o outro. O que a comunicação
@@ -523,6 +526,7 @@ estado da classe para um estado de outra. Queremos identificar os
 conjuntos que, uma vez atingidos, são preservados pela dinâmica. A
 definição é formulada em termos de alcance, e não de um único passo,
 porque a pergunta é se a cadeia pode sair em algum instante.
+%%% tikz aqui
 
 \begin{definition}[Conjunto Fechado]\label{def:fechado}
 Um subconjunto $C\subseteq S$ é fechado se
