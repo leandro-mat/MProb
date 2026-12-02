@@ -267,12 +267,12 @@ partida pode ser analisado de forma independente.
 
 Ao longo de toda a seção, $\mathbf{X}=(X_n)_{n\geqslant0}$ denota 
 uma cadeia de Markov homogênea tomando valores em um espaço de estados enumerável $S$ e
-matriz de transição $P=(p_{i,j})_{i,j\in S}$. Recorde que $p_{i,j}(n)$
-denota a entrada $(i,j)$ de $P^n$ e que $p_{i,j}(0)=\delta_{i,j}$.
+matriz de transição $P=(p_{ij})_{i,j\in S}$. Recorde que $p_{ij}(n)$
+denota a entrada $(i,j)$ de $P^n$ e que $p_{ij}(0)=\delta_{ij}$.
 
 Uma maneira útil de visualizar $P$ é desenhar o grafo de transições:
 os vértices são os estados e há uma seta de $i$ para $j$ quando
-$p_{i,j}>0$. Nesse desenho, $p_{i,j}(n)>0$ significa que existe um
+$p_{ij}>0$. Nesse desenho, $p_{ij}(n)>0$ significa que existe um
 caminho de $n$ setas de $i$ até $j$, com a convenção de que, para
 $n=0$, o caminho é trivial. As classes de comunicação serão as partes
 do grafo em que todos os vértices se alcançam mutuamente; os conjuntos
@@ -299,57 +299,57 @@ alguma probabilidade de transição em $n$ passos seja positiva.
 
 \begin{definition}[Alcance de Estados]\label{def:leva}
 Para $i,j\in S$, dizemos que $i$ leva a $j$, e escrevemos $i\to j$,
-se existe $n\geqslant0$ tal que $p_{i,j}(n)>0$.
+se existe $n\geqslant0$ tal que $p_{ij}(n)>0$.
 \end{definition}
 
 A inclusão de $n=0$ na definição não é acidental. Como
-$p_{i,i}(0)=\delta_{i,i}=1$, todo estado leva a si mesmo, mesmo que
-$p_{i,i}=0$. Sem essa convenção, a relação $\to$ não seria reflexiva em
+$p_{ii}(0)=\delta_{ii}=1$, todo estado leva a si mesmo, mesmo que
+$p_{ii}=0$. Sem essa convenção, a relação $\to$ não seria reflexiva em
 cadeias nas quais um estado nunca é revisitado, e a relação de
 comunicação não seria uma relação de equivalência. Com $n=0$, a
 reflexividade é automática e a transitividade, que é a parte não
 trivial, pode ser provada com as equações de Chapman--Kolmogorov.
 
 Um exemplo mínimo esclarece o papel de $n=0$. Seja $S=\{1,2\}$ com
-$p_{1,2}=1$ e $p_{2,2}=1$. Então $1\to2$ e $2\to2$, mas $p_{1,1}(n)=0$
+$p_{12}=1$ e $p_{22}=1$. Então $1\to2$ e $2\to2$, mas $p_{11}(n)=0$
 para todo $n\geqslant1$; o único modo de ter $1\to1$ é usar $n=0$.
 Sem essa convenção, o estado $1$ não levaria a si mesmo, embora seja
 o ponto de partida da trajetória. O mesmo exemplo mostra que $\to$
 não é simétrica: $1\to2$, mas $2\nrightarrow1$.
 
-Para $n\geqslant2$, a entrada $p_{i,j}(n)$ é a soma dos produtos das
+Para $n\geqslant2$, a entrada $p_{ij}(n)$ é a soma dos produtos das
 probabilidades de transição ao longo de todos os caminhos de
 comprimento $n$ que vão de $i$ a $j$. Explicitamente,
 \[
-p_{i,j}(n)
+p_{ij}(n)
 =\sum_{k_1\in S}\cdots\sum_{k_{n-1}\in S}
-p_{i,k_1}p_{k_1,k_2}\cdots p_{k_{n-1},j},
+p_{ik_1}p_{k_1k_2}\cdots p_{k_{n-1}j},
 \qquad n\geqslant2.
 \]
 A igualdade é obtida iterando as equações de Chapman--Kolmogorov; para
-$n=1$, ela se reduz a $p_{i,j}(1)=p_{i,j}$. Para não deixar a fórmula
+$n=1$, ela se reduz a $p_{ij}(1)=p_{ij}$. Para não deixar a fórmula
 como uma afirmação solta, vejamos a indução. Para $n=2$, ela é
 exatamente a equação de Chapman--Kolmogorov:
 \[
-p_{i,j}(2)=\sum_{k_1\in S}p_{i,k_1}p_{k_1,j}.
+p_{ij}(2)=\sum_{k_1\in S}p_{ik_1}p_{k_1j}.
 \]
 Suponha que a fórmula valha para um inteiro $n\geqslant2$. Aplicando
 Chapman--Kolmogorov ao trecho de $n$ passos seguido de um único passo,
 e depois a hipótese de indução,
 \begin{align*}
-p_{i,j}(n+1)
-&=\sum_{k_n\in S}p_{i,k_n}(n)\,p_{k_n,j}
+p_{ij}(n+1)
+&=\sum_{k_n\in S}p_{ik_n}(n)\,p_{k_nj}
 \\[0.2cm]
 &=\sum_{k_n\in S}\left(
 \sum_{k_1\in S}\cdots\sum_{k_{n-1}\in S}
-p_{i,k_1}\cdots p_{k_{n-1},k_n}
-\right)p_{k_n,j},
+p_{ik_1}\cdots p_{k_{n-1}k_n}
+\right)p_{k_nj},
 \end{align*}
 que é a fórmula para $n+1$. A manipulação das séries é legítima
 porque todos os termos são não negativos, o que permite associar e
 trocar a ordem das somas. Assim, cada termo do
 somatório é o produto das probabilidades ao longo de um caminho, e
-$p_{i,j}(n)$ é a soma desses produtos sobre todos os caminhos.
+$p_{ij}(n)$ é a soma desses produtos sobre todos os caminhos.
 
 Nada na definição exige que $S$ seja finito. Se $S$ é infinito, as
 somas sobre caminhos são séries de termos não negativos, e a fórmula
@@ -376,20 +376,20 @@ A relação $\leftrightarrow$ é reflexiva, simétrica e transitiva.
 
 \begin{proof}
 A reflexividade segue de $i\to i$, válido para todo $i\in S$ porque
-$p_{i,i}(0)=1$. A simetria é imediata da definição: se
+$p_{ii}(0)=1$. A simetria é imediata da definição: se
 $i\leftrightarrow j$, então $i\to j$ e $j\to i$, e a mesma conjunção
 vale com $i$ e $j$ trocados.
 
 Resta a transitividade. Suponha $i\leftrightarrow j$ e
 $j\leftrightarrow k$. Então $i\to j$ e $j\to k$; escolha
-$m,n\geqslant0$ tais que $p_{i,j}(m)>0$ e $p_{j,k}(n)>0$. Pelas equações
+$m,n\geqslant0$ tais que $p_{ij}(m)>0$ e $p_{jk}(n)>0$. Pelas equações
 de Chapman--Kolmogorov, demonstradas nas notas de aula sobre cadeias de
 Markov,
 \begin{align*}
-p_{i,k}(m+n)
-&=\sum_{l\in S}p_{i,l}(m)p_{l,k}(n)
+p_{ik}(m+n)
+&=\sum_{l\in S}p_{il}(m)p_{lk}(n)
 \\[0.2cm]
-&\geqslant p_{i,j}(m)p_{j,k}(n)>0.
+&\geqslant p_{ij}(m)p_{jk}(n)>0.
 \end{align*}
 Na primeira igualdade, a soma percorre todos os estados intermediários
 possíveis no instante $m$. O termo $l=j$ corresponde a passar por $j$
@@ -410,7 +410,7 @@ A prova mostra por que a transitividade não é imediata. Se $i$ chega a
 $j$ em $m$ passos e $j$ chega a $k$ em $n$ passos, podemos concatenar
 os dois trechos e obter um caminho de $i$ a $k$ em $m+n$ passos. A
 probabilidade de a cadeia, partindo de $i$, estar em $j$ no instante
-$m$ e em $k$ no instante $m+n$ é $p_{i,j}(m)p_{j,k}(n)$, mas a cadeia
+$m$ e em $k$ no instante $m+n$ é $p_{ij}(m)p_{jk}(n)$, mas a cadeia
 também pode chegar a $k$ por outros estados intermediários. Por isso a
 equação de Chapman--Kolmogorov fornece uma desigualdade, e não uma
 igualdade: o termo $l=j$ é apenas uma das parcelas da soma.
@@ -454,9 +454,9 @@ $i\leftrightarrow j$ para todos $i,j\in S$.
 \end{definition}
 
 Em termos do grafo de transições, um caminho de $i$ a $j$ é uma
-sequência de estados $i=i_0,\ldots,i_n=j$ com $p_{i_{r-1},i_r}>0$ para
+sequência de estados $i=i_0,\ldots,i_n=j$ com $p_{i_{r-1}i_r}>0$ para
 $r=1,\ldots,n$. Pela fórmula dos caminhos, para cada $n$, existe uma
-tal sequência de comprimento $n$ se, e somente se, $p_{i,j}(n)>0$.
+tal sequência de comprimento $n$ se, e somente se, $p_{ij}(n)>0$.
 Portanto $i\to j$ se, e somente se, existe um caminho de $i$ a $j$ de
 algum comprimento. Logo as classes de comunicação são exatamente as
 componentes fortemente conexas do grafo, e a cadeia é irredutível
@@ -502,7 +502,7 @@ para conjuntos, essa condição aparentemente mais forte é equivalente à
 ausência de setas de saída em um passo.
 
 Se a cadeia entra em um conjunto fechado $C$, ela não sai. De fato,
-para $i\in C$ e $j\notin C$, a definição dá $p_{i,j}(n)=0$ para todo
+para $i\in C$ e $j\notin C$, a definição dá $p_{ij}(n)=0$ para todo
 $n\geqslant0$. Para a cadeia com $X_0=i$, a probabilidade de visitar o
 complementar de $C$ em algum instante é
 \[
@@ -510,7 +510,7 @@ complementar de $C$ em algum instante é
 \leqslant
 \sum_{n\geqslant0}\mathbb{P}(X_n\notin C)
 =
-\sum_{n\geqslant0}\sum_{j\notin C}p_{i,j}(n)=0.
+\sum_{n\geqslant0}\sum_{j\notin C}p_{ij}(n)=0.
 \]
 Logo, com probabilidade $1$, a trajetória permanece em $C$ para
 sempre. A união é enumerável, de modo que a desigualdade de Boole se
@@ -520,7 +520,7 @@ descreve essa estabilidade sob a dinâmica.
 Antes de enunciar a caracterização, vejamos por que a condição de um
 passo deve bastar. Se existisse um caminho $k_0,\ldots,k_m$ com
 $k_0\in C$ e $k_m\notin C$, tome o primeiro índice $r$ para o qual
-$k_r\notin C$. Então $k_{r-1}\in C$ e $p_{k_{r-1},k_r}>0$: há uma seta
+$k_r\notin C$. Então $k_{r-1}\in C$ e $p_{k_{r-1}k_r}>0$: há uma seta
 de saída de $C$ em um passo. Assim, para excluir todos os caminhos de
 saída, basta excluir as setas de saída. Essa é a ideia que a prova da
 proposição formaliza.
@@ -536,7 +536,7 @@ situação diretamente na matriz.
 \begin{proposition}[Caracterização dos Conjuntos Fechados]\label{prop:fechado-transicoes}
 Seja $C\subseteq S$. Então $C$ é fechado se, e somente se,
 \[
-p_{i,j}=0
+p_{ij}=0
 \qquad
 \text{para todos } i\in C \text{ e } j\notin C.
 \]
@@ -544,33 +544,33 @@ p_{i,j}=0
 
 \begin{proof}
 Suponha primeiro que $C$ seja fechado. Se existissem $i\in C$ e
-$j\notin C$ com $p_{i,j}>0$, então $i\to j$, pois $p_{i,j}=p_{i,j}(1)$.
+$j\notin C$ com $p_{ij}>0$, então $i\to j$, pois $p_{ij}=p_{ij}(1)$.
 A definição de conjunto fechado obrigaria $j\in C$, uma contradição.
-Portanto $p_{i,j}=0$ para todos $i\in C$ e $j\notin C$.
+Portanto $p_{ij}=0$ para todos $i\in C$ e $j\notin C$.
 
-Suponha agora que $p_{i,j}=0$ para todos $i\in C$ e $j\notin C$. Sejam
+Suponha agora que $p_{ij}=0$ para todos $i\in C$ e $j\notin C$. Sejam
 $k\in C$ e $l\in S$ com $k\to l$. Por definição, existe
-$m\geqslant0$ tal que $p_{k,l}(m)>0$. Se $m=0$, então $l=k\in C$. Se
-$m=1$, então $p_{k,l}>0$; tome $k_0=k$ e $k_1=l$. Suponha finalmente
+$m\geqslant0$ tal que $p_{kl}(m)>0$. Se $m=0$, então $l=k\in C$. Se
+$m=1$, então $p_{kl}>0$; tome $k_0=k$ e $k_1=l$. Suponha finalmente
 $m\geqslant2$. Iterando as equações de Chapman--Kolmogorov, e usando
 que as entradas de $P$ são não negativas para trocar a ordem das
 somas, obtemos
 \[
-p_{k,l}(m)
+p_{kl}(m)
 =\sum_{k_1\in S}\cdots\sum_{k_{m-1}\in S}
-p_{k,k_1}p_{k_1,k_2}\cdots p_{k_{m-1},l}.
+p_{kk_1}p_{k_1k_2}\cdots p_{k_{m-1}l}.
 \]
 Os termos dessa soma são não negativos e a soma é positiva; se todos
 fossem nulos, a soma seria nula. Logo, pelo menos um termo é positivo:
 existem $k_1,\ldots,k_{m-1}\in S$ tais que
 \[
-p_{k,k_1}p_{k_1,k_2}\cdots p_{k_{m-1},l}>0.
+p_{kk_1}p_{k_1k_2}\cdots p_{k_{m-1}l}>0.
 \]
 Ponha $k_0=k$ e $k_m=l$. Como todos os fatores são não negativos, a
-positividade do produto força $p_{k_r,k_{r+1}}>0$ para
+positividade do produto força $p_{k_rk_{r+1}}>0$ para
 $r=0,\ldots,m-1$. Vamos mostrar por indução que $k_r\in C$ para todo
 $r$. Temos $k_0=k\in C$. Se $k_r\in C$ e $k_{r+1}\notin C$, então
-$p_{k_r,k_{r+1}}>0$ com $k_r\in C$ e $k_{r+1}\notin C$, o que
+$p_{k_rk_{r+1}}>0$ com $k_r\in C$ e $k_{r+1}\notin C$, o que
 contradiz a hipótese. Logo $k_{r+1}\in C$. Em particular,
 $l=k_m\in C$. Assim, $k\to l$ implica $l\in C$, e $C$ é fechado.
 \end{proof}
@@ -589,10 +589,10 @@ comprimento arbitrário. No grafo, os conjuntos fechados são exatamente
 aqueles sem setas de saída.
 
 No caso de um conjunto unitário, a condição da
-\Cref{prop:fechado-transicoes} diz que $p_{i,j}=0$ para todo $j\neq i$.
-Como $\sum_{j\in S}p_{i,j}=1$, isso equivale a $p_{i,i}=1$. Portanto,
-$i$ é absorvente se, e somente se, $p_{i,i}=1$; nesse caso,
-$p_{i,i}(n)=1$ para todo $n\geqslant0$.
+\Cref{prop:fechado-transicoes} diz que $p_{ij}=0$ para todo $j\neq i$.
+Como $\sum_{j\in S}p_{ij}=1$, isso equivale a $p_{ii}=1$. Portanto,
+$i$ é absorvente se, e somente se, $p_{ii}=1$; nesse caso,
+$p_{ii}(n)=1$ para todo $n\geqslant0$.
 
 A definição não exige que $C$ seja uma classe de comunicação. Se $C$
 é fechado e $i\in C$, então $C_i\subseteq C$: se $j\in C_i$, então
@@ -712,7 +712,7 @@ $1\to2\to3\to1$, mas isso não a torna fechada: basta uma seta para
 fora, e há duas. Em particular, $C_2=\{4\}$ é uma classe unitária que
 não é um estado absorvente, pois $4\to5$. Um estado cuja classe é
 unitária é absorvente exatamente quando não há setas de saída, isto é,
-quando $p_{i,i}=1$.
+quando $p_{ii}=1$.
 
 Em geral, para uma matriz finita, podemos encontrar as classes de
 comunicação desenhando o grafo e identificando as componentes
@@ -779,7 +779,7 @@ Considere uma cadeia de Markov homogênea $\mathbf{X}=(X_n)_{n\geqslant0}$ com
 espaço de estados $S$ e matriz de transição $P$. Já sabemos, pelas notas de aula
 sobre cadeias de Markov, que as probabilidades de transição em $n$ passos,
 \[
-p_{i,j}(n)=\mathbb{P}(X_n=j\mid X_0=i),
+p_{ij}(n)=\mathbb{P}(X_n=j\mid X_0=i),
 \]
 são as entradas da matriz $P^n$ e que a lei da cadeia fica determinada pela
 distribuição inicial e por $P$. A pergunta que orienta esta seção é de outra
@@ -798,7 +798,7 @@ justamente a diferença entre possibilidade e certeza. Precisamos medir a
 probabilidade de que o retorno ocorra em algum instante finito e compará-la com
 $1$. O caminho que seguimos tem três etapas. Primeiro, definimos o instante do
 primeiro retorno e os dois tipos de estado que ele distingue. Depois, traduzimos
-a pergunta sobre o retorno em uma condição sobre a série $\sum_n p_{i,i}(n)$,
+a pergunta sobre o retorno em uma condição sobre a série $\sum_n p_{ii}(n)$,
 com o auxílio de funções geradoras. Por fim, mostramos que essa condição é
 constante em cada classe de comunicação e que, em espaço de estados finito,
 sempre existem estados recorrentes.
@@ -815,12 +815,12 @@ dezenas de expressões, como ocorrerá nesta seção. Em vez de escrever
 $\mathbb{P}(T_j=n\mid X_0=i)$ e $\mathbb{E}(Z\mid X_0=i)$ a cada vez, escrevemos
 $\mathbb{P}_i(T_j=n)$ e $\mathbb{E}_i(Z)$.
 
-Como as probabilidades $p_{i,j}(n)$ são entradas de potências de $P$, elas não
+Como as probabilidades $p_{ij}(n)$ são entradas de potências de $P$, elas não
 dependem da distribuição inicial. Quando $\mathbb{P}(X_0=i)=0$, interpretamos
 $\mathbb{P}_i$ como a lei da cadeia auxiliar cuja distribuição inicial está
 concentrada em $i$, cuja existência é garantida nas notas de aula sobre cadeias
 de Markov. Assim, $\mathbb{P}_i$ está sempre bem definida e vale
-$p_{i,j}(n)=\mathbb{P}_i(X_n=j)$.
+$p_{ij}(n)=\mathbb{P}_i(X_n=j)$.
 
 \subsection{Tempo de Primeira Passagem}
 
@@ -858,27 +858,27 @@ cadeia nunca visite $j$ depois do instante $0$.
 
 Escrevemos
 \[
-f_{i,j}(n)=\mathbb{P}_i(T_j=n), \qquad n\geqslant1,
+f_{ij}(n)=\mathbb{P}_i(T_j=n), \qquad n\geqslant1,
 \]
 e chamamos esses números de \emph{probabilidades de primeira passagem} de $i$
-para $j$. Para $n=0$, convencionamos $f_{i,j}(0)=0$, o que apenas registra que
+para $j$. Para $n=0$, convencionamos $f_{ij}(0)=0$, o que apenas registra que
 $T_j\geqslant1$.
 
-Para cada par $i,j$, os números $f_{i,j}(n)$, $n\geqslant1$, formam uma
+Para cada par $i,j$, os números $f_{ij}(n)$, $n\geqslant1$, formam uma
 subdistribuição sobre os inteiros positivos: são não negativos e sua soma é
 \[
-\sum_{n=1}^{\infty}f_{i,j}(n)=\mathbb{P}_i(T_j<\infty)\leqslant1.
+\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}_i(T_j<\infty)\leqslant1.
 \]
 A massa que falta, $1-\mathbb{P}_i(T_j<\infty)=\mathbb{P}_i(T_j=+\infty)$, é a
 probabilidade de que a cadeia, partindo de $i$, nunca visite $j$ depois do
 instante $0$.
 
-Não confunda $f_{i,j}(n)$ com $p_{i,j}(n)$. A probabilidade $p_{i,j}(n)$ conta
+Não confunda $f_{ij}(n)$ com $p_{ij}(n)$. A probabilidade $p_{ij}(n)$ conta
 todas as trajetórias de $i$ a $j$ em $n$ passos, inclusive as que visitam $j$ em
-instantes intermediários; $f_{i,j}(n)$ conta apenas as trajetórias que visitam
-$j$ pela primeira vez no instante $n$. Por isso $f_{i,j}(n)\leqslant p_{i,j}(n)$,
+instantes intermediários; $f_{ij}(n)$ conta apenas as trajetórias que visitam
+$j$ pela primeira vez no instante $n$. Por isso $f_{ij}(n)\leqslant p_{ij}(n)$,
 e a desigualdade pode ser estrita. Para $n=1$ as duas coincidem:
-$f_{i,j}(1)=p_{i,j}$. O exemplo ao final da seção mostra a diferença em um caso
+$f_{ij}(1)=p_{ij}$. O exemplo ao final da seção mostra a diferença em um caso
 concreto.
 
 Estamos interessados no caso $j=i$. A soma acima é então a probabilidade de que a
@@ -900,7 +900,7 @@ quando há uma probabilidade positiva de que a cadeia nunca mais volte. A
 definição não exige que o retorno ocorra em um instante uniformemente limitado
 nem que ele se repita com frequência: ela pede apenas que $T_i$ seja finito com
 probabilidade um. Um estado absorvente, por exemplo, é sempre recorrente, pois
-$p_{i,i}=1$ implica $X_1=i$ quase certamente e, portanto, $T_i=1$ quase
+$p_{ii}=1$ implica $X_1=i$ quase certamente e, portanto, $T_i=1$ quase
 certamente.
 
 Observe também que a definição é local: ela usa apenas a linha $i$ da matriz e
@@ -910,7 +910,7 @@ recorrência é constante em cada classe de comunicação.
 \subsection{Funções Geradoras e o Critério de Recorrência}
 
 Como decidir se o retorno é certo? A tentativa mais direta seria calcular as
-probabilidades $f_{i,i}(n)$ e somá-las. Essas probabilidades, porém, envolvem a
+probabilidades $f_{ii}(n)$ e somá-las. Essas probabilidades, porém, envolvem a
 condição de que $i$ não seja visitado antes do instante $n$, o que as torna
 difíceis de calcular diretamente. Uma ideia melhor é olhar para o número de
 visitas. Se cada visita a $i$ tivesse uma probabilidade fixa $1-f$ de ser a
@@ -923,19 +923,19 @@ O método não é novo. Nas notas de aula sobre passeios aleatórios, a recorrê
 do passeio simples na reta foi decidida decompondo o retorno na primeira visita
 e usando funções geradoras. O critério abaixo aplica o mesmo programa a uma
 cadeia geral e mostra que a recorrência depende apenas do comportamento
-assintótico das probabilidades de retorno $p_{i,i}(n)$.
+assintótico das probabilidades de retorno $p_{ii}(n)$.
 
 \begin{theorem}[Critério de Recorrência]\label{thm:criterio-recorrencia}
 O estado $i$ é recorrente se e somente se
 \[
-\sum_{n=0}^{\infty}p_{i,i}(n)=\infty.
+\sum_{n=0}^{\infty}p_{ii}(n)=\infty.
 \]
 \end{theorem}
 
 A soma que aparece no critério tem uma leitura probabilística. Pela linearidade
 da esperança e pela convergência monótona,
 \[
-\sum_{n=0}^{\infty}p_{i,i}(n)
+\sum_{n=0}^{\infty}p_{ii}(n)
 =\mathbb{E}_i\left[\sum_{n=0}^{\infty}\mathds{1}_{\{X_n=i\}}\right]
 =\mathbb{E}_i[N_i],
 \]
@@ -951,36 +951,36 @@ primeiro retorna a $i$ e depois, partindo de $i$, retorna novamente. Essa
 estrutura de renovação transforma uma soma de convolução em um produto de séries.
 Para $i,j\in S$, definimos
 \[
-P_{i,j}(s)=\sum_{n=0}^{\infty}p_{i,j}(n)s^n,
+P_{ij}(s)=\sum_{n=0}^{\infty}p_{ij}(n)s^n,
 \qquad
-F_{i,j}(s)=\sum_{n=0}^{\infty}f_{i,j}(n)s^n,
+F_{ij}(s)=\sum_{n=0}^{\infty}f_{ij}(n)s^n,
 \]
-com as convenções $f_{i,j}(0)=0$ e $p_{i,j}(0)=\delta_{i,j}$, onde $\delta_{i,j}$
+com as convenções $f_{ij}(0)=0$ e $p_{ij}(0)=\delta_{ij}$, onde $\delta_{ij}$
 vale $1$ se $i=j$ e $0$ caso contrário.
 
 Por que multiplicar por $s^n$? Porque o índice $n$ carrega a informação do
 instante, e o fator $s^n$ permite somar todos os instantes em uma única função.
 O produto de duas dessas séries tem coeficientes dados pela convolução das
 sequências, e é exatamente uma convolução que aparece quando decompomos o
-retorno em dois trechos. Como $0\leqslant p_{i,j}(n)\leqslant1$ e
-$0\leqslant f_{i,j}(n)\leqslant1$, as duas séries convergem absolutamente para
+retorno em dois trechos. Como $0\leqslant p_{ij}(n)\leqslant1$ e
+$0\leqslant f_{ij}(n)\leqslant1$, as duas séries convergem absolutamente para
 $|s|<1$. Elas também têm limite quando $s\uparrow1$, pelo Lema de Abel, que
 provamos abaixo.
 
-A convenção $p_{i,j}(0)=\delta_{i,j}$ é a mesma que já usamos para as potências
+A convenção $p_{ij}(0)=\delta_{ij}$ é a mesma que já usamos para as potências
 de $P$: em zero passos, a cadeia está em $i$ com probabilidade um. A convenção
-$f_{i,j}(0)=0$ reflete o fato de que $T_j\geqslant1$. Note que $F_{i,j}$ é uma
+$f_{ij}(0)=0$ reflete o fato de que $T_j\geqslant1$. Note que $F_{ij}$ é uma
 função geradora de uma subdistribuição, e não necessariamente de uma
-distribuição: seus coeficientes somam $f_{i,j}\leqslant1$. A massa que falta,
-$1-f_{i,j}$, é a probabilidade de que $T_j$ seja infinito, e não aparece como
-coeficiente de $F_{i,j}$.
+distribuição: seus coeficientes somam $f_{ij}\leqslant1$. A massa que falta,
+$1-f_{ij}$, é a probabilidade de que $T_j$ seja infinito, e não aparece como
+coeficiente de $F_{ij}$.
 
 Escrevemos
 \[
-f_{i,j}=F_{i,j}(1)=\sum_{n=1}^{\infty}f_{i,j}(n)=\mathbb{P}_i(T_j<\infty),
+f_{ij}=F_{ij}(1)=\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}_i(T_j<\infty),
 \]
 com a soma interpretada em $[0,+\infty]$. Em particular, $i$ é recorrente se e
-somente se $f_{i,i}=1$.
+somente se $f_{ii}=1$.
 
 A próxima identidade é o ponto em que a estrutura de renovação do retorno se
 torna álgebra. Ela relaciona a função geradora das probabilidades de transição de
@@ -990,13 +990,13 @@ função geradora dos retornos a $j$.
 \begin{theorem}[Identidade de Convolução]\label{thm:convolucao-geradoras}
 Para $i,j\in S$ e $s\in(-1,1)$,
 \[
-P_{i,j}(s)=\delta_{i,j}+F_{i,j}(s)P_{j,j}(s).
+P_{ij}(s)=\delta_{ij}+F_{ij}(s)P_{jj}(s).
 \]
 \end{theorem}
 
 \begin{proof}
 Como alguém chegaria a essa identidade? A tentativa natural é calcular
-$p_{i,j}(n)$ somando sobre o instante da primeira visita a $j$. Essa soma tem
+$p_{ij}(n)$ somando sobre o instante da primeira visita a $j$. Essa soma tem
 dois ingredientes: a probabilidade de que a primeira visita ocorra em $m$ e a
 probabilidade de que, partindo de $j$, a cadeia esteja em $j$ após $n-m$ passos.
 O segundo ingrediente não depende de como a cadeia chegou a $j$, desde que
@@ -1009,7 +1009,7 @@ $\{T_j=+\infty\}$, formam uma partição do espaço amostral. Como
 $\{X_n=j\}\subseteq\{T_j\leqslant n\}$, o evento $\{T_j=+\infty\}$ não contribui,
 e
 \[
-p_{i,j}(n)=\sum_{m=1}^{\infty}\mathbb{P}_i(X_n=j\mid T_j=m)\,\mathbb{P}_i(T_j=m).
+p_{ij}(n)=\sum_{m=1}^{\infty}\mathbb{P}_i(X_n=j\mid T_j=m)\,\mathbb{P}_i(T_j=m).
 \]
 Para $m>n$, o termo é nulo: se $T_j=m$, então $X_r\neq j$ para
 $1\leqslant r<m$; em particular, $X_n\neq j$ quando $n<m$. Para
@@ -1021,8 +1021,8 @@ H=\{X_r\neq j \text{ para } 1\leqslant r<m\}.
 \]
 O evento $H$ está determinado por $X_1,\ldots,X_{m-1}$ e, portanto, é um evento
 anterior ao instante $m$. Além disso,
-$\mathbb{P}_i(\{X_m=j\}\cap H)=f_{i,j}(m)$, de modo que a probabilidade
-condicional está bem definida quando $f_{i,j}(m)>0$; quando $f_{i,j}(m)=0$, o
+$\mathbb{P}_i(\{X_m=j\}\cap H)=f_{ij}(m)$, de modo que a probabilidade
+condicional está bem definida quando $f_{ij}(m)>0$; quando $f_{ij}(m)=0$, o
 termo correspondente é nulo e pode ser omitido.
 
 Pela propriedade de Markov estendida e pela homogeneidade, ambas estudadas nas
@@ -1033,55 +1033,55 @@ notas de aula sobre cadeias de Markov,
 &=\mathbb{P}_i(X_n=j\mid X_m=j,H)\\
 &=\mathbb{P}_i(X_n=j\mid X_m=j)
 =\mathbb{P}_j(X_{n-m}=j)
-=p_{j,j}(n-m).
+=p_{jj}(n-m).
 \end{aligned}
 \]
 Na primeira igualdade usamos $\{T_j=m\}=\{X_m=j\}\cap H$. Na segunda, que o
 futuro após o instante $m$ não depende do passado $H$ uma vez conhecido o
 presente $X_m=j$. Na terceira, a homogeneidade da cadeia, e na última, a definição
-de $p_{j,j}$.
+de $p_{jj}$.
 
 Substituindo na soma e lembrando que os termos com $m>n$ são nulos, obtemos
 \begin{equation}\label{eq:convolucao-passagem}
-p_{i,j}(n)=\sum_{m=1}^{n}f_{i,j}(m)\,p_{j,j}(n-m),
+p_{ij}(n)=\sum_{m=1}^{n}f_{ij}(m)\,p_{jj}(n-m),
 \qquad n\geqslant1.
 \end{equation}
 Essa é a versão, para $n$ fixo, da decomposição do retorno em retornos
 sucessivos. Para $n=1$, ela se reduz a
-$p_{i,j}(1)=f_{i,j}(1)p_{j,j}(0)=p_{i,j}$, como esperado. Multiplicando por
+$p_{ij}(1)=f_{ij}(1)p_{jj}(0)=p_{ij}$, como esperado. Multiplicando por
 $s^n$, somando em $n\geqslant1$ e reindexando por $r=n-m\geqslant0$, temos
 \begin{align*}
-P_{i,j}(s)-p_{i,j}(0)
-&=\sum_{n=1}^{\infty}\sum_{m=1}^{n}f_{i,j}(m)\,p_{j,j}(n-m)\,s^n
+P_{ij}(s)-p_{ij}(0)
+&=\sum_{n=1}^{\infty}\sum_{m=1}^{n}f_{ij}(m)\,p_{jj}(n-m)\,s^n
 \\[0.3cm]
-&=\sum_{m=1}^{\infty}f_{i,j}(m)s^m\sum_{r=0}^{\infty}p_{j,j}(r)s^r
-=F_{i,j}(s)P_{j,j}(s).
+&=\sum_{m=1}^{\infty}f_{ij}(m)s^m\sum_{r=0}^{\infty}p_{jj}(r)s^r
+=F_{ij}(s)P_{jj}(s).
 \end{align*}
 A troca da ordem das somas é legítima para $|s|<1$ porque a série dupla é
 absolutamente convergente. De fato,
 \[
-\sum_{m=1}^{\infty}\sum_{r=0}^{\infty}f_{i,j}(m)\,p_{j,j}(r)\,|s|^{m+r}
-\leqslant\left(\sum_{m=1}^{\infty}f_{i,j}(m)|s|^m\right)
-\left(\sum_{r=0}^{\infty}p_{j,j}(r)|s|^r\right)<\infty,
+\sum_{m=1}^{\infty}\sum_{r=0}^{\infty}f_{ij}(m)\,p_{jj}(r)\,|s|^{m+r}
+\leqslant\left(\sum_{m=1}^{\infty}f_{ij}(m)|s|^m\right)
+\left(\sum_{r=0}^{\infty}p_{jj}(r)|s|^r\right)<\infty,
 \]
 pois a primeira soma é no máximo $1$ e a segunda é majorada pela série geométrica
 $\sum_{r\geqslant0}|s|^r=(1-|s|)^{-1}$.
 
-Como $p_{i,j}(0)=\delta_{i,j}$, concluímos que
+Como $p_{ij}(0)=\delta_{ij}$, concluímos que
 \[
-P_{i,j}(s)=\delta_{i,j}+F_{i,j}(s)P_{j,j}(s),
+P_{ij}(s)=\delta_{ij}+F_{ij}(s)P_{jj}(s),
 \qquad |s|<1.
 \]
-Para $s=1$, o produto $F_{i,j}(1)P_{j,j}(1)$ pode assumir a forma
+Para $s=1$, o produto $F_{ij}(1)P_{jj}(1)$ pode assumir a forma
 $0\cdot\infty$, de modo que a identidade não deve ser usada como fórmula
 algébrica nesse ponto. O que vale em $s=1$ é a versão convolucional
 \[
-P_{i,j}(1)=\delta_{i,j}+\sum_{m=1}^{\infty}\sum_{r=0}^{\infty}
-f_{i,j}(m)\,p_{j,j}(r),
+P_{ij}(1)=\delta_{ij}+\sum_{m=1}^{\infty}\sum_{r=0}^{\infty}
+f_{ij}(m)\,p_{jj}(r),
 \]
 com as somas em $[0,+\infty]$, obtida somando \eqref{eq:convolucao-passagem}
-em $n$ e usando convergência monótona. Quando $P_{j,j}(1)<\infty$, em
-particular quando $j$ é transiente, o produto $F_{i,j}(1)P_{j,j}(1)$ está bem
+em $n$ e usando convergência monótona. Quando $P_{jj}(1)<\infty$, em
+particular quando $j$ é transiente, o produto $F_{ij}(1)P_{jj}(1)$ está bem
 definido e coincide com a soma dupla. É apenas nesse caso que usaremos a
 identidade em $s=1$.
 \end{proof}
@@ -1089,14 +1089,14 @@ identidade em $s=1$.
 A identidade tem uma leitura direta. Para estar em $j$ no instante $n$, a cadeia
 passa por $j$ pela primeira vez em algum instante $m\leqslant n$; a partir daí, o
 trecho restante é uma cadeia que parte de $j$ e está em $j$ após $n-m$ passos. A
-probabilidade de cada cenário é o produto $f_{i,j}(m)p_{j,j}(n-m)$, e a soma em
+probabilidade de cada cenário é o produto $f_{ij}(m)p_{jj}(n-m)$, e a soma em
 $m$ dá \eqref{eq:convolucao-passagem}. O caso $n=0$ é o único em que não há
 primeira passagem: a cadeia já está em $i$, e a contribuição correspondente é
-$\delta_{i,j}$.
+$\delta_{ij}$.
 
 Para $n=2$, a identidade \eqref{eq:convolucao-passagem} dá
 \[
-f_{i,j}(2)=p_{i,j}(2)-p_{i,j}(1)\,p_{j,j}(1),
+f_{ij}(2)=p_{ij}(2)-p_{ij}(1)\,p_{jj}(1),
 \]
 o que mostra concretamente a diferença entre $f$ e $p$: o segundo termo
 desconta as trajetórias que passam por $j$ no instante $1$ e voltam a $j$ no
@@ -1148,54 +1148,54 @@ sem a hipótese de não negatividade.
 
 O Lema de Abel é o que permite tomar o limite $s\uparrow1$ sem perder a
 informação de que a série pode divergir. Sem ele, saberíamos apenas que
-$P_{i,i}(s)=1/(1-F_{i,i}(s))$ para $|s|<1$; o lema garante que o limite quando
+$P_{ii}(s)=1/(1-F_{ii}(s))$ para $|s|<1$; o lema garante que o limite quando
 $s\uparrow1$ é exatamente a soma que aparece no critério, inclusive quando essa
 soma é $+\infty$.
 
 A prova do critério combina três ingredientes. A identidade de convolução
-transforma a série de retornos em uma equação funcional para $P_{i,i}$ e
-$F_{i,i}$. O Lema de Abel permite tomar o limite $s\uparrow1$ nessa equação,
+transforma a série de retornos em uma equação funcional para $P_{ii}$ e
+$F_{ii}$. O Lema de Abel permite tomar o limite $s\uparrow1$ nessa equação,
 inclusive quando o limite é infinito. O último passo é algébrico: resolver a
 equação e identificar o valor do limite com a definição de recorrência.
 
 \begin{proof}[Prova do \Cref{thm:criterio-recorrencia}]
 Tomando $i=j$ na identidade de convolução, obtemos
 \[
-P_{i,i}(s)=1+F_{i,i}(s)P_{i,i}(s),
+P_{ii}(s)=1+F_{ii}(s)P_{ii}(s),
 \qquad |s|<1.
 \]
 Para $|s|<1$, temos
-$F_{i,i}(s)\leqslant F_{i,i}(|s|)\leqslant|s|f_{i,i}\leqslant|s|<1$, logo
-$1-F_{i,i}(s)>0$ e podemos resolver a equação:
+$F_{ii}(s)\leqslant F_{ii}(|s|)\leqslant|s|f_{ii}\leqslant|s|<1$, logo
+$1-F_{ii}(s)>0$ e podemos resolver a equação:
 \begin{equation}\label{eq:retorno-geradora}
-P_{i,i}(s)=\frac{1}{1-F_{i,i}(s)},
+P_{ii}(s)=\frac{1}{1-F_{ii}(s)},
 \qquad |s|<1.
 \end{equation}
 
 Fazemos $s\uparrow1$. Pelo Lema de Abel,
 \[
-F_{i,i}(s)\uparrow f_{i,i},
+F_{ii}(s)\uparrow f_{ii},
 \qquad
-P_{i,i}(s)\uparrow S:=\sum_{n=0}^{\infty}p_{i,i}(n).
+P_{ii}(s)\uparrow S:=\sum_{n=0}^{\infty}p_{ii}(n).
 \]
-Como $F_{i,i}$ é não decrescente em $[0,1)$, os denominadores $1-F_{i,i}(s)$
-decrescem para $1-f_{i,i}$ e, portanto,
+Como $F_{ii}$ é não decrescente em $[0,1)$, os denominadores $1-F_{ii}(s)$
+decrescem para $1-f_{ii}$ e, portanto,
 \[
-S=\lim_{s\uparrow1}P_{i,i}(s)
-=\lim_{s\uparrow1}\frac{1}{1-F_{i,i}(s)}
-=\frac{1}{1-f_{i,i}},
+S=\lim_{s\uparrow1}P_{ii}(s)
+=\lim_{s\uparrow1}\frac{1}{1-F_{ii}(s)}
+=\frac{1}{1-f_{ii}},
 \]
 com a convenção $1/0=+\infty$. Observe que a igualdade é uma igualdade em
-$[0,+\infty]$: se $f_{i,i}=1$, o denominador tende a zero e o limite é $+\infty$;
-se $f_{i,i}<1$, o limite é o número finito $1/(1-f_{i,i})$. Assim, $S=+\infty$ se
-e somente se $f_{i,i}=1$, isto é, se e somente se
+$[0,+\infty]$: se $f_{ii}=1$, o denominador tende a zero e o limite é $+\infty$;
+se $f_{ii}<1$, o limite é o número finito $1/(1-f_{ii})$. Assim, $S=+\infty$ se
+e somente se $f_{ii}=1$, isto é, se e somente se
 $\mathbb{P}_i(T_i<\infty)=1$. Essa é exatamente a definição de recorrência, e o
 critério está provado.
 \end{proof}
 
 A prova mostra ainda, a partir de \eqref{eq:retorno-geradora}, a fórmula quantitativa
 \[
-\sum_{n=0}^{\infty}p_{i,i}(n)=\frac{1}{1-f_{i,i}},
+\sum_{n=0}^{\infty}p_{ii}(n)=\frac{1}{1-f_{ii}},
 \]
 com $1/0=+\infty$. Quando $i$ é transiente, essa fórmula dá o número esperado de
 visitas a $i$ em termos da probabilidade de retorno. Ela tem a mesma forma da
@@ -1205,7 +1205,7 @@ coincidência.
 \begin{remark}[Retornos Sucessivos]\label{rem:retornos-sucessivos}
 A definição de recorrência pede que o primeiro retorno ocorra com probabilidade
 um. Mostramos agora que, quando isso acontece, os retornos se repetem
-indefinidamente, e que a probabilidade de $k$ retornos decai como $f_{i,i}^k$.
+indefinidamente, e que a probabilidade de $k$ retornos decai como $f_{ii}^k$.
 Para $k\geqslant0$, seja $R_k$ o instante do $k$-ésimo retorno a $i$, com
 $R_0=0$ e
 \[
@@ -1215,9 +1215,9 @@ novamente com $\min\varnothing=+\infty$.
 
 Afirmamos que
 \begin{equation}\label{eq:retornos-sucessivos}
-\mathbb{P}_i(R_k<\infty)=f_{i,i}^k, \qquad k\geqslant0.
+\mathbb{P}_i(R_k<\infty)=f_{ii}^k, \qquad k\geqslant0.
 \end{equation}
-Para $k=0$ a igualdade é imediata, e para $k=1$ ela é a definição de $f_{i,i}$.
+Para $k=0$ a igualdade é imediata, e para $k=1$ ela é a definição de $f_{ii}$.
 Suponha agora $k\geqslant1$ e que a igualdade valha para $k$. Para
 $m\geqslant1$ com $\mathbb{P}_i(R_k=m)>0$, no evento $\{R_k=m\}$ temos
 $X_m=i$, e o evento $\{R_k=m\}$ pode ser escrito como $\{X_m=i\}\cap H$, onde $H$
@@ -1225,33 +1225,33 @@ $X_m=i$, e o evento $\{R_k=m\}$ pode ser escrito como $\{X_m=i\}\cap H$, onde $H
 futuro após $m$ é uma cópia independente da cadeia a partir de $i$, de modo que
 \[
 \mathbb{P}_i(R_{k+1}<\infty\mid R_k=m)
-=\mathbb{P}_i(T_i<\infty)=f_{i,i}.
+=\mathbb{P}_i(T_i<\infty)=f_{ii}.
 \]
 Somando em $m$,
 \[
 \mathbb{P}_i(R_{k+1}<\infty)
-=\sum_{m=1}^{\infty}\mathbb{P}_i(R_k=m)\,f_{i,i}
-=f_{i,i}\,\mathbb{P}_i(R_k<\infty)
-=f_{i,i}^{k+1},
+=\sum_{m=1}^{\infty}\mathbb{P}_i(R_k=m)\,f_{ii}
+=f_{ii}\,\mathbb{P}_i(R_k<\infty)
+=f_{ii}^{k+1},
 \]
 o que prova \eqref{eq:retornos-sucessivos}.
 
-Se $f_{i,i}<1$, então $\mathbb{P}_i(R_k<\infty)=f_{i,i}^k\to0$. Como $N_i$
+Se $f_{ii}<1$, então $\mathbb{P}_i(R_k<\infty)=f_{ii}^k\to0$. Como $N_i$
 conta o instante $0$, o evento $\{N_i-1\geqslant k\}$ é exatamente
 $\{R_k<\infty\}$ e, pela fórmula da cauda para variáveis não negativas com
 valores inteiros,
 \[
-\mathbb{P}_i(N_i-1\geqslant k)=f_{i,i}^k,
+\mathbb{P}_i(N_i-1\geqslant k)=f_{ii}^k,
 \qquad
 \mathbb{E}_i[N_i-1]
-=\sum_{k=1}^{\infty}f_{i,i}^k
-=\frac{f_{i,i}}{1-f_{i,i}}.
+=\sum_{k=1}^{\infty}f_{ii}^k
+=\frac{f_{ii}}{1-f_{ii}}.
 \]
-Assim, $N_i$ tem distribuição geométrica de parâmetro $1-f_{i,i}$, deslocada
-pelo instante inicial, e $\mathbb{E}_i[N_i]=1/(1-f_{i,i})$, em acordo com a
+Assim, $N_i$ tem distribuição geométrica de parâmetro $1-f_{ii}$, deslocada
+pelo instante inicial, e $\mathbb{E}_i[N_i]=1/(1-f_{ii})$, em acordo com a
 fórmula obtida na prova do critério.
 
-Se $f_{i,i}=1$, então $\mathbb{P}_i(R_k<\infty)=1$ para todo $k$. Os eventos
+Se $f_{ii}=1$, então $\mathbb{P}_i(R_k<\infty)=1$ para todo $k$. Os eventos
 $\{R_k<\infty\}$ são decrescentes em $k$, e a continuidade da probabilidade dá
 \[
 \mathbb{P}_i(R_k<\infty \text{ para todo } k)
@@ -1274,9 +1274,9 @@ inicial.}
 \toprule
 Quantidade & Recorrente & Transiente \\
 \midrule
-$f_{i,i}$ & $1$ & $<1$ \\[0.08cm]
-$\sum_{n\geqslant0}p_{i,i}(n)$ & $+\infty$ & $<+\infty$ \\[0.08cm]
-$\mathbb{E}_i[N_i]$ & $+\infty$ & $1/(1-f_{i,i})$ \\[0.08cm]
+$f_{ii}$ & $1$ & $<1$ \\[0.08cm]
+$\sum_{n\geqslant0}p_{ii}(n)$ & $+\infty$ & $<+\infty$ \\[0.08cm]
+$\mathbb{E}_i[N_i]$ & $+\infty$ & $1/(1-f_{ii})$ \\[0.08cm]
 $N_i$ & $+\infty$ quase certamente & finito quase certamente \\
 \bottomrule
 \end{tabular}
@@ -1301,7 +1301,7 @@ Seja $C$ uma classe de comunicação.
 \begin{proof}
 Para o item (a), sejam $i,j\in C$ com $i\neq j$; o caso $i=j$ é trivial. A
 pergunta é como transportar a recorrência de um estado para outro. Não sabemos
-comparar diretamente as probabilidades $f_{i,i}$ e $f_{j,j}$, mas o
+comparar diretamente as probabilidades $f_{ii}$ e $f_{jj}$, mas o
 \Cref{thm:criterio-recorrencia} transformou a pergunta em uma comparação de
 séries. Para comparar séries de termos não negativos, basta obter uma cota
 inferior por um múltiplo positivo da outra. O caminho de ida e volta entre $i$ e
@@ -1309,17 +1309,17 @@ $j$ fornece esse múltiplo.
 
 Como $i\leftrightarrow j$, existem $m,n\geqslant1$ tais que
 \[
-\alpha:=p_{i,j}(m)\,p_{j,i}(n)>0.
+\alpha:=p_{ij}(m)\,p_{ji}(n)>0.
 \]
 Pelas equações de Chapman--Kolmogorov, estudadas nas notas de aula sobre cadeias
 de Markov, para todo $r\geqslant0$,
 \[
 \begin{aligned}
-p_{i,i}(m+r+n)
-&=\sum_{k\in S}p_{i,k}(m)\,p_{k,i}(r+n)\\
-&\geqslant p_{i,j}(m)\,p_{j,i}(r+n)
-\geqslant p_{i,j}(m)\,p_{j,j}(r)\,p_{j,i}(n)
-=\alpha\,p_{j,j}(r).
+p_{ii}(m+r+n)
+&=\sum_{k\in S}p_{ik}(m)\,p_{ki}(r+n)\\
+&\geqslant p_{ij}(m)\,p_{ji}(r+n)
+\geqslant p_{ij}(m)\,p_{jj}(r)\,p_{ji}(n)
+=\alpha\,p_{jj}(r).
 \end{aligned}
 \]
 A desigualdade usa apenas uma das trajetórias possíveis de $i$ a $i$ em $m+r+n$
@@ -1330,16 +1330,16 @@ os termos são não negativos, a soma é pelo menos essa parcela.
 
 Somando em $r\geqslant0$, obtemos
 \[
-\sum_{r=0}^{\infty}p_{i,i}(m+r+n)
-\geqslant\alpha\sum_{r=0}^{\infty}p_{j,j}(r).
+\sum_{r=0}^{\infty}p_{ii}(m+r+n)
+\geqslant\alpha\sum_{r=0}^{\infty}p_{jj}(r).
 \]
-O membro esquerdo é uma cauda da série $\sum_t p_{i,i}(t)$. Logo, se a série em
+O membro esquerdo é uma cauda da série $\sum_t p_{ii}(t)$. Logo, se a série em
 $j$ diverge, a série em $i$ também diverge. Trocando os papéis de $i$ e $j$,
 obtemos a recíproca, e as duas séries têm o mesmo caráter. Isso prova (a).
 
 Para o item (b), suponha que $C$ contenha um estado recorrente $i$ e que $C$ não
 seja fechada. Pela \Cref{prop:fechado-transicoes}, existem $j\in C$ e $k\notin C$
-com $p_{j,k}>0$. Como $C$ é uma classe de comunicação, o item (a) garante que
+com $p_{jk}>0$. Como $C$ é uma classe de comunicação, o item (a) garante que
 $j$ é recorrente. Vamos mostrar que isso é impossível.
 
 De fato, como $k\notin C$ e $C$ é uma classe, $k$ não leva a $j$. Se $k\to j$,
@@ -1347,7 +1347,7 @@ então $k\to j\to i$ e $i\to j\to k$, donde $k\leftrightarrow i$ e $k\in C$, uma
 contradição. Consequentemente, no evento $\{X_1=k\}$ a cadeia nunca mais visita
 $j$. Assim,
 \[
-\mathbb{P}_j(T_j=+\infty)\geqslant\mathbb{P}_j(X_1=k)=p_{j,k}>0,
+\mathbb{P}_j(T_j=+\infty)\geqslant\mathbb{P}_j(X_1=k)=p_{jk}>0,
 \]
 o que diz que $j$ é transiente, em contradição com a recorrência de $j$.
 Portanto, $C$ é fechada.
@@ -1371,24 +1371,24 @@ primeiro do decaimento das probabilidades de transição para um estado transien
 
 \begin{proposition}[Decaimento das Probabilidades de Transição]%
 \label{prop:transiente-decaimento}
-Sejam $i,j\in S$. Se $j$ é transiente, então $p_{i,j}(n)\to0$ quando
+Sejam $i,j\in S$. Se $j$ é transiente, então $p_{ij}(n)\to0$ quando
 $n\to\infty$.
 \end{proposition}
 
 \begin{proof}
 Seja $j$ transiente. Pelo \Cref{thm:criterio-recorrencia},
-$\sum_n p_{j,j}(n)<\infty$. Como $P_{j,j}(1)<\infty$, a versão em $s=1$ da
+$\sum_n p_{jj}(n)<\infty$. Como $P_{jj}(1)<\infty$, a versão em $s=1$ da
 identidade de convolução do \Cref{thm:convolucao-geradoras} está bem definida e
 fornece
 \[
-P_{i,j}(1)=\delta_{i,j}+f_{i,j}\,P_{j,j}(1)\leqslant1+P_{j,j}(1)<\infty.
+P_{ij}(1)=\delta_{ij}+f_{ij}\,P_{jj}(1)\leqslant1+P_{jj}(1)<\infty.
 \]
-Logo $\sum_n p_{i,j}(n)<\infty$, e o termo geral de uma série convergente tende a
-zero: $p_{i,j}(n)\to0$ quando $n\to\infty$.
+Logo $\sum_n p_{ij}(n)<\infty$, e o termo geral de uma série convergente tende a
+zero: $p_{ij}(n)\to0$ quando $n\to\infty$.
 \end{proof}
 
 A proposição não se converte em uma caracterização: o decaimento
-$p_{i,j}(n)\to0$ não é suficiente para concluir que $j$ é transiente. Nos
+$p_{ij}(n)\to0$ não é suficiente para concluir que $j$ é transiente. Nos
 passeios aleatórios simétricos em $\mathbb{Z}$ e em $\mathbb{Z}^2$, que
 estudaremos na próxima seção, as probabilidades de retorno tendem a zero e, ainda
 assim, os estados são recorrentes.
@@ -1398,9 +1398,9 @@ A hipótese de que $S$ é finito não é técnica. Vejamos o que acontece sem el
 \begin{remark}[A Necessidade da Finitude]\label{rem:finitude-necessaria}
 Considere $S=\mathbb{Z}$ e a cadeia determinística que avança uma unidade a cada
 passo, com $p_{k,k+1}=1$ para todo $k\in\mathbb{Z}$. Para todo $k$,
-$p_{k,k}(n)=0$ quando $n\geqslant1$, logo
+$p_{kk}(n)=0$ quando $n\geqslant1$, logo
 \[
-\sum_{n=0}^{\infty}p_{k,k}(n)=1<\infty,
+\sum_{n=0}^{\infty}p_{kk}(n)=1<\infty,
 \]
 e todos os estados são transientes pelo \Cref{thm:criterio-recorrencia}. Assim,
 sem a finitude, pode não existir nenhum estado recorrente. O teorema seguinte
@@ -1419,18 +1419,18 @@ Suponha que o espaço de estados $S$ seja finito.
 \begin{proof}
 Para o item (a), fixe $i\in S$. Para todo $n\geqslant0$,
 \begin{equation}\label{eq:conservacao-probabilidade}
-1=\sum_{j\in S}\mathbb{P}_i(X_n=j)=\sum_{j\in S}p_{i,j}(n).
+1=\sum_{j\in S}\mathbb{P}_i(X_n=j)=\sum_{j\in S}p_{ij}(n).
 \end{equation}
 Se $S$ fosse infinito, o decaimento de cada parcela não impediria que a soma
 permanecesse igual a $1$, pois a massa poderia migrar continuamente para estados
 cada vez mais distantes. A finitude de $S$ impede essa migração. Suponha que
 todos os estados sejam transientes. Pela
-\Cref{prop:transiente-decaimento}, $p_{i,j}(n)\to0$ para cada $j\in S$. Como $S$
+\Cref{prop:transiente-decaimento}, $p_{ij}(n)\to0$ para cada $j\in S$. Como $S$
 é finito, a soma em \eqref{eq:conservacao-probabilidade} tem um número finito de
 parcelas e podemos passar ao limite:
 \[
-\lim_{n\to\infty}\sum_{j\in S}p_{i,j}(n)
-=\sum_{j\in S}\lim_{n\to\infty}p_{i,j}(n)=0,
+\lim_{n\to\infty}\sum_{j\in S}p_{ij}(n)
+=\sum_{j\in S}\lim_{n\to\infty}p_{ij}(n)=0,
 \]
 o que contradiz a igualdade $1$. Logo existe pelo menos um estado recorrente.
 
@@ -1452,7 +1452,7 @@ somente se é fechada.
 Se $C$ é recorrente, o item (b) do \Cref{thm:propriedade-classe} garante que $C$
 é fechada. Suponha agora que $C$ seja fechada e finita. A restrição da cadeia a
 $C$ é uma cadeia de Markov com espaço de estados $C$ e matriz de transição
-$(p_{i,j})_{i,j\in C}$, que é estocástica porque $C$ é fechada. Essa cadeia é
+$(p_{ij})_{i,j\in C}$, que é estocástica porque $C$ é fechada. Essa cadeia é
 irredutível, pois $C$ é uma classe de comunicação. Pelo
 \Cref{thm:finito-recorrente}, todos os seus estados são recorrentes. Como $C$ é
 fechada, a cadeia original que parte de um estado de $C$ nunca sai de $C$, de
@@ -1471,7 +1471,7 @@ P=\begin{pmatrix}
 0 & 1
 \end{pmatrix}.
 \]
-Do estado $2$, a cadeia nunca sai, pois $p_{2,2}=1$. Logo $T_2=1$ quase
+Do estado $2$, a cadeia nunca sai, pois $p_{22}=1$. Logo $T_2=1$ quase
 certamente, e o estado $2$ é absorvente e recorrente.
 
 Do estado $1$, há dois resultados possíveis no primeiro passo. Com probabilidade
@@ -1487,12 +1487,12 @@ passos é ir para $2$ no primeiro passo e permanecer lá. Logo
 $\mathbb{P}_1(T_1>n)=1/2$ para todo $n\geqslant1$, em acordo com
 $\mathbb{P}_1(T_1=+\infty)=1/2$. A mesma conclusão segue do critério. Para
 $n\geqslant1$, estar em $1$ após $n$ passos exige ter permanecido em $1$ em todos
-os passos, de modo que $p_{1,1}(n)=(1/2)^n$ e
+os passos, de modo que $p_{11}(n)=(1/2)^n$ e
 \[
-\sum_{n=0}^{\infty}p_{1,1}(n)
+\sum_{n=0}^{\infty}p_{11}(n)
 =1+\sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^n=2<\infty.
 \]
-Já para o estado $2$, $p_{2,2}(n)=1$ para todo $n$, e a série diverge.
+Já para o estado $2$, $p_{22}(n)=1$ para todo $n$, e a série diverge.
 
 Para a primeira matriz, as classes de comunicação são $\{1\}$ e $\{2\}$. A
 classe $\{1\}$ é transiente e não fechada; a classe $\{2\}$ é recorrente e
@@ -1501,17 +1501,17 @@ fechada. Isso ilustra o \Cref{thm:propriedade-classe} e o
 são exatamente as classes fechadas.
 
 Vamos conferir a identidade de convolução neste exemplo. Para o estado $1$,
-$f_{1,1}(1)=1/2$ e $f_{1,1}(n)=0$ para $n\geqslant2$, de modo que
+$f_{11}(1)=1/2$ e $f_{11}(n)=0$ para $n\geqslant2$, de modo que
 \[
-F_{1,1}(s)=\frac{s}{2}.
+F_{11}(s)=\frac{s}{2}.
 \]
-Como $p_{1,1}(n)=(1/2)^n$ para todo $n\geqslant0$,
+Como $p_{11}(n)=(1/2)^n$ para todo $n\geqslant0$,
 \[
-P_{1,1}(s)=\sum_{n=0}^{\infty}\left(\frac{s}{2}\right)^n
+P_{11}(s)=\sum_{n=0}^{\infty}\left(\frac{s}{2}\right)^n
 =\frac{1}{1-s/2}.
 \]
-A identidade $P_{1,1}(s)=1/(1-F_{1,1}(s))$ se reduz a
-$1/(1-s/2)=1/(1-s/2)$, como esperado. Além disso, $F_{1,1}(1)=1/2<1$, o que
+A identidade $P_{11}(s)=1/(1-F_{11}(s))$ se reduz a
+$1/(1-s/2)=1/(1-s/2)$, como esperado. Além disso, $F_{11}(1)=1/2<1$, o que
 confirma a transiência do estado $1$.
 
 Se trocarmos a matriz por
@@ -1524,9 +1524,9 @@ P=\begin{pmatrix}
 a cadeia passa de um estado ao outro deterministicamente. Os dois estados se
 comunicam, e a cadeia é irredutível. Partindo de $1$, temos $T_1=2$ quase
 certamente; partindo de $2$, temos $T_2=2$ quase certamente. Logo os dois estados
-são recorrentes. Pelo critério, $p_{1,1}(n)=1$ para $n$ par e $p_{1,1}(n)=0$ para
-$n$ ímpar, de modo que a série $\sum_n p_{1,1}(n)$ diverge. Para esta matriz,
-$F_{1,1}(s)=s^2$ e $P_{1,1}(s)=1+s^2+s^4+\cdots=1/(1-s^2)$, e a identidade de
+são recorrentes. Pelo critério, $p_{11}(n)=1$ para $n$ par e $p_{11}(n)=0$ para
+$n$ ímpar, de modo que a série $\sum_n p_{11}(n)$ diverge. Para esta matriz,
+$F_{11}(s)=s^2$ e $P_{11}(s)=1+s^2+s^4+\cdots=1/(1-s^2)$, e a identidade de
 convolução se reduz a $1/(1-s^2)=1/(1-s^2)$. O exemplo também ilustra o
 \Cref{thm:finito-recorrente}: o espaço é finito e a cadeia é irredutível, como o
 teorema prevê. A \Cref{fig:dois-estados-recorrencia} resume as transições das
@@ -1579,7 +1579,7 @@ complementares. O critério é analítico: decide a recorrência por meio da
 convergência de uma série de probabilidades de retorno. A propriedade de classe é
 estrutural: reduz a decisão ao estudo de um representante de cada classe. A
 próxima seção aplica essas ferramentas ao passeio aleatório simétrico em
-$\mathbb{Z}^d$, onde o problema se torna estimar $p_{0,0}(2n)$.
+$\mathbb{Z}^d$, onde o problema se torna estimar $p_{00}(2n)$.
 
 \begin{exercise}\label{exercise:absorvente}
 Uma cadeia de Markov $\mathbf{X}$ tem um estado absorvente $s$ para o qual todos
@@ -1589,9 +1589,9 @@ os outros estados levam. Mostre que todos os estados exceto $s$ são transientes
 \begin{exercise}\label{exercise:visitas-recorrente}
 \begin{enumerate}[label=(\alph*)]
 \item Seja $j$ um estado recorrente de uma cadeia de Markov. Mostre que
-$\sum_n p_{i,j}(n)=\infty$ para todo estado $i$ tal que $i\to j$.
+$\sum_n p_{ij}(n)=\infty$ para todo estado $i$ tal que $i\to j$.
 \item Seja $j$ um estado transiente de uma cadeia de Markov. Mostre que
-$\sum_n p_{i,j}(n)<\infty$ para todo estado $i$.
+$\sum_n p_{ij}(n)<\infty$ para todo estado $i$.
 \end{enumerate}
 \end{exercise}
 
@@ -1685,7 +1685,7 @@ situações e deixa visível o que significa ser vizinho.
 
 A construção não depende de uma origem privilegiada: a relação de vizinhança
 é invariante por translações, e a matriz de transição satisfará
-$p_{x,y}=p_{\mathbf{0},y-x}$. Essa homogeneidade espacial é o que permite
+$p_{xy}=p_{\mathbf{0},y-x}$. Essa homogeneidade espacial é o que permite
 fixar a origem $\mathbf{0}$ sem perda de generalidade e comparar os retornos
 em dimensões diferentes.
 
@@ -1696,7 +1696,7 @@ cadeia de Markov com espaço de estados $\mathbb{Z}^d$ que, a cada passo,
 escolhe uniformemente um dos $2d$ vizinhos do ponto em que se encontra e salta
 para ele. Sua matriz de transição é
 \[
-p_{x,y}=
+p_{xy}=
 \begin{cases}
 \dfrac{1}{2d}, & \text{se } y \text{ é vizinho de } x,\\[0.2cm]
 0, & \text{caso contrário.}
@@ -1716,13 +1716,13 @@ disponíveis e, com ele, a dispersão espacial do processo.
 
 Como o grafo é conexo, a cadeia é irredutível: dados $x,y\in\mathbb{Z}^d$,
 existe um caminho $x=x_0,x_1,\ldots,x_m=y$ de vértices vizinhos, de modo que
-$p_{x,y}(m)\geqslant p_{x,x_1}\cdots p_{x_{m-1},y}>0$. Pela propriedade de
+$p_{xy}(m)\geqslant p_{xx_1}\cdots p_{x_{m-1}y}>0$. Pela propriedade de
 classe da recorrência, demonstrada na seção anterior, ou todos os estados são
 recorrentes ou todos são transientes. Por isso, podemos dizer simplesmente
 que o passeio é recorrente ou transiente, sem qualificar o ponto de partida.
 Além disso, como a origem $\mathbf{0}$ é um estado como qualquer outro, basta
 analisar as probabilidades de retorno $p_{\mathbf{0},\mathbf{0}}(n)$, em que,
-como antes, $p_{x,y}(n)=\mathbb{P}_x(\mathbf{X}_n=y)$.
+como antes, $p_{xy}(n)=\mathbb{P}_x(\mathbf{X}_n=y)$.
 
 Recordamos o critério da seção anterior: o passeio é recorrente se, e somente
 se,
@@ -1782,18 +1782,18 @@ $n$ passos são para a esquerda. Há $\binom{2n}{n}$ escolhas para os índices d
 passos para a direita, e cada trajetória particular tem probabilidade
 $(1/2)^{2n}$. Logo,
 \begin{equation}\label{eq:retorno-1d}
-p_{0,0}(2n)=\left(\frac{1}{2}\right)^{2n}\binom{2n}{n}
+p_{00}(2n)=\left(\frac{1}{2}\right)^{2n}\binom{2n}{n}
 =4^{-n}\binom{2n}{n}.
 \end{equation}
 Equivalentemente, se $D_{2n}$ é o número de passos para a direita, então
 $D_{2n}\sim\operatorname{Bin}(2n,1/2)$ e
-$p_{0,0}(2n)=\mathbb{P}(D_{2n}=n)$.
+$p_{00}(2n)=\mathbb{P}(D_{2n}=n)$.
 
 Para estimar essa expressão quando $n$ é grande, usamos a Fórmula de
 Stirling, segundo a qual $n!\sim\sqrt{2\pi n}\,(n/e)^n$. Substituindo as
 expressões de $(2n)!$ e de $n!$, obtemos
 \[
-p_{0,0}(2n)
+p_{00}(2n)
 =\frac{(2n)!}{4^n(n!)^2}
 \sim
 \frac{\sqrt{4\pi n}\,(2n/e)^{2n}}
@@ -1807,7 +1807,7 @@ A mesma conta, escrita em termos do coeficiente binomial central, fornece
 estimativa que reutilizaremos no caso bidimensional.
 
 Como $n^{-1/2}\geqslant n^{-1}$ para $n\geqslant1$ e a série harmônica
-diverge, a série $\sum_n p_{0,0}(2n)$ também diverge. Pelo critério de
+diverge, a série $\sum_n p_{00}(2n)$ também diverge. Pelo critério de
 recorrência, o estado $0$ é recorrente; pela irredutibilidade, todos os
 estados são recorrentes. Em uma dimensão, o passeio retorna com frequência
 suficiente para que o número esperado de visitas à origem seja infinito.
@@ -2322,7 +2322,7 @@ no instante $0$ quando ela ocorre.
 \begin{enumerate}[label=(\alph*)]
   \item Mostre que
   \[
-  \mathbb{E}_i[V_j]=\sum_{n=0}^{\infty}p_{i,j}(n),
+  \mathbb{E}_i[V_j]=\sum_{n=0}^{\infty}p_{ij}(n),
   \]
   com a convenção de que a esperança pode ser $+\infty$.
   \item Conclua que, se $j$ é transiente, então $\mathbb{E}_i[V_j]<\infty$
@@ -2335,11 +2335,11 @@ no instante $0$ quando ela ocorre.
 Considere a cadeia de Markov em $S=\{0,1,2,\ldots\}$ com probabilidades de
 transição
 \[
-p_{0,0}=1-p,\qquad p_{0,1}=p,
+p_{00}=1-p,\qquad p_{01}=p,
 \]
 e, para $i\geqslant1$,
 \[
-p_{i,0}=1-p,\qquad p_{i,i+1}=p,
+p_{i0}=1-p,\qquad p_{i,i+1}=p,
 \]
 onde $0<p<1$. Todas as demais transições têm probabilidade zero.
 
