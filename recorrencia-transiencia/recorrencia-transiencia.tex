@@ -315,13 +315,15 @@ equivalência se é reflexiva ($i\sim i$ para todo $i\in S$), simétrica
 (se $i\sim j$, então $j\sim i$) e transitiva (se $i\sim j$ e
 $j\sim k$, então $i\sim k$).
 
+
+\bigskip 
+
 Um exemplo mínimo esclarece o papel de $n=0$. Seja $S=\{1,2\}$ com
 $p_{12}=1$ e $p_{22}=1$. Então $1\to2$ e $2\to2$, mas $p_{11}(n)=0$
 para todo $n\geqslant1$; o único modo de ter $1\to1$ é usar $n=0$.
 Sem essa convenção, o estado $1$ não acessaria a si mesmo, embora seja
 o ponto de partida da trajetória. O mesmo exemplo mostra que ``$\to$''
 não é simétrica: $1\to2$, mas $2\nrightarrow1$.
-
 A \Cref{fig:exemplo-minimo} representa o grafo de transição desse exemplo.
 
 \begin{figure}[H]
@@ -347,10 +349,7 @@ A \Cref{fig:exemplo-minimo} representa o grafo de transição desse exemplo.
     \draw[seta] (n2) .. controls (5.65,0.85) and (5.65,-0.85) .. (n2);
     \node[peso, anchor=west] at (5.98,0) {$1$};
   \end{tikzpicture}
-  \caption{Grafo de transição do exemplo mínimo com $S=\{1,2\}$,
-    $p_{12}=1$ e $p_{22}=1$. As setas indicam as transições com
-    probabilidade $1$: de $1$ para $2$ e de $2$ para $2$. Não há laço em
-    $1$ nem transição de $2$ para $1$.}
+  \caption{Grafo de transição.}
   \label{fig:exemplo-minimo}
 \end{figure}
 
@@ -364,9 +363,11 @@ p_{ik_1}p_{k_1k_2}\cdots p_{k_{n-1}j},
 \qquad n\geqslant2.
 \]
 A igualdade é obtida iterando as equações de Chapman--Kolmogorov; para
-$n=1$, ela se reduz a $p_{ij}(1)=p_{ij}$. Para não deixar a fórmula
-como uma afirmação solta, vejamos a indução. Para $n=2$, ela é
-exatamente a equação de Chapman--Kolmogorov:
+$n=1$, ela se reduz a $p_{ij}(1)=p_{ij}$. 
+Esta fórmula é consequência da fórmula da $n$-ésima potência da matriz de
+transição $P$ e foi discutida em detalhes nas notas de aula sobre Cadeias de Markov.
+Por questão de completude, vamos mostrar novamente como obtê-la por meio de indução.
+Para $n=2$, esta identidade é exatamente a equação de Chapman--Kolmogorov:
 \[
 p_{ij}(2)=\sum_{k_1\in S}p_{ik_1}p_{k_1j}.
 \]
