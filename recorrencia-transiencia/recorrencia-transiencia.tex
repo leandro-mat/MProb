@@ -268,12 +268,12 @@ partida pode ser analisado de forma independente.
 Ao longo de toda a seção, $\mathbf{X}=(X_n)_{n\geqslant0}$ denota 
 uma cadeia de Markov homogênea tomando valores em um espaço de estados enumerável $S$ e
 matriz de transição $P=(p_{ij})_{i,j\in S}$. Recorde que $p_{ij}(n)$
-denota a entrada $(i,j)$ de $P^n$ e que $p_{ij}(0)=\delta_{ij}$.
+denota a entrada $ij$ de $P^n$ e que $p_{ij}(0)=\delta_{ij}$.
 
 Uma maneira útil de visualizar $P$ é desenhar o grafo de transições:
 os vértices são os estados e há uma seta de $i$ para $j$ quando
-$p_{ij}>0$. Nesse desenho, $p_{ij}(n)>0$ significa que existe um
-caminho de $n$ setas de $i$ até $j$, com a convenção de que, para
+$p_{ij}>0$. Pensando no grafo de transição, $p_{ij}(n)>0$ significa que existe um
+caminho orientado de $n$ setas de $i$ até $j$, com a convenção de que, para
 $n=0$, o caminho é trivial. As classes de comunicação serão as partes
 do grafo em que todos os vértices se alcançam mutuamente; os conjuntos
 fechados serão as partes das quais nenhuma seta aponta para fora. O
