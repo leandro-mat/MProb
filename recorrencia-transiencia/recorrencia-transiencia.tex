@@ -281,7 +281,7 @@ grafo não substitui as contas, mas indica quais estados podem
 influenciar quais e, portanto, quais cálculos fazem sentido.
 
 A exposição que segue tem duas etapas. Na primeira, definimos
-quando um estado leva a outro e quando dois estados se comunicam; a
+quando um estado acessa outro e quando dois estados se comunicam; a
 relação de comunicação será uma relação de equivalência e dividirá
 $S$ em classes. Na segunda, estudamos os conjuntos que a cadeia não
 abandona e mostramos que essa propriedade pode ser verificada na
@@ -291,19 +291,19 @@ a cadeia pode ficar presa.
 
 \subsection{A Relação de Comunicação}
 
-A primeira noção é a de alcance. Dizer que $i$ leva a $j$ deve
+A primeira noção é a de alcance. Dizer que $i$ acessa $j$ deve
 significar que a cadeia, partindo de $i$, tem probabilidade positiva
 de visitar $j$ em algum instante. Como estamos interessados em
 possibilidades, e não no valor exato dessa probabilidade, basta que
 alguma probabilidade de transição em $n$ passos seja positiva.
 
-\begin{definition}[Alcance de Estados]\label{def:leva}
-Para $i,j\in S$, dizemos que $i$ leva a $j$, e escrevemos $i\to j$,
+\begin{definition}[Alcance de Estados]\label{def:acessa}
+Para $i,j\in S$, dizemos que $i$ acessa $j$, e escrevemos $i\to j$,
 se existe $n\geqslant0$ tal que $p_{ij}(n)>0$.
 \end{definition}
 
 A inclusão de $n=0$ na definição não é acidental. Como
-$p_{ii}(0)=\delta_{ii}=1$, todo estado leva a si mesmo, mesmo que
+$p_{ii}(0)=\delta_{ii}=1$, todo estado acessa a si mesmo, mesmo que
 $p_{ii}=0$. Sem essa convenção, a relação $\to$ não seria reflexiva em
 cadeias nas quais um estado nunca é revisitado, e a relação de
 comunicação não seria uma relação de equivalência. Com $n=0$, a
@@ -313,7 +313,7 @@ trivial, pode ser provada com as equações de Chapman--Kolmogorov.
 Um exemplo mínimo esclarece o papel de $n=0$. Seja $S=\{1,2\}$ com
 $p_{12}=1$ e $p_{22}=1$. Então $1\to2$ e $2\to2$, mas $p_{11}(n)=0$
 para todo $n\geqslant1$; o único modo de ter $1\to1$ é usar $n=0$.
-Sem essa convenção, o estado $1$ não levaria a si mesmo, embora seja
+Sem essa convenção, o estado $1$ não acessaria a si mesmo, embora seja
 o ponto de partida da trajetória. O mesmo exemplo mostra que $\to$
 não é simétrica: $1\to2$, mas $2\nrightarrow1$.
 
@@ -1342,7 +1342,7 @@ seja fechada. Pela \Cref{prop:fechado-transicoes}, existem $j\in C$ e $k\notin C
 com $p_{jk}>0$. Como $C$ é uma classe de comunicação, o item (a) garante que
 $j$ é recorrente. Vamos mostrar que isso é impossível.
 
-De fato, como $k\notin C$ e $C$ é uma classe, $k$ não leva a $j$. Se $k\to j$,
+De fato, como $k\notin C$ e $C$ é uma classe, $k$ não acessa $j$. Se $k\to j$,
 então $k\to j\to i$ e $i\to j\to k$, donde $k\leftrightarrow i$ e $k\in C$, uma
 contradição. Consequentemente, no evento $\{X_1=k\}$ a cadeia nunca mais visita
 $j$. Assim,
@@ -1582,8 +1582,8 @@ próxima seção aplica essas ferramentas ao passeio aleatório simétrico em
 $\mathbb{Z}^d$, onde o problema se torna estimar $p_{00}(2n)$.
 
 \begin{exercise}\label{exercise:absorvente}
-Uma cadeia de Markov $\mathbf{X}$ tem um estado absorvente $s$ para o qual todos
-os outros estados levam. Mostre que todos os estados exceto $s$ são transientes.
+Uma cadeia de Markov $\mathbf{X}$ tem um estado absorvente $s$ que todos
+os outros estados acessam. Mostre que todos os estados exceto $s$ são transientes.
 \end{exercise}
 
 \begin{exercise}\label{exercise:visitas-recorrente}
