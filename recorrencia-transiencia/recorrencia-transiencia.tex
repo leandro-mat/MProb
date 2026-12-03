@@ -644,14 +644,9 @@ j\in C.
 \end{definition}
 
 A definição diz que nenhum estado fora de $C$ é alcançável a partir de
-um estado de $C$. Ela é mais forte do que a ausência de setas de saída
-em um passo, pois proíbe também caminhos de dois, três ou mais passos
-que comecem em $C$ e terminem fora. A proposição seguinte mostra que,
-para conjuntos, essa condição aparentemente mais forte é equivalente à
-ausência de setas de saída em um passo.
-
-Se a cadeia entra em um conjunto fechado $C$, ela não sai. De fato,
-para $i\in C$ e $j\notin C$, a definição dá $p_{ij}(n)=0$ para todo
+um estado de $C$. 
+Assim, se a cadeia entra em um conjunto fechado $C$, ela não sai. De fato,
+para $i\in C$ e $j\notin C$, a definição implica $p_{ij}(n)=0$ para todo
 $n\geqslant0$. Para a cadeia com $X_0=i$, a probabilidade de visitar o
 complementar de $C$ em algum instante é
 \[
@@ -662,17 +657,9 @@ complementar de $C$ em algum instante é
 \sum_{n\geqslant0}\sum_{j\notin C}p_{ij}(n)=0.
 \]
 Logo, com probabilidade $1$, a trajetória permanece em $C$ para
-sempre. A união é enumerável, de modo que a desigualdade de Boole se
-aplica. O adjetivo ``fechado'' não tem aqui o sentido topológico; ele
+sempre. O adjetivo ``fechado'' não tem aqui o sentido topológico; ele
 descreve essa estabilidade sob a dinâmica.
 
-Antes de enunciar a caracterização, vejamos por que a condição de um
-passo deve bastar. Se existisse um caminho $k_0,\ldots,k_m$ com
-$k_0\in C$ e $k_m\notin C$, tome o primeiro índice $r$ para o qual
-$k_r\notin C$. Então $k_{r-1}\in C$ e $p_{k_{r-1}k_r}>0$: há uma seta
-de saída de $C$ em um passo. Assim, para excluir todos os caminhos de
-saída, basta excluir as setas de saída. Essa é a ideia que a prova da
-proposição formaliza.
 
 \begin{definition}[Estado Absorvente]\label{def:absorvente}
 Um estado $i\in S$ é absorvente se o conjunto $\{i\}$ é fechado.
