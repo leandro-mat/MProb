@@ -600,13 +600,15 @@ transição em um único passo. A \Cref{fig:saida-classe} ilustra a situação.
     \bloco{(-3.55,0)}{$C_i$}
     \bloco{(3.55,0)}{$C_j$}
 
-    \node[destaque] (i) at (-2.15,0.05) {};
-    \node[destaque] (j) at (2.15,0.05) {};
+    \coordinate (saida-i) at (-2.15,0.05);
+    \coordinate (entrada-j) at (2.15,0.05);
+    \node[destaque] (i) at (-3.20,1.05) {};
+    \node[destaque] (j) at (3.25,0.95) {};
     \node[marca] at (-3.2,1.35) {$i$};
     \node[marca] at (3.2,1.25) {$j$};
 
-    \draw[saida] (i) to[out=-40, in=220]
-      node[rotulo, below=3pt] {$p_{ij}>0$} (j);
+    \draw[saida] (saida-i) to[out=-40, in=220]
+      node[rotulo, below=3pt] {$p_{ij}>0$} (entrada-j);
   \end{tikzpicture}
   \caption{Duas classes de comunicação, $C_i$ e $C_j$, e uma seta de
   saída de $i\in C_i$ para $j\in C_j$.}
