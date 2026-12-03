@@ -644,8 +644,11 @@ j\in C.
 \end{definition}
 
 A definição diz que nenhum estado fora de $C$ é alcançável a partir de
-um estado de $C$. 
-Assim, se a cadeia entra em um conjunto fechado $C$, ela não sai. De fato,
+um estado de $C$. Na \Cref{fig:saida-classe}, $C_j$ é um exemplo de
+conjunto fechado: não há caminho que saia dele. Já $C_i$ não é fechado,
+e o caminho laranja mostra por quê: partindo de $i\in C_i$, a cadeia
+pode alcançar $j\in C_j$. Assim, se a cadeia entra em um conjunto
+fechado $C$, ela não sai. De fato,
 para $i\in C$ e $j\notin C$, a definição implica $p_{ij}(n)=0$ para todo
 $n\geqslant0$. Para a cadeia com $X_0=i$, a probabilidade de visitar o
 complementar de $C$ em algum instante é
