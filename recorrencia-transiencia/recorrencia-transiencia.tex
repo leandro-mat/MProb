@@ -626,7 +626,7 @@ transição em um único passo. A \Cref{fig:saida-classe} ilustra a situação.
     \node[marca] at (3.2,1.25) {$j$};
 
     \draw[caminho] (saida-i) to[out=-40, in=220]
-      node[rotulo, below=3pt] {$i\to j$} (entrada-j);
+      node[rotulo, below=-60pt] {$i\to j$} (entrada-j);
   \end{tikzpicture}
   \caption{Duas classes de comunicação, $C_i$ e $C_j$. O caminho
   laranja mostra que, partindo de $i\in C_i$, a cadeia pode alcançar
@@ -649,7 +649,7 @@ conjunto fechado: não há caminho que saia dele. Já $C_i$ não é fechado,
 e o caminho laranja mostra por quê: partindo de $i\in C_i$, a cadeia
 pode alcançar $j\in C_j$. Assim, se a cadeia entra em um conjunto
 fechado $C$, ela não sai. De fato,
-para $i\in C$ e $j\notin C$, a definição implica $p_{ij}(n)=0$ para todo
+para $i\in C$ e $j\notin C$ temos que $p_{ij}(n)=0$ para todo
 $n\geqslant0$. Para a cadeia com $X_0=i$, a probabilidade de visitar o
 complementar de $C$ em algum instante é
 \[
@@ -700,7 +700,7 @@ p_{kl}(m)
 p_{kk_1}p_{k_1k_2}\cdots p_{k_{m-1}l}.
 \]
 Os termos dessa soma são não negativos e a soma é positiva; se todos
-fossem nulos, a soma seria nula. Logo, pelo menos um termo é positivo:
+fossem nulos, a soma seria nula. Logo, pelo menos um termo é positivo, isto é,
 existem $k_1,\ldots,k_{m-1}\in S$ tais que
 \[
 p_{kk_1}p_{k_1k_2}\cdots p_{k_{m-1}l}>0.
@@ -727,20 +727,22 @@ complementar. Não é preciso calcular $P^n$ nem verificar caminhos de
 comprimento arbitrário. No grafo, os conjuntos fechados são exatamente
 aqueles sem setas de saída.
 
-No caso de um conjunto unitário, a condição da
-\Cref{prop:fechado-transicoes} diz que $p_{ij}=0$ para todo $j\neq i$.
-Como $\sum_{j\in S}p_{ij}=1$, isso equivale a $p_{ii}=1$. Portanto,
-$i$ é absorvente se, e somente se, $p_{ii}=1$; nesse caso,
-$p_{ii}(n)=1$ para todo $n\geqslant0$.
+Para o conjunto unitário $C=\{i\}$, a \Cref{prop:fechado-transicoes}
+reduz a condição de fechamento a $p_{ij}=0$ para todo $j\neq i$.
+Como $\sum_{j\in S}p_{ij}=1$, essa condição equivale a $p_{ii}=1$.
+Portanto, o conjunto unitário $\{i\}$ é fechado se, e somente se,
+$p_{ii}=1$. Nesse caso, $i$ é absorvente e $p_{ii}(n)=1$ para todo
+$n\geqslant0$.
 
-A definição não exige que $C$ seja uma classe de comunicação. Se $C$
-é fechado e $i\in C$, então $C_i\subseteq C$: se $j\in C_i$, então
-$i\to j$ e, pela definição de fechado, $j\in C$. Logo todo conjunto
-fechado é uma união de classes de comunicação. Reciprocamente, a união
-de classes fechadas é fechada, pois uma seta que parte da união parte
-de uma das classes e, como elas são fechadas, permanece na união.
-Além disso, o conjunto vazio é fechado por vacuidade, e o espaço todo é
-fechado porque não tem complementar.
+Se $i$ é absorvente, o único estado alcançável a partir de $i$ é o
+próprio $i$, de modo que $C_i=\{i\}$. Para um conjunto fechado $C$
+qualquer, o mesmo raciocínio mostra que $C_i\subseteq C$ sempre que
+$i\in C$. De fato, se $j\in C_i$, então $i\to j$ e, como $C$ é fechado,
+$j\in C$. Logo todo conjunto fechado é uma união de classes de
+comunicação. Por sua vez, qualquer união de classes fechadas é fechada,
+pois uma seta que parte da união parte de uma dessas classes e
+permanece nela. O conjunto vazio é fechado por vacuidade, e $S$ é
+fechado porque seu complementar é vazio.
 
 As classes fechadas são as peças mínimas desse processo: se $C$ é uma
 classe fechada e $D\subseteq C$ é fechado e não vazio, então $D=C$. De
@@ -753,13 +755,15 @@ classe.
 \begin{example}[Classes e Conjuntos Fechados]\label{ex:classes}
 Seja $S=\{1,2,3,4,5,6\}$ e
 \[
+% Cada intervalo entre colunas contém dois espaços de \arraycolsep.
+\addtolength{\arraycolsep}{0.05cm}
 P=
 \begin{pmatrix}
-\tfrac12 & \tfrac12 & 0 & 0 & 0 & 0\\
-0 & 0 & 1 & 0 & 0 & 0\\
-\tfrac13 & 0 & 0 & \tfrac13 & \tfrac13 & 0\\
-0 & 0 & 0 & \tfrac12 & \tfrac12 & 0\\
-0 & 0 & 0 & 0 & 0 & 1\\
+\tfrac12 & \tfrac12 & 0 & 0 & 0 & 0\\[0.3cm]
+0 & 0 & 1 & 0 & 0 & 0\\[0.3cm]
+\tfrac13 & 0 & 0 & \tfrac13 & \tfrac13 & 0\\[0.3cm]
+0 & 0 & 0 & \tfrac12 & \tfrac12 & 0\\[0.3cm]
+0 & 0 & 0 & 0 & 0 & 1\\[0.3cm]
 0 & 0 & 0 & 0 & 1 & 0
 \end{pmatrix}.
 \]
@@ -773,59 +777,74 @@ As classes $C_1$ e $C_2$ não são fechadas, mas $C_3$ é fechada.
 \begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-    x=1cm, y=1cm,
-    >=Stealth,
-    font=\small,
-    estado/.style={circle, draw=black!60, line width=0.7pt, fill=white,
-      minimum size=0.78cm, inner sep=0pt, font=\small, text=text},
-    seta/.style={->, black!62, line width=0.65pt,
-      shorten >=2.2pt, shorten <=2.2pt},
-    rotulo/.style={font=\scriptsize, text=muted, fill=white, inner sep=1.2pt},
-    classe/.style={draw=teal!70!black, densely dashed, line width=0.8pt},
-    nomeclasse/.style={font=\footnotesize, text=teal!70!black},
+    font=\footnotesize,
+    scale=1.12, transform shape,
+    >={Stealth[scale=0.8]},
+    estado/.style={circle, fill=teal!85!black, text=white,
+      inner sep=0pt, minimum size=5mm, font=\footnotesize\bfseries},
+    interna/.style={->, teal!60!black, line width=0.6pt,
+      shorten >=1.3pt, shorten <=1.3pt},
+    saida/.style={->, orange!85!black, line width=1.1pt,
+      shorten >=1.5pt, shorten <=1.5pt},
+    rotulo/.style={text=text, inner sep=1.4pt},
+    nomeclasse/.style={text=teal!80!black},
   ]
+    \newcommand{\contornoclasse}[1]{%
+      \fill[black!8, xshift=1.6mm, yshift=-1.6mm] #1;
+      \filldraw[fill=teal!8, draw=teal!80!black, line width=0.9pt] #1;}
+
+    % Os segmentos de Bézier se unem com tangente e curvatura contínuas.
+    \contornoclasse{(0,0.10)
+      .. controls (0.12,0.77) and (1.44,1.60) .. (2.46,1.66)
+      .. controls (3.48,1.72) and (4.20,1.01) .. (4.08,0.34)
+      .. controls (3.96,-0.33) and (3.00,-0.96) .. (1.98,-1.02)
+      .. controls (0.96,-1.08) and (-0.12,-0.57) .. (0,0.10)
+      -- cycle}
+    \node[nomeclasse] at (2.05,1.98) {$C_1$};
+
+    \contornoclasse{(5.86,-2.02) ellipse[x radius=0.84cm, y radius=0.86cm]}
+    \node[nomeclasse] at (5.85,-0.86) {$C_2$};
+
+    \contornoclasse{(7.98,0.16)
+      .. controls (7.98,0.65) and (8.76,1.10) .. (9.58,1.16)
+      .. controls (10.40,1.22) and (11.26,0.89) .. (11.26,0.40)
+      .. controls (11.26,-0.09) and (10.40,-0.74) .. (9.58,-0.80)
+      .. controls (8.76,-0.86) and (7.98,-0.33) .. (7.98,0.16)
+      -- cycle}
+    \node[nomeclasse] at (9.62,1.49) {$C_3$};
+
     % Vértices
-    \node[estado] (1) at (0,0) {$1$};
-    \node[estado] (2) at (2.40,1.75) {$2$};
-    \node[estado] (3) at (2.50,-1.75) {$3$};
-    \node[estado] (4) at (5.20,-1.20) {$4$};
-    \node[estado] (5) at (7.80,1.40) {$5$};
-    \node[estado] (6) at (9.40,0) {$6$};
+    \node[estado] (1) at (1.10,0.15) {1};
+    \node[estado] (2) at (2.23,1.07) {2};
+    \node[estado] (3) at (3.35,0.02) {3};
+    \node[estado] (4) at (5.85,-1.72) {4};
+    \node[estado] (5) at (8.65,0.18) {5};
+    \node[estado] (6) at (10.55,0.18) {6};
 
-    % Transições
-    \draw[seta] (1) to[bend left=14] node[rotulo, above] {$\tfrac12$} (2);
-    \draw[seta] (2) to[bend left=10] node[rotulo, right] {$1$} (3);
-    \draw[seta] (3) to[bend left=14] node[rotulo, below left] {$\tfrac13$} (1);
-    \draw[seta] (3) -- node[rotulo, below] {$\tfrac13$} (4);
-    \draw[seta] (3) to[bend left=12] node[rotulo, above] {$\tfrac13$} (5);
-    \draw[seta] (4) -- node[rotulo, above] {$\tfrac12$} (5);
-    \draw[seta] (5) -- node[rotulo, above] {$1$} (6);
-    \draw[seta] (6) to[bend left=18] node[rotulo, below] {$1$} (5);
+    % Transições internas
+    \draw[interna] (1) -- node[rotulo, above left] {$\tfrac12$} (2);
+    \draw[interna] (2) -- node[rotulo, above right] {$1$} (3);
+    \draw[interna] (3) -- node[rotulo, below] {$\tfrac13$} (1);
+    \draw[interna] (1.158) .. controls (0.27,0.70) and (0.27,-0.40) .. (1.202);
+    \node[rotulo] at (0.80,-0.34) {$\tfrac12$};
+    \draw[interna] (4.245) .. controls (5.33,-2.67) and (6.37,-2.67) .. (4.295);
+    \node[rotulo] at (6.32,-2.27) {$\tfrac12$};
+    \draw[interna] (5) to[bend left=26] node[rotulo, above] {$1$} (6);
+    \draw[interna] (6) to[bend left=26] node[rotulo, below] {$1$} (5);
 
-    % Laços
-    \draw[seta] (1) to[loop above, looseness=7]
-      node[rotulo, above] {$\tfrac12$} (1);
-    \draw[seta] (4) to[loop right, looseness=7]
-      node[rotulo, right] {$\tfrac12$} (4);
-
-    % Classes de comunicação
-    \draw[classe] (1.15,0) ellipse (1.90 and 2.55);
-    \node[nomeclasse] at (-0.12,2.35) {$C_1$};
-
-    \draw[classe] (5.20,-1.20) circle (0.62);
-    \node[nomeclasse] at (5.20,-2.22) {$C_2$};
-
-    \draw[classe] (8.55,0.70) ellipse (1.18 and 1.15);
-    \node[nomeclasse] at (9.65,1.85) {$C_3$};
+    % Transições entre classes
+    \draw[saida] (3) -- node[rotulo, pos=0.53, above right] {$\tfrac13$} (4);
+    \draw[saida] (3) -- node[rotulo, above] {$\tfrac13$} (5);
+    \draw[saida] (4) -- node[rotulo, pos=0.55, above left] {$\tfrac12$} (5);
   \end{tikzpicture}
-  \caption{Grafo de transições do \Cref{ex:classes}. As elipses tracejadas
+  \caption{Grafo de transições do \Cref{ex:classes}. Os contornos
   delimitam as classes de comunicação $C_1=\{1,2,3\}$, $C_2=\{4\}$ e
-  $C_3=\{5,6\}$. As classes $C_1$ e $C_2$ não são fechadas, pois há setas que
-  saem delas; a classe $C_3$ é fechada.}
+  $C_3=\{5,6\}$. As setas laranja mostram as saídas de $C_1$ e $C_2$.
+  A classe $C_3$ é fechada.}
   \label{fig:classes-exemplo}
 \end{figure}
 A \Cref{fig:classes-exemplo} representa o grafo de transições do
-\Cref{ex:classes}. As elipses tracejadas delimitam as três classes.
+\Cref{ex:classes}. Os contornos delimitam as três classes.
 A classe $C_1=\{1,2,3\}$ é formada pelos estados que se comunicam ao
 longo do ciclo $1\to2\to3\to1$. As setas $3\to4$ e $3\to5$ mostram que
 a cadeia pode deixar $C_1$, de modo que $C_1$ não é fechada. O estado
@@ -836,11 +855,9 @@ fechada. Já $C_3=\{5,6\}$ é fechada: as únicas setas que partem de
 $5$ ou $6$ permanecem em $\{5,6\}$, alternando entre os dois estados.
 A figura torna visível o critério da
 \Cref{prop:fechado-transicoes}: uma classe é fechada exatamente quando
-nenhuma seta cruza sua fronteira para fora. As setas que cruzam as
-elipses são precisamente as que mostram que essas classes não são fechadas:
-$3\to4$,
-$3\to5$ e $4\to5$. As setas internas a $C_3$ não cruzam fronteira
-alguma.
+nenhuma seta cruza sua fronteira para fora. As setas laranja $3\to4$,
+$3\to5$ e $4\to5$ cruzam a fronteira da classe de origem. As setas
+internas a $C_3$ não cruzam fronteira alguma.
 
 O exemplo mostra que uma classe fechada não precisa ser um único
 estado. $C_3$ tem dois estados e é fechada porque a cadeia pode
@@ -883,12 +900,13 @@ recorrência dentro de cada classe.
 Determine as classes de comunicação e as classes de comunicação
 fechadas quando a matriz de transição é
 \[
+\addtolength{\arraycolsep}{0.05cm}
 P=
 \begin{pmatrix}
-\tfrac12 & 0 & 0 & 0 & \tfrac12\\
-0 & \tfrac12 & 0 & \tfrac12 & 0\\
-0 & 0 & 1 & 0 & 0\\
-0 & \tfrac14 & \tfrac14 & \tfrac14 & \tfrac14\\
+\tfrac12 & 0 & 0 & 0 & \tfrac12\\[0.3cm]
+0 & \tfrac12 & 0 & \tfrac12 & 0\\[0.3cm]
+0 & 0 & 1 & 0 & 0\\[0.3cm]
+0 & \tfrac14 & \tfrac14 & \tfrac14 & \tfrac14\\[0.3cm]
 \tfrac12 & 0 & 0 & 0 & \tfrac12
 \end{pmatrix}.
 \]
