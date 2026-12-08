@@ -291,39 +291,41 @@ a cadeia pode ficar presa.
 
 \subsection{A Relação de Comunicação}
 
-A primeira noção é a de alcance. Dizer que $i$ acessa $j$ deve
-significar que a cadeia, partindo de $i$, tem probabilidade positiva
-de visitar $j$ em algum instante. Como estamos interessados em
+Uma das noções importantes em cadeias de Markov que vamos apresentar 
+nesta seção é a de alcance. 
+Vamos dizer que $i$ acessa $j$ para indicar que a cadeia, partindo do estado $i$, 
+tem probabilidade positiva
+de visitar o estado $j$ em algum instante. 
+Como estamos interessados em
 possibilidades, e não no valor exato dessa probabilidade, basta que
 alguma probabilidade de transição em $n$ passos seja positiva.
 
-\begin{definition}[Alcance de Estados]\label{def:acessa}
+Outra noção importante ao longo do texto é a de estados comunicantes. 
+Como veremos esta noção induz de maneira natural um partição do
+espaço de estados $S$ em classes de equivalência. 
+Recorde que uma relação ``$\sim$'' em um conjunto $S$ é chamada 
+de relação de equivalência se é reflexiva ($i\sim i$ para todo $i\in S$),
+simétrica (se $i\sim j$, então $j\sim i$) e transitiva (se $i\sim j$ e
+$j\sim k$, então $i\sim k$). Antes de construir a relação de equivalência
+que estamos interessados, precisamos introduzir mais alguns conceitos.
+
+\begin{definition}[Acessibilidade]\label{def:acessa}
 Para $i,j\in S$, dizemos que $i$ acessa $j$, e escrevemos $i\to j$,
 se existe $n\geqslant0$ tal que $p_{ij}(n)>0$.
 \end{definition}
 
-A inclusão de $n=0$ na definição não é acidental. Como
-$p_{ii}(0)=\delta_{ii}=1$, todo estado acessa a si mesmo, mesmo que
-$p_{ii}=0$. Sem essa convenção, a relação ``$\to$'' não seria reflexiva em
-cadeias nas quais um estado nunca é revisitado, e a relação de
-comunicação não seria uma relação de equivalência. Com $n=0$, a
-reflexividade é automática e a transitividade, que é a parte não
-trivial, pode ser provada com as equações de Chapman--Kolmogorov.
-
-Recorde que uma relação ``$\sim$'' em um conjunto $S$ é uma relação de
-equivalência se é reflexiva ($i\sim i$ para todo $i\in S$), simétrica
-(se $i\sim j$, então $j\sim i$) e transitiva (se $i\sim j$ e
-$j\sim k$, então $i\sim k$).
-
-
-\bigskip 
+A inclusão de $n=0$ na definição garante que acessibilidade
+seja uma relação reflexiva, já que
+$p_{ii}(0)=\delta_{ii}=1$, e portanto todo estado acessa a si mesmo, mesmo que
+aconteça de $p_{ii}=0$. Essa convenção irá ser útil também para garantir a reflexividade da
+relação de comunicação, que será apresentada adiante.
 
 Um exemplo mínimo esclarece o papel de $n=0$. Seja $S=\{1,2\}$ com
 $p_{12}=1$ e $p_{22}=1$. Então $1\to2$ e $2\to2$, mas $p_{11}(n)=0$
 para todo $n\geqslant1$; o único modo de ter $1\to1$ é usar $n=0$.
 Sem essa convenção, o estado $1$ não acessaria a si mesmo, embora seja
 o ponto de partida da trajetória. O mesmo exemplo mostra que ``$\to$''
-não é simétrica: $1\to2$, mas $2\nrightarrow1$.
+pode não ser simétrica, já que neste caso $1\to2$, mas $2\nrightarrow1$.
 A \Cref{fig:exemplo-minimo} representa o grafo de transição desse exemplo.
 
 \begin{figure}[H]
@@ -339,15 +341,15 @@ A \Cref{fig:exemplo-minimo} representa o grafo de transição desse exemplo.
     peso/.style={font=\small, text=text, inner sep=2pt, fill=white},
   ]
     \node[estado] (n1) at (0,0) {$1$};
-    \node[estado] (n2) at (4.2,0) {$2$};
+    \node[estado] (n2) at (4,0) {$2$};
 
     % Transição de 1 para 2
     \draw[seta] (n1) to[out=30, in=150]
-      node[peso, above] {$1$} (n2);
+      node[peso, above=3pt] {$1$} (n2);
 
     % Laço em 2
     \draw[seta] (n2) .. controls (5.65,0.85) and (5.65,-0.85) .. (n2);
-    \node[peso, anchor=west] at (5.98,0) {$1$};
+    \node[peso, anchor=west] at (5.5,0) {$1$};
   \end{tikzpicture}
   \caption{Grafo de transição.}
   \label{fig:exemplo-minimo}
@@ -390,17 +392,18 @@ trocar a ordem das somas. Assim, cada termo do
 somatório é o produto das probabilidades ao longo de um caminho, e
 $p_{ij}(n)$ é a soma desses produtos sobre todos os caminhos.
 
-Nada na definição exige que $S$ seja finito. Se $S$ é infinito, as
-somas sobre caminhos são séries de termos não negativos, e a fórmula
-continua válida. Assim, $i\to j$ significa que existe um caminho orientado
+É importante observar que os conceitos abordados até o momento
+não exigem que o espaço de estados $S$ seja um conjunto finito. 
+Entretanto, se $S$ é um conjunto infinito, então as somas que aparecem acima 
+devem ser entendidas como séries infinitas de termos não negativos. 
+Desta forma, dizer que $i\to j$ significa que existe um caminho orientado
 finito no grafo de transição cujo os pesos de cada aresta é positivo e este caminho
 conecta $i$ a $j$.
 
-A relação ``$\to$'' não é simétrica em geral: o fato de $i$ acessar $j$
-não garante que $j$ acesse $i$. A relação de comunicação é a versão
-simétrica de ``$\to$''.
+A relação ``$\to$'' não é simétrica em geral, já que o fato de $i$ acessar $j$
+não garante que $j$ acesse $i$. 
 
-\begin{definition}[Estados que se Comunicam]\label{def:comunicam}
+\begin{definition}[Estados Comunicantes]\label{def:comunicam}
 Dizemos que $i$ e $j$ se comunicam, e escrevemos $i\leftrightarrow j$,
 se $i\to j$ e $j\to i$.
 \end{definition}
@@ -939,8 +942,8 @@ sobre cadeias de Markov, que as probabilidades de transição em $n$ passos,
 p_{ij}(n)=\mathbb{P}(X_n=j\mid X_0=i),
 \]
 são as entradas da matriz $P^n$ e que a lei da cadeia fica determinada pela
-distribuição inicial e por $P$. A pergunta que orienta esta seção é de outra
-natureza. Fixado um estado $i$, a cadeia que parte de $i$ está fadada a retornar
+distribuição inicial e por $P$. A principal pergunta desta seção é a
+seguinte. Fixado um estado $i$, a cadeia que parte de $i$ está fadada a retornar
 a $i$, ou existe uma probabilidade positiva de que ela se afaste e nunca mais
 volte?
 
