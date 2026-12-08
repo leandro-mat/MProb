@@ -1016,24 +1016,15 @@ com o auxílio de funções geradoras. Por fim, mostramos que essa condição é
 constante em cada classe de comunicação e que, em espaço de estados finito,
 sempre existem estados recorrentes.
 
-Para não repetir o condicionamento em cada fórmula, escrevemos a partir de agora
-\[
-\mathbb{P}_i(A)=\mathbb{P}(A\mid X_0=i),
-\qquad
-\mathbb{E}_i(Z)=\mathbb{E}(Z\mid X_0=i).
-\]
-O índice $i$ registra apenas o estado inicial. A economia é pequena em uma
-fórmula isolada, mas considerável quando o mesmo condicionamento aparece em
-dezenas de expressões, como ocorrerá nesta seção. Em vez de escrever
-$\mathbb{P}(T_j=n\mid X_0=i)$ e $\mathbb{E}(Z\mid X_0=i)$ a cada vez, escrevemos
-$\mathbb{P}_i(T_j=n)$ e $\mathbb{E}_i(Z)$.
-
 Como as probabilidades $p_{ij}(n)$ são entradas de potências de $P$, elas não
-dependem da distribuição inicial. Quando $\mathbb{P}(X_0=i)=0$, interpretamos
-$\mathbb{P}_i$ como a lei da cadeia auxiliar cuja distribuição inicial está
-concentrada em $i$, cuja existência é garantida nas notas de aula sobre cadeias
-de Markov. Assim, $\mathbb{P}_i$ está sempre bem definida e vale
-$p_{ij}(n)=\mathbb{P}_i(X_n=j)$.
+dependem da distribuição inicial. Ao longo da seção, trabalharemos com
+probabilidades e esperanças condicionadas ao estado inicial, escritas na forma
+$\mathbb{P}(A\mid X_0=i)$ e $\mathbb{E}[Z\mid X_0=i]$. Quando
+$\mathbb{P}(X_0=i)=0$, interpretamos $\mathbb{P}(\cdot\mid X_0=i)$ como a lei
+da cadeia auxiliar cuja distribuição inicial está concentrada em $i$, cuja
+existência é garantida nas notas de aula sobre cadeias de Markov. Assim,
+essas expressões estão sempre bem definidas e vale
+$p_{ij}(n)=\mathbb{P}(X_n=j\mid X_0=i)$.
 
 \subsection{Tempo de Primeira Passagem}
 
@@ -1065,13 +1056,14 @@ passagem.
 
 Como o mínimo do conjunto vazio foi declarado $+\infty$, a variável $T_j$ não é
 uma variável aleatória com valores inteiros no sentido usual. As expressões
-$\mathbb{P}_i(T_j=n)$, para $n\geqslant1$, e $\mathbb{P}_i(T_j<\infty)$ devem ser
+$\mathbb{P}(T_j=n\mid X_0=i)$, para $n\geqslant1$, e
+$\mathbb{P}(T_j<\infty\mid X_0=i)$ devem ser
 lidas com essa convenção. Em particular, $\{T_j=+\infty\}$ é o evento de que a
 cadeia nunca visite $j$ depois do instante $0$.
 
 Escrevemos
 \[
-f_{ij}(n)=\mathbb{P}_i(T_j=n), \qquad n\geqslant1,
+f_{ij}(n)=\mathbb{P}(T_j=n\mid X_0=i), \qquad n\geqslant1,
 \]
 e chamamos esses números de \emph{probabilidades de primeira passagem} de $i$
 para $j$. Para $n=0$, convencionamos $f_{ij}(0)=0$, o que apenas registra que
@@ -1080,9 +1072,10 @@ $T_j\geqslant1$.
 Para cada par $i,j$, os números $f_{ij}(n)$, $n\geqslant1$, formam uma
 subdistribuição sobre os inteiros positivos: são não negativos e sua soma é
 \[
-\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}_i(T_j<\infty)\leqslant1.
+\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}(T_j<\infty\mid X_0=i)\leqslant1.
 \]
-A massa que falta, $1-\mathbb{P}_i(T_j<\infty)=\mathbb{P}_i(T_j=+\infty)$, é a
+A massa que falta,
+$1-\mathbb{P}(T_j<\infty\mid X_0=i)=\mathbb{P}(T_j=+\infty\mid X_0=i)$, é a
 probabilidade de que a cadeia, partindo de $i$, nunca visite $j$ depois do
 instante $0$.
 
@@ -1101,10 +1094,10 @@ cadeia retorne a $i$, e é ela que distingue os dois tipos de estado.
 \label{def:recorrente}\label{def:transiente}
 Um estado $i\in S$ é \emph{recorrente} se
 \[
-\mathbb{P}_i(T_i<\infty)=1.
+\mathbb{P}(T_i<\infty\mid X_0=i)=1.
 \]
 Um estado é \emph{transiente} se não é recorrente, isto é, se
-$\mathbb{P}_i(T_i<\infty)<1$.\footnote{A palavra \emph{persistente} é usada em
+$\mathbb{P}(T_i<\infty\mid X_0=i)<1$.\footnote{A palavra \emph{persistente} é usada em
 alguns textos como sinônimo de recorrente.}
 \end{definition}
 
@@ -1149,8 +1142,8 @@ A soma que aparece no critério tem uma leitura probabilística. Pela linearidad
 da esperança e pela convergência monótona,
 \[
 \sum_{n=0}^{\infty}p_{ii}(n)
-=\mathbb{E}_i\left[\sum_{n=0}^{\infty}\mathds{1}_{\{X_n=i\}}\right]
-=\mathbb{E}_i[N_i],
+=\mathbb{E}\left[\sum_{n=0}^{\infty}\mathds{1}_{\{X_n=i\}}\;\middle|\; X_0=i\right]
+=\mathbb{E}[N_i\mid X_0=i],
 \]
 onde $N_i$ é o número de visitas a $i$ em todos os instantes $n\geqslant0$,
 incluindo o instante inicial. O critério diz, portanto, que $i$ é recorrente se e
@@ -1190,7 +1183,7 @@ coeficiente de $F_{ij}$.
 
 Escrevemos
 \[
-f_{ij}=F_{ij}(1)=\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}_i(T_j<\infty),
+f_{ij}=F_{ij}(1)=\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}(T_j<\infty\mid X_0=i),
 \]
 com a soma interpretada em $[0,+\infty]$. Em particular, $i$ é recorrente se e
 somente se $f_{ii}=1$.
@@ -1222,7 +1215,7 @@ $\{T_j=+\infty\}$, formam uma partição do espaço amostral. Como
 $\{X_n=j\}\subseteq\{T_j\leqslant n\}$, o evento $\{T_j=+\infty\}$ não contribui,
 e
 \[
-p_{ij}(n)=\sum_{m=1}^{\infty}\mathbb{P}_i(X_n=j\mid T_j=m)\,\mathbb{P}_i(T_j=m).
+p_{ij}(n)=\sum_{m=1}^{\infty}\mathbb{P}(X_n=j\mid T_j=m,X_0=i)\,\mathbb{P}(T_j=m\mid X_0=i).
 \]
 Para $m>n$, o termo é nulo: se $T_j=m$, então $X_r\neq j$ para
 $1\leqslant r<m$; em particular, $X_n\neq j$ quando $n<m$. Para
@@ -1234,7 +1227,7 @@ H=\{X_r\neq j \text{ para } 1\leqslant r<m\}.
 \]
 O evento $H$ está determinado por $X_1,\ldots,X_{m-1}$ e, portanto, é um evento
 anterior ao instante $m$. Além disso,
-$\mathbb{P}_i(\{X_m=j\}\cap H)=f_{ij}(m)$, de modo que a probabilidade
+$\mathbb{P}(\{X_m=j\}\cap H\mid X_0=i)=f_{ij}(m)$, de modo que a probabilidade
 condicional está bem definida quando $f_{ij}(m)>0$; quando $f_{ij}(m)=0$, o
 termo correspondente é nulo e pode ser omitido.
 
@@ -1242,16 +1235,16 @@ Pela propriedade de Markov estendida e pela homogeneidade, ambas estudadas nas
 notas de aula sobre cadeias de Markov,
 \[
 \begin{aligned}
-\mathbb{P}_i(X_n=j\mid T_j=m)
-&=\mathbb{P}_i(X_n=j\mid X_m=j,H)\\
-&=\mathbb{P}_i(X_n=j\mid X_m=j)
-=\mathbb{P}_j(X_{n-m}=j)
+\mathbb{P}(X_n=j\mid T_j=m,X_0=i)
+&=\mathbb{P}(X_n=j\mid X_m=j,H,X_0=i)\\
+&=\mathbb{P}(X_n=j\mid X_m=j)
+=\mathbb{P}(X_{n-m}=j\mid X_0=j)
 =p_{jj}(n-m).
 \end{aligned}
 \]
 Na primeira igualdade usamos $\{T_j=m\}=\{X_m=j\}\cap H$. Na segunda, que o
-futuro após o instante $m$ não depende do passado $H$ uma vez conhecido o
-presente $X_m=j$. Na terceira, a homogeneidade da cadeia, e na última, a definição
+futuro após o instante $m$ não depende do passado $H\cap\{X_0=i\}$ uma vez
+conhecido o presente $X_m=j$. Na terceira, a homogeneidade da cadeia, e na última, a definição
 de $p_{jj}$.
 
 Substituindo na soma e lembrando que os termos com $m>n$ são nulos, obtemos
@@ -1402,7 +1395,7 @@ com a convenção $1/0=+\infty$. Observe que a igualdade é uma igualdade em
 $[0,+\infty]$: se $f_{ii}=1$, o denominador tende a zero e o limite é $+\infty$;
 se $f_{ii}<1$, o limite é o número finito $1/(1-f_{ii})$. Assim, $S=+\infty$ se
 e somente se $f_{ii}=1$, isto é, se e somente se
-$\mathbb{P}_i(T_i<\infty)=1$. Essa é exatamente a definição de recorrência, e o
+$\mathbb{P}(T_i<\infty\mid X_0=i)=1$. Essa é exatamente a definição de recorrência, e o
 critério está provado.
 \end{proof}
 
@@ -1428,47 +1421,47 @@ novamente com $\min\varnothing=+\infty$.
 
 Afirmamos que
 \begin{equation}\label{eq:retornos-sucessivos}
-\mathbb{P}_i(R_k<\infty)=f_{ii}^k, \qquad k\geqslant0.
+\mathbb{P}(R_k<\infty\mid X_0=i)=f_{ii}^k, \qquad k\geqslant0.
 \end{equation}
 Para $k=0$ a igualdade é imediata, e para $k=1$ ela é a definição de $f_{ii}$.
 Suponha agora $k\geqslant1$ e que a igualdade valha para $k$. Para
-$m\geqslant1$ com $\mathbb{P}_i(R_k=m)>0$, no evento $\{R_k=m\}$ temos
+$m\geqslant1$ com $\mathbb{P}(R_k=m\mid X_0=i)>0$, no evento $\{R_k=m\}$ temos
 $X_m=i$, e o evento $\{R_k=m\}$ pode ser escrito como $\{X_m=i\}\cap H$, onde $H$
 é determinado por $X_1,\ldots,X_{m-1}$. Pela propriedade de Markov estendida, o
 futuro após $m$ é uma cópia independente da cadeia a partir de $i$, de modo que
 \[
-\mathbb{P}_i(R_{k+1}<\infty\mid R_k=m)
-=\mathbb{P}_i(T_i<\infty)=f_{ii}.
+\mathbb{P}(R_{k+1}<\infty\mid R_k=m,X_0=i)
+=\mathbb{P}(T_i<\infty\mid X_0=i)=f_{ii}.
 \]
 Somando em $m$,
 \[
-\mathbb{P}_i(R_{k+1}<\infty)
-=\sum_{m=1}^{\infty}\mathbb{P}_i(R_k=m)\,f_{ii}
-=f_{ii}\,\mathbb{P}_i(R_k<\infty)
+\mathbb{P}(R_{k+1}<\infty\mid X_0=i)
+=\sum_{m=1}^{\infty}\mathbb{P}(R_k=m\mid X_0=i)\,f_{ii}
+=f_{ii}\,\mathbb{P}(R_k<\infty\mid X_0=i)
 =f_{ii}^{k+1},
 \]
 o que prova \eqref{eq:retornos-sucessivos}.
 
-Se $f_{ii}<1$, então $\mathbb{P}_i(R_k<\infty)=f_{ii}^k\to0$. Como $N_i$
+Se $f_{ii}<1$, então $\mathbb{P}(R_k<\infty\mid X_0=i)=f_{ii}^k\to0$. Como $N_i$
 conta o instante $0$, o evento $\{N_i-1\geqslant k\}$ é exatamente
 $\{R_k<\infty\}$ e, pela fórmula da cauda para variáveis não negativas com
 valores inteiros,
 \[
-\mathbb{P}_i(N_i-1\geqslant k)=f_{ii}^k,
+\mathbb{P}(N_i-1\geqslant k\mid X_0=i)=f_{ii}^k,
 \qquad
-\mathbb{E}_i[N_i-1]
+\mathbb{E}[N_i-1\mid X_0=i]
 =\sum_{k=1}^{\infty}f_{ii}^k
 =\frac{f_{ii}}{1-f_{ii}}.
 \]
 Assim, $N_i$ tem distribuição geométrica de parâmetro $1-f_{ii}$, deslocada
-pelo instante inicial, e $\mathbb{E}_i[N_i]=1/(1-f_{ii})$, em acordo com a
+pelo instante inicial, e $\mathbb{E}[N_i\mid X_0=i]=1/(1-f_{ii})$, em acordo com a
 fórmula obtida na prova do critério.
 
-Se $f_{ii}=1$, então $\mathbb{P}_i(R_k<\infty)=1$ para todo $k$. Os eventos
+Se $f_{ii}=1$, então $\mathbb{P}(R_k<\infty\mid X_0=i)=1$ para todo $k$. Os eventos
 $\{R_k<\infty\}$ são decrescentes em $k$, e a continuidade da probabilidade dá
 \[
-\mathbb{P}_i(R_k<\infty \text{ para todo } k)
-=\lim_{k\to\infty}\mathbb{P}_i(R_k<\infty)=1.
+\mathbb{P}(R_k<\infty \text{ para todo } k\mid X_0=i)
+=\lim_{k\to\infty}\mathbb{P}(R_k<\infty\mid X_0=i)=1.
 \]
 Portanto, um estado recorrente é visitado infinitas vezes quase certamente, e um
 estado transiente é visitado apenas finitas vezes quase certamente.
@@ -1489,7 +1482,7 @@ Quantidade & Recorrente & Transiente \\
 \midrule
 $f_{ii}$ & $1$ & $<1$ \\[0.08cm]
 $\sum_{n\geqslant0}p_{ii}(n)$ & $+\infty$ & $<+\infty$ \\[0.08cm]
-$\mathbb{E}_i[N_i]$ & $+\infty$ & $1/(1-f_{ii})$ \\[0.08cm]
+$\mathbb{E}[N_i\mid X_0=i]$ & $+\infty$ & $1/(1-f_{ii})$ \\[0.08cm]
 $N_i$ & $+\infty$ quase certamente & finito quase certamente \\
 \bottomrule
 \end{tabular}
@@ -1560,7 +1553,7 @@ então $k\to j\to i$ e $i\to j\to k$, donde $k\leftrightarrow i$ e $k\in C$, uma
 contradição. Consequentemente, no evento $\{X_1=k\}$ a cadeia nunca mais visita
 $j$. Assim,
 \[
-\mathbb{P}_j(T_j=+\infty)\geqslant\mathbb{P}_j(X_1=k)=p_{jk}>0,
+\mathbb{P}(T_j=+\infty\mid X_0=j)\geqslant\mathbb{P}(X_1=k\mid X_0=j)=p_{jk}>0,
 \]
 o que diz que $j$ é transiente, em contradição com a recorrência de $j$.
 Portanto, $C$ é fechada.
@@ -1632,7 +1625,7 @@ Suponha que o espaço de estados $S$ seja finito.
 \begin{proof}
 Para o item (a), fixe $i\in S$. Para todo $n\geqslant0$,
 \begin{equation}\label{eq:conservacao-probabilidade}
-1=\sum_{j\in S}\mathbb{P}_i(X_n=j)=\sum_{j\in S}p_{ij}(n).
+1=\sum_{j\in S}\mathbb{P}(X_n=j\mid X_0=i)=\sum_{j\in S}p_{ij}(n).
 \end{equation}
 Se $S$ fosse infinito, o decaimento de cada parcela não impediria que a soma
 permanecesse igual a $1$, pois a massa poderia migrar continuamente para estados
@@ -1692,13 +1685,13 @@ $1/2$, a cadeia vai para $2$ e permanece lá para sempre; nesse caso
 $T_1=+\infty$. Com probabilidade $1/2$, ela permanece em $1$; nesse caso
 $T_1=1$. Assim,
 \[
-\mathbb{P}_1(T_1<\infty)=\frac{1}{2}<1,
+\mathbb{P}(T_1<\infty\mid X_0=1)=\frac{1}{2}<1,
 \]
 e o estado $1$ é transiente. Para o estado $1$, o evento $\{T_1>n\}$ é
 $\{X_1\neq1,\ldots,X_n\neq1\}$, e a única forma de evitar $1$ nos primeiros $n$
 passos é ir para $2$ no primeiro passo e permanecer lá. Logo
-$\mathbb{P}_1(T_1>n)=1/2$ para todo $n\geqslant1$, em acordo com
-$\mathbb{P}_1(T_1=+\infty)=1/2$. A mesma conclusão segue do critério. Para
+$\mathbb{P}(T_1>n\mid X_0=1)=1/2$ para todo $n\geqslant1$, em acordo com
+$\mathbb{P}(T_1=+\infty\mid X_0=1)=1/2$. A mesma conclusão segue do critério. Para
 $n\geqslant1$, estar em $1$ após $n$ passos exige ter permanecido em $1$ em todos
 os passos, de modo que $p_{11}(n)=(1/2)^n$ e
 \[
@@ -1935,7 +1928,7 @@ recorrentes ou todos são transientes. Por isso, podemos dizer simplesmente
 que o passeio é recorrente ou transiente, sem qualificar o ponto de partida.
 Além disso, como a origem $\mathbf{0}$ é um estado como qualquer outro, basta
 analisar as probabilidades de retorno $p_{\mathbf{0},\mathbf{0}}(n)$, em que,
-como antes, $p_{xy}(n)=\mathbb{P}_x(\mathbf{X}_n=y)$.
+como antes, $p_{xy}(n)=\mathbb{P}(\mathbf{X}_n=y\mid \mathbf{X}_0=x)$.
 
 Recordamos o critério da seção anterior: o passeio é recorrente se, e somente
 se,
@@ -1946,7 +1939,7 @@ A soma tem uma interpretação útil: ela é o número esperado de visitas à
 origem, contando o instante inicial,
 \[
 \sum_{n=0}^{\infty}p_{\mathbf{0},\mathbf{0}}(n)
-=\mathbb{E}_{\mathbf{0}}\bigl[\#\{n\geqslant0:\mathbf{X}_n=\mathbf{0}\}\bigr].
+=\mathbb{E}\bigl[\#\{n\geqslant0:\mathbf{X}_n=\mathbf{0}\}\bigm|\mathbf{X}_0=\mathbf{0}\bigr].
 \]
 Assim, o critério diz que o passeio é recorrente exatamente quando esse
 número esperado de visitas é infinito.
@@ -2290,7 +2283,7 @@ Em $d\geqslant3$, a transiência não significa que o passeio nunca mais visita
 a origem. Ela significa que o número total de visitas é finito com
 probabilidade $1$. Pela propriedade de Markov estendida, depois de cada retorno a
 situação se renova, e a probabilidade de um novo retorno é a mesma
-$f=\mathbb{P}_{\mathbf{0}}(T_{\mathbf{0}}<\infty)<1$; o número de retornos
+$f=\mathbb{P}(T_{\mathbf{0}}<\infty\mid \mathbf{X}_0=\mathbf{0})<1$; o número de retornos
 tem, portanto, distribuição geométrica em $\{0,1,2,\ldots\}$.
 \end{remark}
 
@@ -2435,8 +2428,8 @@ em $\mathbb{Z}$.
 Usando a independência e a fórmula unidimensional \eqref{eq:retorno-1d}, obtemos
 \begin{equation}\label{eq:retorno-2d-rotacionado}
 p_{\mathbf{0},\mathbf{0}}(2n)
-=\mathbb{P}_{\mathbf{0}}(U_{2n}=0)\,
-\mathbb{P}_{\mathbf{0}}(V_{2n}=0)
+=\mathbb{P}(U_{2n}=0\mid X_0=\mathbf{0})\,
+\mathbb{P}(V_{2n}=0\mid X_0=\mathbf{0})
 =\left[4^{-n}\binom{2n}{n}\right]^2.
 \end{equation}
 Essa expressão coincide com \eqref{eq:retorno-2d-quadrado}, como era de se
@@ -2535,13 +2528,13 @@ no instante $0$ quando ela ocorre.
 \begin{enumerate}[label=(\alph*)]
   \item Mostre que
   \[
-  \mathbb{E}_i[V_j]=\sum_{n=0}^{\infty}p_{ij}(n),
+  \mathbb{E}[V_j\mid X_0=i]=\sum_{n=0}^{\infty}p_{ij}(n),
   \]
   com a convenção de que a esperança pode ser $+\infty$.
-  \item Conclua que, se $j$ é transiente, então $\mathbb{E}_i[V_j]<\infty$
+  \item Conclua que, se $j$ é transiente, então $\mathbb{E}[V_j\mid X_0=i]<\infty$
   para todo $i\in S$.
   \item Conclua que, se $j$ é recorrente e $i\to j$, então
-  $\mathbb{E}_i[V_j]=+\infty$.
+  $\mathbb{E}[V_j\mid X_0=i]=+\infty$.
 \end{enumerate}
 
 \item\label{prob:recomeco}
