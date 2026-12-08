@@ -69,7 +69,7 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
-\usetikzlibrary{positioning,calc,fit,nfold,decorations.pathreplacing,calligraphy,tikzmark,patterns,arrows.meta,bending,hobby}
+\usetikzlibrary{positioning,calc,fit,matrix,nfold,decorations.pathreplacing,calligraphy,tikzmark,patterns,arrows.meta,bending,hobby}
 
 %----------------------------------------------------------------------
 % REFERÊNCIAS, LINKS E METADADOS DO PDF
@@ -771,13 +771,14 @@ pois uma seta que parte da união parte de uma dessas classes e
 permanece nela. O conjunto vazio é fechado por vacuidade, e $S$ é
 fechado porque seu complementar é vazio.
 
-As classes fechadas são as peças mínimas desse processo: se $C$ é uma
-classe fechada e $D\subseteq C$ é fechado e não vazio, então $D=C$. De
+Em particular, toda classe fechada é um conjunto fechado não vazio minimal no
+sentido da inclusão: se $C$ é uma classe fechada e $D\subseteq C$ é fechado e
+não vazio, então $D=C$. De
 fato, tome $i\in D$; para todo $j\in C$, temos $i\to j$ e, como $D$ é
-fechado, $j\in D$. Assim $C\subseteq D$, e a igualdade segue. O
-interesse maior está, porém, nas classes fechadas, porque nelas a
-cadeia permanece e a análise de retorno pode ser feita sem sair da
-classe.
+fechado, $j\in D$. Assim $C\subseteq D$, e a igualdade segue. Por isso, as
+classes fechadas desempenham papel central na análise: uma vez que a cadeia
+entra em uma delas, ali permanece, de modo que o estudo dos retornos pode ser
+feito inteiramente no interior da própria classe.
 
 \begin{example}[Classes e Conjuntos Fechados]\label{ex:classes}
 Seja $S=\{1,2,3,4,5,6\}$ e
@@ -887,12 +888,10 @@ $3\to5$ e $4\to5$ cruzam a fronteira da classe de origem. As setas
 internas a $C_3$ não cruzam fronteira alguma.
 
 O exemplo mostra que uma classe fechada não precisa ser um único
-estado. $C_3$ tem dois estados e é fechada porque a cadeia pode
-alternar entre eles indefinidamente; o que importa não é que cada
-estado seja absorvente, mas que o conjunto como um todo não tenha
-saída. Em contrapartida, $C_1$ contém o laço $1\to1$ e o ciclo
-$1\to2\to3\to1$, mas isso não a torna fechada: basta uma seta para
-fora, e há duas. Em particular, $C_2=\{4\}$ é uma classe unitária que
+estado. Neste exemplo a classe $C_3$ tem dois estados e é fechada. 
+Em contrapartida, embora $C_1$ contenha o laço $1\to1$ e o ciclo
+$1\to2\to3\to1$, ela não é fechada, pois existem duas setas que partem de
+$C_1$ para fora da classe ($3\to4$ e $3\to5$). Em particular, $C_2=\{4\}$ é uma classe unitária que
 não é um estado absorvente, pois $4\to5$. Um estado cuja classe é
 unitária é absorvente exatamente quando não há setas de saída, isto é,
 quando $p_{ii}=1$.
@@ -913,7 +912,37 @@ P=\begin{pmatrix}
 A & \ast & \ast\\
 0 & B & \ast\\
 0 & 0 & C
-\end{pmatrix},
+\end{pmatrix}
+=
+\begin{tikzpicture}[baseline=(m.center)]
+  \matrix (m) [
+    matrix of math nodes,
+    left delimiter=(,
+    right delimiter=),
+    nodes={minimum width=1.8em, minimum height=1.5em, anchor=center, inner sep=1pt},
+    column sep=0.35em,
+    row sep=0.3em,
+  ] {
+    \tfrac12 & \tfrac12 & 0 & 0 & 0 & 0\\
+    0 & 0 & 1 & 0 & 0 & 0\\
+    \tfrac13 & 0 & 0 & \tfrac13 & \tfrac13 & 0\\
+    0 & 0 & 0 & \tfrac12 & \tfrac12 & 0\\
+    0 & 0 & 0 & 0 & 0 & 1\\
+    0 & 0 & 0 & 0 & 1 & 0\\
+  };
+  \node[fit=(m-1-1)(m-3-3), draw=teal!80, fill=teal, fill opacity=0.12,
+        rounded corners=2pt, inner sep=2pt] (blkA) {};
+  \node[fit=(m-4-4), draw=teal!80, fill=teal, fill opacity=0.12,
+        rounded corners=2pt, inner sep=2pt] (blkB) {};
+  \node[fit=(m-5-5)(m-6-6), draw=teal!80, fill=teal, fill opacity=0.12,
+        rounded corners=2pt, inner sep=2pt] (blkC) {};
+  \node[font=\scriptsize, text=teal!90!black, fill=white, inner sep=1pt]
+    at (blkA.south west) {$A$};
+  \node[font=\scriptsize, text=teal!90!black, fill=white, inner sep=1pt]
+    at (blkB.south west) {$B$};
+  \node[font=\scriptsize, text=teal!90!black, fill=white, inner sep=1pt]
+    at (blkC.south west) {$C$};
+\end{tikzpicture},
 \]
 onde $A$, $B$ e $C$ são os blocos de $C_1$, $C_2$ e $C_3$, então $C_3$
 é fechada porque o bloco $C$ é o último e não há entradas à sua
@@ -973,14 +1002,14 @@ volte?
 
 Para responder, não basta saber que $i$ é alcançável a partir de $i$: essa
 condição é automática, pela convenção $n=0$, e não diz nada sobre retornos em
-instantes positivos. Mesmo que haja alguma probabilidade de retorno, ela pode
-ser menor que um. A relação de comunicação responde a uma pergunta mais fraca:
-ela diz se
-existe um passeio de probabilidade positiva entre dois estados, não se a cadeia
-percorre esse passeio com probabilidade um. O que está em jogo nesta seção é
-justamente a diferença entre possibilidade e certeza. Precisamos medir a
-probabilidade de que o retorno ocorra em algum instante finito e compará-la com
-$1$. O caminho que seguimos tem três etapas. Primeiro, definimos o instante do
+instantes positivos. Mesmo quando existe algum instante $n\geqslant1$ com
+$p_{ii}(n)>0$, a probabilidade de retornar a $i$ pode ser estritamente menor do
+que $1$. De modo mais geral, a relação de comunicação indica apenas se é
+possível ir de um estado a outro em um número finito de passos, mas não informa
+se essa visita ocorre com probabilidade $1$. Nosso objetivo nesta seção é
+justamente determinar se a probabilidade de retorno ao estado inicial em algum
+instante finito é igual a $1$ ou estritamente menor do que $1$. O caminho que
+seguimos tem três etapas. Primeiro, definimos o instante do
 primeiro retorno e os dois tipos de estado que ele distingue. Depois, traduzimos
 a pergunta sobre o retorno em uma condição sobre a série $\sum_n p_{ii}(n)$,
 com o auxílio de funções geradoras. Por fim, mostramos que essa condição é
