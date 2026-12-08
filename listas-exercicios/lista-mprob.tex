@@ -1,0 +1,411 @@
+% !TeX spellcheck = pt_BR
+\documentclass[12pt,portuguese]{article}
+
+%----------------------------------------------------------------------
+% PACOTES ESSENCIAIS E TRADUÇÃO
+%----------------------------------------------------------------------
+\usepackage[brazilian]{babel}     % Suporte à língua portuguesa
+\usepackage[utf8]{inputenc}       % Codificação de entrada
+\usepackage[T1]{fontenc}          % Codificação da fonte
+\usepackage{lmodern}              % Fonte escalável
+\usepackage{microtype}            % Microtipografia (expansão e protrusão)
+
+%----------------------------------------------------------------------
+% PACOTES MATEMÁTICOS
+%----------------------------------------------------------------------
+\usepackage{amsmath, amsthm, amssymb, amstext, mathtools}
+\usepackage{mathrsfs}             % Para fontes como \mathscr
+\usepackage{dsfont}               % Para o indicador de conjunto \mathds{1}
+\usepackage[all]{xy}              % Para diagramas comutativos
+\usepackage{imakeidx}             % Criação de Lista de Símbolos / Índice
+
+% Desigualdades sempre com símbolos inclinados
+\let\leq\leqslant
+\let\le\leqslant
+\let\ge\geqslant
+\let\geq\geqslant
+
+%----------------------------------------------------------------------
+% FORMATAÇÃO, LAYOUT E CORES
+%----------------------------------------------------------------------
+\usepackage{geometry}
+\usepackage{varwidth}
+\usepackage{graphicx}
+\usepackage[pdftex]{xcolor}
+\usepackage{titlesec}
+\usepackage{appendix}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{fontawesome5}
+\usepackage{lucide-icons}
+\usepackage{caption}
+\usepackage{stackengine}
+\captionsetup{width=0.8\textwidth}
+
+% Definição de Cores
+\definecolor{teal}{RGB}{15,118,110}
+\definecolor{text}{RGB}{28,25,23}
+\definecolor{muted}{RGB}{87,83,78}
+\definecolor{card}{RGB}{255,255,255}
+\definecolor{border}{RGB}{231,229,228}
+
+% Definição de margens e espaçamento
+\setlength{\topmargin}{-0.7in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{9.55in}
+\setlength{\textwidth}{6.5in}
+\setlength{\baselineskip}{12mm}
+
+% Formatação dos títulos de seção
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\itshape}{\thesubsubsection.}{0.6em}{}
+
+%----------------------------------------------------------------------
+% TIKZ E GRÁFICOS
+%----------------------------------------------------------------------
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{nicematrix}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,calc,fit,backgrounds,matrix,nfold,decorations.pathreplacing,calligraphy,tikzmark,patterns,arrows.meta,bending,hobby}
+
+%----------------------------------------------------------------------
+% REFERÊNCIAS, LINKS E METADADOS DO PDF
+%----------------------------------------------------------------------
+\usepackage[pdftex, colorlinks, linkcolor={red!50!black},
+citecolor={red}, urlcolor={blue!80!black}]{hyperref}
+
+\hypersetup{
+pdftitle={Lista Final de Exercícios -- Métodos Probabilísticos},
+pdfauthor={L. Cioletti},
+pdfsubject={convergência, funções características, Teorema do Limite Central, processos de ramificação, passeios aleatórios, processo de Poisson e cadeias de Markov},
+pdfkeywords={probabilidade, convergência, funções características, Teorema do Limite Central, processo de ramificação, passeio aleatório, processo de Poisson, cadeia de Markov, MAT-UnB}
+}
+
+% --- PACOTE E COMANDO PARA A LICENÇA CREATIVE COMMONS ---
+\usepackage[type={CC},modifier={by-nc-sa},version={4.0}]{doclicense}
+\newcommand\blfootnote[1]{%
+\begingroup
+\renewcommand\thefootnote{}\footnote{#1}%
+\addtocounter{footnote}{-1}%
+\endgroup
+}
+
+%----------------------------------------------------------------------
+% ALIASCNT E AMBIENTES DE TEOREMA (Cleveref)
+%----------------------------------------------------------------------
+\usepackage{aliascnt}
+\theoremstyle{definition}
+\newtheorem{theorem}{Teorema}
+
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definição}
+\aliascntresetthe{definition}
+
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Exemplo}
+\aliascntresetthe{example}
+
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposição}
+\aliascntresetthe{proposition}
+
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corolário}
+\aliascntresetthe{corollary}
+
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lema}
+\aliascntresetthe{lemma}
+
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Observação}
+\aliascntresetthe{remark}
+
+% O primeiro argumento é o espaço acima do ambiente. Acrescentamos 0,4 cm ao
+% valor usual de 3pt para separar melhor os exercícios.
+\newtheoremstyle{plainexercise}
+  {14.4pt}{3pt}{\normalfont}{}{\bfseries}{.}{.5em}
+  {\thmnumber{#2}\thmnote{ #3}}
+\theoremstyle{plainexercise}
+\newtheorem{exercise}{Exercício}
+
+% Versão marcada dos exercícios: a estrela fica pendurada na margem esquerda,
+% como nas notas anteriores.
+\newtheoremstyle{starredexercise}
+  {14.4pt}{3pt}{\normalfont}{}{\bfseries}{.}{.5em}
+  {\llap{\textasteriskcentered\,}\thmnumber{#2}\thmnote{ #3}}
+\theoremstyle{starredexercise}
+\newtheorem{starredexercise}[exercise]{Exercício}
+\theoremstyle{definition}
+
+% Ambientes não numerados usados no texto
+\newtheorem*{property}{Propriedade}
+\newtheorem*{solution}{Solução}
+
+% Se um enumerate for o primeiro conteúdo de um teorema/exercício (cabeçalho
+% ainda pendente, \@inlabel true), o \leavevmode dispara o \everypar do amsthm
+% que coloca o cabeçalho na própria linha, antes da lista iniciar.
+\makeatletter
+\setlist[enumerate]{before={\if@inlabel\leavevmode\fi}}
+\makeatother
+
+% Nomes em português para os ambientes
+\AtBeginDocument{\renewcommand{\proofname}{\normalfont\textbf{Prova}}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% Cleveref (deve vir depois de hyperref e amsthm)
+\usepackage[brazilian,nameinlink]{cleveref}
+
+\crefname{theorem}{teorema}{teoremas}
+\Crefname{theorem}{Teorema}{Teoremas}
+\crefname{definition}{definição}{definições}
+\Crefname{definition}{Definição}{Definições}
+\crefname{lemma}{lema}{lemas}
+\Crefname{lemma}{Lema}{Lemas}
+\crefname{proposition}{proposição}{proposições}
+\Crefname{proposition}{Proposição}{Proposições}
+\crefname{corollary}{corolário}{corolários}
+\Crefname{corollary}{Corolário}{Corolários}
+\crefname{example}{exemplo}{exemplos}
+\Crefname{example}{Exemplo}{Exemplos}
+\crefname{exercise}{exercício}{exercícios}
+\Crefname{exercise}{Exercício}{Exercícios}
+\crefname{remark}{observação}{observações}
+\Crefname{remark}{Observação}{Observações}
+\crefname{section}{seção}{seções}
+\Crefname{section}{Seção}{Seções}
+
+%----------------------------------------------------------------------
+% MACROS ADICIONAIS
+%----------------------------------------------------------------------
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\graphicspath{{./}{../arquivos-aux/}}
+
+% Seno na convenção em português
+\renewcommand{\sin}{\operatorname{sen}}
+
+% Evita hifenização e quebra de sílabas no abstract mantendo a justificação
+\expandafter\def\expandafter\abstract\expandafter{%
+  \abstract
+  \hyphenpenalty=10000
+  \exhyphenpenalty=10000
+  \emergencystretch=1.5em
+}
+
+%----------------------------------------------------------------------
+% DOCUMENTO PRINCIPAL
+%----------------------------------------------------------------------
+\begin{document}
+
+% --- CABEÇALHO COM O LOGO DA UnB ---
+\vspace*{-0.8cm}
+\begin{figure}[H]
+\includegraphics{logo-mat-unb.pdf}
+\end{figure}
+
+% --- TÍTULO, AUTOR E DATA ---
+\vspace*{0.3cm}
+\begin{center}
+{\LARGE\bf Lista de Exercícios \\[0.4cm] Métodos Probabilísticos}
+\vspace{1cm}
+
+{\large \bf L. Cioletti}
+\vspace{0.3cm}
+
+{\footnotesize dezembro de 2026}
+\end{center}
+
+% --- LICENÇA NO RODAPÉ ---
+\blfootnote{%
+\doclicenseImage[imagewidth=2.6em]\
+\begingroup
+\hypersetup{urlcolor=darkgray}
+\href{\doclicenseURL}{%
+\doclicenseName{} -- Attribution-NonCommercial-ShareAlike 4.0 International%
+}%
+\endgroup
+}
+
+\medskip
+
+%----------------------------------------------------------------------
+% EXERCÍCIOS
+%----------------------------------------------------------------------
+
+
+\begin{exercise}\label{exercise:convergencia-deslocamento}
+Sejam $X\sim \mathrm{N}(0,1)$, $\{X_n\}_{n\in\mathbb{N}}$ uma sequência de
+variáveis aleatórias e $(a_n)_{n\in\mathbb{N}}$ uma sequência de números
+reais. Utilizando funções características, mostre que se $X_n\Rightarrow X$
+e $a_n\to a\in\mathbb{R}$, então $X_n+a_n\Rightarrow\mathrm{N}(a,1)$,
+onde ``$\Rightarrow$'' denota a convergência em distribuição.
+\end{exercise}
+
+
+
+
+\begin{exercise}\label{exercise:slln-momentos}
+Sejam $X_1,X_2,\ldots$ variáveis aleatórias independentes e identicamente
+distribuídas, com $\mathbb{E}[X_1]=\mu$ e
+$\operatorname{Var}(X_1)=\sigma^2<\infty$. Mostre que, quase certamente,
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item $\displaystyle\frac1n\sum_{i=1}^n X_i\longrightarrow\mu$;
+  \item $\displaystyle\frac1n\sum_{i=1}^n X_i^2\longrightarrow\mu^2+\sigma^2$;
+  \item $\displaystyle\frac1n\sum_{i=1}^n (X_i-\mu)^2\longrightarrow\sigma^2$.
+\end{enumerate}
+
+\noindent\emph{Sugestão:} aplique a Lei Forte a cada uma das sequências
+i.i.d. envolvidas e use $\mathbb{E}[X_1^2]=\mu^2+\sigma^2$.
+\end{exercise}
+
+\begin{exercise}\label{exercise:slln-produtorio}
+Sejam $U_1,U_2,\ldots$ variáveis aleatórias independentes, cada uma com
+distribuição uniforme em $(0,1)$, e defina
+\[
+  P_n=U_1U_2\cdots U_n, \qquad n\geqslant1.
+\]
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Mostre que $\dfrac1n\log P_n\to-1$ quase certamente.
+  \item Conclua que $P_n^{1/n}\to e^{-1}$ quase certamente.
+  \item Mostre que $P_n\to0$ quase certamente.
+\end{enumerate}
+
+\noindent\emph{Sugestão:} no item (a), observe que $U_i>0$ quase certamente,
+aplique a Lei Forte à sequência $\log U_1,\log U_2,\ldots$ e calcule
+$\mathbb{E}[\log U_1]=\int_0^1\log u\,du$.
+\end{exercise}
+
+
+\break 
+
+\begin{exercise}\label{exercise:exp-borel-cantelli}
+Seja $\{X_n\}_{n\in\mathbb{N}}$ uma sequência de variáveis aleatórias iid,
+onde $X_1\sim \mathrm{Exp}(1)$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Mostre que $\mathbb{P}(X_n\geqslant x)= e^{-x}$, para todo $x\geqslant 0$;
+  \item Usando o Lema de Borel-Cantelli mostre que 
+  $\displaystyle \mathbb{P}\left( X_n\geqslant \ln n, \ \text{infinitas vezes}\ \right)=1$.
+  \item Usando o Lema de Borel-Cantelli mostre que 
+  $\displaystyle \mathbb{P}\left( X_n\geqslant 2\ln n, \ \text{infinitas vezes}\ \right)=0$.
+\end{enumerate}
+\end{exercise}
+
+
+
+\begin{exercise}\label{exercise:fc-bernoulli}
+Seja $X\sim\mathrm{Bernoulli}(p)$, com $0<p<1$ e $q=1-p$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Mostre que $\varphi_X(t)=q+pe^{it}$ para todo $t\in\mathbb{R}$.
+  \item Verifique que $\varphi_X(0)=1$ e que
+  $|\varphi_X(t)|\leqslant1$ para todo $t$.
+  \item Usando as identidades
+  $\varphi_X'(0)=i\,\mathbb{E}[X]$ e
+  $\varphi_X''(0)=-\mathbb{E}[X^2]$, calcule $\mathbb{E}[X]$ e
+  $\operatorname{Var}(X)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{exercise:tlc-poisson}
+Sejam $X_1,\ldots,X_{100}$ variáveis aleatórias independentes e
+identicamente distribuídas, cada uma com distribuição
+$\mathrm{Poisson}(4)$, e seja $S_{100}=X_1+\cdots+X_{100}$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Determine a média $\mu$ e a variância $\sigma^2$ de $X_1$.
+  \item Admitindo que 100 amostras independentes 
+  é suficiente para fornecer uma boa aproximação no Teorema do Limite Central 
+  encontre uma estimativa para  $\mathbb{P}(S_{100}\leqslant420)$, 
+  baseada na aproximação $\Phi(1)\approx0{,}8413$, onde $\Phi$ é a função de
+  distribuição da normal padrão.
+  \item Aproxime $\mathbb{P}(380\leqslant S_{100}\leqslant420)$.
+\end{enumerate}
+
+\end{exercise}
+
+\begin{samepage}
+\begin{exercise}\label{exercise:ramificacao-extincao}
+Considere um processo de ramificação com $Z_0=1$ em que o tamanho de família
+$Y$ tem função de probabilidade
+\[
+  \mathbb{P}(Y=0)=\frac14,
+  \qquad
+  \mathbb{P}(Y=1)=\frac12,
+  \qquad
+  \mathbb{P}(Y=2)=\frac14.
+\]
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Determine a função geradora de probabilidade $G(s)$ de $Y$,
+  para $0\leqslant s\leqslant1$.
+  \item Calcule $\mu=\mathbb{E}[Y]$ e $\mathbb{E}[Z_n]$.
+  \item Seja $e$ a probabilidade de extinção do processo. Resolva a equação
+  $e=G(e)$ em $[0,1]$ e interprete o resultado.
+\end{enumerate}
+\end{exercise}
+\end{samepage}
+
+\begin{exercise}\label{exercise:passeio-momentos}
+Seja $(S_n)_{n\geqslant0}$ um passeio aleatório simples e simétrico em
+$\mathbb{Z}$, com $S_0=0$ e $S_n=X_1+\cdots+X_n$, em que
+$\mathbb{P}(X_j=1)=\mathbb{P}(X_j=-1)=1/2$.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Calcule $\mathbb{E}[S_n]$ e $\operatorname{Var}(S_n)$.
+  \item Calcule $\mathbb{P}(S_{10}=2)$.
+  \item Calcule $\mathbb{P}(S_{10}=2\mid S_4=0)$.
+\end{enumerate}
+\end{exercise}
+
+
+\break 
+
+\begin{exercise}\label{exercise:poisson-chegada}
+Seja $(N_t)_{t\geqslant0}$ um processo de Poisson de taxa $\lambda>0$ e seja
+$T_1$ o instante da primeira chegada.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Mostre que $\mathbb{P}(T_1>t)=e^{-\lambda t}$ para $t\geqslant0$.
+  \item Mostre que, para $s,t\geqslant0$,
+  \[
+    \mathbb{P}(T_1>s+t\mid T_1>s)=\mathbb{P}(T_1>t).
+  \]
+  \item Calcule $\mathbb{E}[T_1-s\mid T_1>s]$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{exercise:markov-tempo}
+Em uma cidade, o tempo de um dia para o outro é modelado por uma cadeia de
+Markov homogênea com espaço de estados $S=\{0,1\}$, em que $0$ representa um
+dia de sol e $1$ um dia de chuva, e matriz de transição
+\[
+  P=
+  \begin{pmatrix}
+    0{,}8 & 0{,}2\\
+    0{,}5 & 0{,}5
+  \end{pmatrix}.
+\]
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Verifique que $P$ é uma matriz de transição.
+  \item Faça um esboço do grafo de transição desta cadeia e calcule $P^2$.
+  \item Calcule $\mathbb{P}(X_2=1\mid X_0=0)$ e
+  $\mathbb{P}(X_2=1\mid X_0=1)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{exercise:markov-coroa}
+Uma moeda honesta é lançada repetidamente, de forma independente, e seja
+$X_n$ o número de caras consecutivas obtidas até o $n$-ésimo lançamento,
+truncado em $2$. Isto é, $X_n\in\{0,1,2\}$ e $X_n=2$ sempre que os dois
+últimos lançamentos (ou mais) forem caras.
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item Justifique que $(X_n)_{n\geqslant0}$ é uma cadeia de Markov homogênea
+  e escreva sua matriz de transição.
+  \item Calcule $\mathbb{P}(X_2=1\mid X_0=0)$.
+\end{enumerate}
+\end{exercise}
+
+
+
+\end{document}
