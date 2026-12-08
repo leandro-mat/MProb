@@ -273,8 +273,8 @@ denota a entrada $ij$ de $P^n$ e que $p_{ij}(0)=\delta_{ij}$.
 Uma maneira útil de visualizar $P$ é desenhar o grafo de transições:
 os vértices são os estados e há uma seta de $i$ para $j$ quando
 $p_{ij}>0$. Pensando no grafo de transição, $p_{ij}(n)>0$ significa que existe um
-caminho orientado de $n$ setas de $i$ até $j$, com a convenção de que, para
-$n=0$, o caminho é trivial. As classes de comunicação serão as partes
+passeio orientado de $n$ setas de $i$ até $j$ (\Cref{def:passeio-caminho}),
+com a convenção de que, para $n=0$, o passeio é trivial. As classes de comunicação serão as partes
 do grafo em que todos os vértices se alcançam mutuamente; os conjuntos
 fechados serão as partes das quais nenhuma seta aponta para fora. O
 grafo não substitui as contas, mas indica quais estados podem
@@ -355,15 +355,35 @@ A \Cref{fig:exemplo-minimo} representa o grafo de transição desse exemplo.
   \label{fig:exemplo-minimo}
 \end{figure}
 
+\begin{definition}[Passeio e Caminho no Grafo de Transições]\label{def:passeio-caminho}
+Sejam $i,j\in S$ e $n\geqslant1$. Um \emph{passeio} (orientado) de comprimento $n$
+de $i$ a $j$ no grafo de transições é uma sequência de estados
+$(i_0,i_1,\ldots,i_n)$ em $S$ tal que $i_0=i$, $i_n=j$ e $p_{i_{r-1}i_r}>0$ para
+todo $r=1,\ldots,n$. Por convenção, para $n=0$, a sequência $(i)$ é o único
+passeio de comprimento $0$ de $i$ a $i$ (chamado \emph{passeio trivial}), não
+havendo passeio de comprimento $0$ entre estados distintos. Dizemos que um
+passeio $(i_0,i_1,\ldots,i_n)$ é um \emph{caminho} (orientado) se seus vértices
+são dois a dois distintos.
+\end{definition}
+
+Na terminologia de teoria dos grafos, os dois conceitos são distintos: um
+passeio pode repetir vértices e percorrer laços ($p_{kk}>0$), ao passo que um
+caminho é auto-evitante. Para descrever as probabilidades de transição em $n$
+passos e para concatenar trechos de trajetórias, a noção adequada é a de
+passeio, pois repetições de estados podem ocorrer livremente. Por outro lado,
+para a relação de acessibilidade $i\to j$, existe um passeio de $i$ a $j$ se, e
+somente se, existe um caminho de $i$ a $j$, já que eventuais ciclos podem ser
+suprimidos sem desconectar os extremos.
+
 Para $n\geqslant2$, a entrada $p_{ij}(n)$ é a soma dos produtos das
-probabilidades de transição ao longo de todos os caminhos de
+probabilidades de transição ao longo de todos os passeios de
 comprimento $n$ que vão de $i$ a $j$. Explicitamente,
-\[
+\begin{equation}\label{eq:transicao-n-passos}
 p_{ij}(n)
 =\sum_{k_1\in S}\cdots\sum_{k_{n-1}\in S}
 p_{ik_1}p_{k_1k_2}\cdots p_{k_{n-1}j},
 \qquad n\geqslant2.
-\]
+\end{equation}
 A igualdade é obtida iterando as equações de Chapman--Kolmogorov; para
 $n=1$, ela se reduz a $p_{ij}(1)=p_{ij}$. 
 Esta fórmula é consequência da fórmula da $n$-ésima potência da matriz de
@@ -389,15 +409,15 @@ p_{ik_1}\cdots p_{k_{n-1}k_n}
 que é a fórmula para $n+1$. A manipulação das séries é legítima
 porque todos os termos são não negativos, o que permite associar e
 trocar a ordem das somas. Assim, cada termo do
-somatório é o produto das probabilidades ao longo de um caminho, e
-$p_{ij}(n)$ é a soma desses produtos sobre todos os caminhos.
+somatório é o produto das probabilidades ao longo de um passeio, e
+$p_{ij}(n)$ é a soma desses produtos sobre todos os passeios.
 
 É importante observar que os conceitos abordados até o momento
 não exigem que o espaço de estados $S$ seja um conjunto finito. 
 Entretanto, se $S$ é um conjunto infinito, então as somas que aparecem acima 
 devem ser entendidas como séries infinitas de termos não negativos. 
-Desta forma, dizer que $i\to j$ significa que existe um caminho orientado
-finito no grafo de transição cujo os pesos de cada aresta é positivo e este caminho
+Desta forma, dizer que $i\to j$ significa que existe um passeio orientado
+finito no grafo de transição cujo os pesos de cada aresta é positivo e este passeio
 conecta $i$ a $j$.
 
 A relação ``$\to$'' não é simétrica em geral, já que o fato de $i$ acessar $j$
@@ -408,10 +428,11 @@ Dizemos que $i$ e $j$ se comunicam, e escrevemos $i\leftrightarrow j$,
 se $i\to j$ e $j\to i$.
 \end{definition}
 
-A relação de comunicação ``$\leftrightarrow$'' é a que organiza a estrutura do espaço de
-estados, pois é simétrica por definição e, como veremos, transitiva.
-A proposição seguinte mostra que ela pode ser usada para classificar
-os estados em grupos que se visitam mutuamente.
+Diferentemente de ``$\to$'', a relação de comunicação ``$\leftrightarrow$'' é
+simétrica por definição e, pela convenção adotada para $n=0$, também é
+reflexiva. A proposição a seguir mostra que ela é ainda transitiva e, portanto,
+constitui uma relação de equivalência em $S$, o que permite particionar o
+espaço de estados em classes de elementos mutuamente acessíveis.
 
 \begin{proposition}\label{prop:comunicacao-equivalencia}
 A relação de comunicação ``$\leftrightarrow$'' em $S$ é uma relação 
@@ -428,12 +449,13 @@ $j\leftrightarrow k$. Então $i\to j$ e $j\to k$; escolha
 $m,n\geqslant0$ tais que $p_{ij}(m)>0$ e $p_{jk}(n)>0$. Pelas equações
 de Chapman--Kolmogorov, demonstradas nas notas de aula sobre cadeias de
 Markov,
-\begin{align*}
+\begin{align}\label{eq-aux1-rel-equiv}
 p_{ik}(m+n)
 &=\sum_{l\in S}p_{il}(m)p_{lk}(n)
 \\[0.2cm]
+\nonumber 
 &\geqslant p_{ij}(m)p_{jk}(n)>0.
-\end{align*}
+\end{align}
 Na primeira igualdade, a soma percorre todos os estados intermediários
 possíveis no instante $m$. O termo $l=j$ corresponde a passar por $j$
 no instante $m$; como todos os termos são não negativos, a soma é pelo
@@ -444,7 +466,7 @@ transitividade está provada.
 
 Na verdade, a desigualdade usada na prova mostra algo mais geral: a
 relação ``$\to$'' já é transitiva. Se $i\to j$ e $j\to k$, a concatenação
-dos caminhos dá $i\to k$. A relação ``$\to$'' é, portanto, reflexiva e
+dos passeios dá $i\to k$. A relação ``$\to$'' é, portanto, reflexiva e
 transitiva, mas não simétrica. Este tipo de relação é chamada de pré-ordem. 
 O leitor deve ter cuidado para não confundir relação de pré-ordem com relação 
 de ordem parcial são conceitos de relação distintos.
@@ -453,25 +475,25 @@ e a proposição diz que essa parte simétrica define uma relação de equivalê
 
 A prova mostra por que a transitividade não é imediata. Se $i$ chega a
 $j$ em $m$ passos e $j$ chega a $k$ em $n$ passos, podemos concatenar
-os dois trechos e obter um caminho de $i$ a $k$ em $m+n$ passos. A
+os dois trechos e obter um passeio de $i$ a $k$ em $m+n$ passos. A
 probabilidade de a cadeia, partindo de $i$, estar em $j$ no instante
 $m$ e em $k$ no instante $m+n$ é $p_{ij}(m)p_{jk}(n)$, mas a cadeia
 também pode chegar a $k$ por outros estados intermediários. Por isso a
 equação de Chapman--Kolmogorov fornece uma desigualdade, e não uma
-igualdade: o termo $l=j$ é apenas uma das parcelas da soma.
+igualdade: o termo $l=j$ é apenas uma das parcelas da soma em \eqref{eq-aux1-rel-equiv}.
 
 \begin{definition}[Classes Comunicantes]\label{def:classe-comunicacao}
 Para $i\in S$, a classe de comunicação de $i$ é
 \[
 C_i=\{j\in S: i\leftrightarrow j\}.
 \]
-As classes de comunicação são as classes de equivalência da relação
+As classes de comunicação determinam as classes de equivalência da relação
 ``$\leftrightarrow$''.
 \end{definition}
 
 Como ``$\leftrightarrow$'' é uma relação de equivalência, as classes $C_i$
 formam uma partição de $S$: cada estado pertence a exatamente uma
-classe, e duas classes ou coincidem ou são disjuntas. Além disso,
+classe, e duas classes ou coincidem ou são disjuntas. De fato,
 $C_i=C_j$ se, e somente se, $i\leftrightarrow j$; em particular, se
 $j\in C_i$, então $C_j=C_i$. Para verificar a disjunção, suponha que
 $C_i\cap C_j\neq\varnothing$ e tome $k$ nessa interseção. Então
@@ -481,7 +503,7 @@ $i\leftrightarrow j$, e portanto $C_i=C_j$.
 Uma consequência útil da transitividade é que estados de uma mesma
 classe têm o mesmo conjunto de estados alcançáveis. Se
 $i\leftrightarrow j$ e $i\to k$, então $j\to k$, pois $j\to i$ e
-$i\to k$; concatenando os dois caminhos, obtemos $j\to k$.
+$i\to k$; concatenando os dois passeios, obtemos $j\to k$.
 Reciprocamente, se $j\to k$ e $i\leftrightarrow j$, então $i\to k$.
 Logo
 \[
@@ -493,28 +515,30 @@ coincide com o dos que alcançam $j$. Por isso a classe, e não o estado
 individual, é a unidade natural para estudar o alcance.
 
 \begin{definition}[Cadeia Irredutível]\label{def:irredutivel}
-A cadeia $\mathbf{X}$, ou equivalentemente o espaço de estados $S$, é
+Uma cadeia de Markov $\mathbf{X}$, ou equivalentemente seu espaço de estados $S$, é
 irredutível se possui uma única classe de comunicação, isto é, se
 $i\leftrightarrow j$ para todos $i,j\in S$.
 \end{definition}
 
-Em termos do grafo de transições, um caminho de $i$ a $j$ é uma
-sequência de estados $i=i_0,\ldots,i_n=j$ com $p_{i_{r-1}i_r}>0$ para
-$r=1,\ldots,n$. Pela fórmula dos caminhos, para cada $n$, existe uma
-tal sequência de comprimento $n$ se, e somente se, $p_{ij}(n)>0$.
-Portanto $i\to j$ se, e somente se, existe um caminho de $i$ a $j$ de
-algum comprimento. Logo as classes de comunicação são exatamente as
-componentes fortemente conexas do grafo, e a cadeia é irredutível
-quando o grafo é fortemente conexo. A irredutibilidade é uma hipótese
+Em termos do grafo de transições, pela \Cref{def:passeio-caminho} e pela
+identidade \eqref{eq:transicao-n-passos} (com os casos imediatos $n=0$ e $n=1$),
+para cada $n\geqslant0$ existe um passeio de $i$ a $j$ de comprimento $n$ se, e
+somente se, $p_{ij}(n)>0$. Portanto $i\to j$ se, e somente se, existe um passeio
+de $i$ a $j$ de algum comprimento. Assim, as classes de comunicação são
+precisamente as chamadas \emph{componentes fortemente conexas} do grafo de
+transições --- isto é, os subconjuntos maximais de vértices em que cada vértice
+alcança qualquer outro por um passeio orientado --- e a cadeia é irredutível
+quando todo o grafo é fortemente conexo.
+A irredutibilidade é uma hipótese
 frequente porque impede que a análise se fragmente em partes que não se
-comunicam; quando ela falha, as classes de comunicação fornecem a
+comunicam; quando esta hipótese não se verifica, as classes de comunicação fornecem a
 decomposição natural em subproblemas.
 
 Vale insistir em um ponto que a definição de ``$\to$'' deixa claro:
 comunicação é uma noção de possibilidade. Dois estados podem se
 comunicar e, ainda assim, a cadeia, partindo de um deles, pode ter
 probabilidade positiva de nunca visitar o outro. O que a comunicação
-garante é que existem caminhos de probabilidade positiva em cada
+garante é que existem passeios de probabilidade positiva em cada
 direção. A recorrência, tema da próxima seção, pergunta se o retorno
 ocorre com probabilidade $1$, e não apenas com probabilidade positiva.
 A distinção entre esses dois níveis de exigência é o que torna a
@@ -640,7 +664,7 @@ transição em um único passo. A \Cref{fig:saida-classe} ilustra a situação.
 \begin{definition}[Conjunto Fechado]\label{def:fechado}
 Um subconjunto $C\subseteq S$ é fechado se
 \[
-i\in C \text{ e } i\to j
+i\in C \ \text{ e }\  i\to j
 \quad\Longrightarrow\quad
 j\in C.
 \]
@@ -673,7 +697,7 @@ Um estado $i\in S$ é absorvente se o conjunto $\{i\}$ é fechado.
 
 Intuitivamente, uma vez que a cadeia atinge um estado absorvente, ela
 nunca mais o abandona. A proposição seguinte permite reconhecer essa
-situação diretamente na matriz.
+situação diretamente à partir da matriz de transição.
 
 \begin{proposition}[Caracterização dos Conjuntos Fechados]\label{prop:fechado-transicoes}
 Seja $C\subseteq S$. Então $C$ é fechado se, e somente se,
@@ -722,11 +746,11 @@ qualquer termo positivo do somatório fornece uma. O argumento usa
 apenas a existência de uma delas, e a conclusão $l\in C$ vale para
 qualquer escolha. Esse é o ponto em que a positividade da soma
 transforma uma afirmação sobre probabilidades em uma afirmação sobre
-caminhos.
+passeios.
 
 A proposição reduz a verificação de que $C$ é fechado a uma inspeção
 da matriz de um passo: basta olhar as entradas que ligam $C$ ao seu
-complementar. Não é preciso calcular $P^n$ nem verificar caminhos de
+complementar. Não é preciso calcular $P^n$ nem verificar passeios de
 comprimento arbitrário. No grafo, os conjuntos fechados são exatamente
 aqueles sem setas de saída.
 
@@ -926,8 +950,8 @@ nenhuma classe de comunicação fechada.
 A decomposição em classes de comunicação e a identificação das classes
 fechadas organizam o espaço de estados em regiões nas quais a pergunta
 sobre o retorno pode ser formulada. Se a cadeia está em uma classe
-fechada, ela permanece ali; se a classe não é fechada, há um caminho
-de probabilidade positiva para fora. Saber que existe um caminho,
+fechada, ela permanece ali; se a classe não é fechada, há um passeio
+de probabilidade positiva para fora. Saber que existe um passeio,
 porém, não diz se a cadeia o percorre com probabilidade $1$. É essa
 distinção entre possibilidade e certeza que a próxima seção investiga,
 ao definir estados recorrentes e transientes e ao mostrar que a
@@ -952,8 +976,8 @@ condição é automática, pela convenção $n=0$, e não diz nada sobre retorno
 instantes positivos. Mesmo que haja alguma probabilidade de retorno, ela pode
 ser menor que um. A relação de comunicação responde a uma pergunta mais fraca:
 ela diz se
-existe um caminho de probabilidade positiva entre dois estados, não se a cadeia
-percorre esse caminho com probabilidade um. O que está em jogo nesta seção é
+existe um passeio de probabilidade positiva entre dois estados, não se a cadeia
+percorre esse passeio com probabilidade um. O que está em jogo nesta seção é
 justamente a diferença entre possibilidade e certeza. Precisamos medir a
 probabilidade de que o retorno ocorra em algum instante finito e compará-la com
 $1$. O caminho que seguimos tem três etapas. Primeiro, definimos o instante do
@@ -1464,7 +1488,7 @@ pergunta é como transportar a recorrência de um estado para outro. Não sabemo
 comparar diretamente as probabilidades $f_{ii}$ e $f_{jj}$, mas o
 \Cref{thm:criterio-recorrencia} transformou a pergunta em uma comparação de
 séries. Para comparar séries de termos não negativos, basta obter uma cota
-inferior por um múltiplo positivo da outra. O caminho de ida e volta entre $i$ e
+inferior por um múltiplo positivo da outra. O passeio de ida e volta entre $i$ e
 $j$ fornece esse múltiplo.
 
 Como $i\leftrightarrow j$, existem $m,n\geqslant1$ tais que
