@@ -1028,8 +1028,13 @@ $p_{ij}(n)=\mathbb{P}(X_n=j\mid X_0=i)$.
 
 \subsection{Tempo de Primeira Passagem}
 
-Para falar do primeiro retorno, precisamos registrar o instante em que ele
-ocorreria. A definição a seguir faz isso para um estado $j$ qualquer.
+Para estudar a probabilidade de a cadeia retornar ao estado inicial, ou mais
+geralmente de atingir um estado $j\in S$ em algum instante positivo, convém
+introduzir a variável aleatória que registra o primeiro instante em que essa
+visita ocorre. Formular a definição para um estado $j$ arbitrário não apenas
+permite caracterizar o retorno quando $j=i$, mas também será essencial para
+relacionar as probabilidades de transição $p_{ij}(n)$ com as probabilidades
+de primeira passagem.
 
 \begin{definition}[Tempo de Primeira Passagem]\label{def:tempo-primeira-passagem}
 Para $j\in S$, o \emph{tempo de primeira passagem} por $j$ é
@@ -1044,8 +1049,9 @@ A exigência $n\geqslant1$ é intencional. Se permitíssemos $n=0$, o tempo de
 primeira passagem por $i$ de uma cadeia que parte de $i$ seria sempre $0$, e a
 pergunta sobre o retorno perderia o sentido. Com $n\geqslant1$, $T_i$ é o
 instante do primeiro retorno a $i$; se a cadeia nunca retornar, $T_i=+\infty$.
-Do mesmo modo, para $i\neq j$, $T_j$ é o instante da primeira visita a $j$ depois
-do instante inicial.
+Quando a cadeia parte de $i$ e $j\neq i$, a variável $T_j$ coincide simplesmente
+com o instante da primeira visita a $j$, valendo $+\infty$ caso a cadeia nunca
+atinja $j$.
 
 A definição também descreve o complementar de $\{T_j\leqslant n\}$:
 \[
@@ -1097,8 +1103,7 @@ Um estado $i\in S$ é \emph{recorrente} se
 \mathbb{P}(T_i<\infty\mid X_0=i)=1.
 \]
 Um estado é \emph{transiente} se não é recorrente, isto é, se
-$\mathbb{P}(T_i<\infty\mid X_0=i)<1$.\footnote{A palavra \emph{persistente} é usada em
-alguns textos como sinônimo de recorrente.}
+$\mathbb{P}(T_i<\infty\mid X_0=i)<1$.
 \end{definition}
 
 Em palavras, $i$ é recorrente quando o retorno a $i$ é certo, e transiente
@@ -1164,34 +1169,27 @@ F_{ij}(s)=\sum_{n=0}^{\infty}f_{ij}(n)s^n,
 com as convenções $f_{ij}(0)=0$ e $p_{ij}(0)=\delta_{ij}$, onde $\delta_{ij}$
 vale $1$ se $i=j$ e $0$ caso contrário.
 
-Por que multiplicar por $s^n$? Porque o índice $n$ carrega a informação do
-instante, e o fator $s^n$ permite somar todos os instantes em uma única função.
-O produto de duas dessas séries tem coeficientes dados pela convolução das
-sequências, e é exatamente uma convolução que aparece quando decompomos o
-retorno em dois trechos. Como $0\leqslant p_{ij}(n)\leqslant1$ e
-$0\leqslant f_{ij}(n)\leqslant1$, as duas séries convergem absolutamente para
-$|s|<1$. Elas também têm limite quando $s\uparrow1$, pelo Lema de Abel, que
-provamos abaixo.
-
-A convenção $p_{ij}(0)=\delta_{ij}$ é a mesma que já usamos para as potências
-de $P$: em zero passos, a cadeia está em $i$ com probabilidade um. A convenção
-$f_{ij}(0)=0$ reflete o fato de que $T_j\geqslant1$. Note que $F_{ij}$ é uma
-função geradora de uma subdistribuição, e não necessariamente de uma
-distribuição: seus coeficientes somam $f_{ij}\leqslant1$. A massa que falta,
-$1-f_{ij}$, é a probabilidade de que $T_j$ seja infinito, e não aparece como
-coeficiente de $F_{ij}$.
-
-Escrevemos
+A convenção $p_{ij}(0)=\delta_{ij}$ coincide com a adotada para as potências de
+$P$, enquanto $f_{ij}(0)=0$ reflete o fato de que $T_j\geqslant1$. Escrevemos
 \[
-f_{ij}=F_{ij}(1)=\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}(T_j<\infty\mid X_0=i),
+f_{ij}=F_{ij}(1)=\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}(T_j<\infty\mid X_0=i)\leqslant1.
 \]
-com a soma interpretada em $[0,+\infty]$. Em particular, $i$ é recorrente se e
-somente se $f_{ii}=1$.
+Note que $F_{ij}$ é a função geradora de uma subdistribuição: a massa restante,
+\[ 1-f_{ij}=\mathbb{P}(T_j=+\infty\mid X_0=i),\] 
+não entra como coeficiente da série. 
+Em particular, $i$ é recorrente se e somente se $f_{ii}=1$.
 
-A próxima identidade é o ponto em que a estrutura de renovação do retorno se
-torna álgebra. Ela relaciona a função geradora das probabilidades de transição de
-$i$ para $j$ com a função geradora das primeiras passagens de $i$ para $j$ e a
-função geradora dos retornos a $j$.
+Como $0\leqslant p_{ij}(n)\leqslant1$ e $0\leqslant f_{ij}(n)\leqslant1$, as
+séries $P_{ij}(s)$ e $F_{ij}(s)$ convergem absolutamente para $|s|<1$. Ademais,
+como seus coeficientes são não negativos, seus limites quando $s\uparrow1$
+existem em $[0,+\infty]$ pelo Lema de Abel (\Cref{lem:abel}), cujo enunciado
+relembramos abaixo. A vantagem de trabalhar com essas séries de potências é que
+o produto de duas delas tem coeficientes dados pela convolução das respectivas
+sequências, que é exatamente a estrutura que aparece ao decompor uma visita a
+$j$ segundo o instante da primeira passagem.
+
+O teorema a seguir traduz essa decomposição em uma identidade algébrica que
+relaciona $P_{ij}(s)$ às funções geradoras $F_{ij}(s)$ e $P_{jj}(s)$.
 
 \begin{theorem}[Identidade de Convolução]\label{thm:convolucao-geradoras}
 Para $i,j\in S$ e $s\in(-1,1)$,
@@ -1210,22 +1208,21 @@ condicionemos no estado $j$ no instante $m$; é exatamente isso que a propriedad
 de Markov fornece. Multiplicar as duas probabilidades e somar em $m$ produz a
 convolução.
 
-Para $n\geqslant1$, os eventos $\{T_j=m\}$, $m\geqslant1$, juntamente com
-$\{T_j=+\infty\}$, formam uma partição do espaço amostral. Como
-$\{X_n=j\}\subseteq\{T_j\leqslant n\}$, o evento $\{T_j=+\infty\}$ não contribui,
-e
-\[
-p_{ij}(n)=\sum_{m=1}^{\infty}\mathbb{P}(X_n=j\mid T_j=m,X_0=i)\,\mathbb{P}(T_j=m\mid X_0=i).
-\]
-Para $m>n$, o termo é nulo: se $T_j=m$, então $X_r\neq j$ para
-$1\leqslant r<m$; em particular, $X_n\neq j$ quando $n<m$. Para
-$m\leqslant n$, escrevemos
+Os eventos $\{T_j=m\}$, $m\geqslant1$, juntamente com $\{T_j=+\infty\}$, formam
+uma partição do espaço amostral. Fixado $n\geqslant1$, temos
+$\{X_n=j\}\subseteq\{T_j\leqslant n\}$, de modo que apenas os eventos
+$\{T_j=m\}$ com $1\leqslant m\leqslant n$ intersectam $\{X_n=j\}$. Pela lei da
+probabilidade total aplicada à medida condicional dado $\{X_0=i\}$,
+\begin{equation}\label{eq:particao-primeira-passagem}
+p_{ij}(n)=\sum_{m=1}^{n}\mathbb{P}(X_n=j\mid T_j=m,X_0=i)\,\mathbb{P}(T_j=m\mid X_0=i).
+\end{equation}
+Para cada $1\leqslant m\leqslant n$, escrevemos
 \[
 \{T_j=m\}=\{X_m=j\}\cap H,
 \qquad
 H=\{X_r\neq j \text{ para } 1\leqslant r<m\}.
 \]
-O evento $H$ está determinado por $X_1,\ldots,X_{m-1}$ e, portanto, é um evento
+O evento $H$ é determinado por $X_1,\ldots,X_{m-1}$ e, portanto, é um evento
 anterior ao instante $m$. Além disso,
 $\mathbb{P}(\{X_m=j\}\cap H\mid X_0=i)=f_{ij}(m)$, de modo que a probabilidade
 condicional está bem definida quando $f_{ij}(m)>0$; quando $f_{ij}(m)=0$, o
@@ -1236,10 +1233,10 @@ notas de aula sobre cadeias de Markov,
 \[
 \begin{aligned}
 \mathbb{P}(X_n=j\mid T_j=m,X_0=i)
-&=\mathbb{P}(X_n=j\mid X_m=j,H,X_0=i)\\
-&=\mathbb{P}(X_n=j\mid X_m=j)
-=\mathbb{P}(X_{n-m}=j\mid X_0=j)
-=p_{jj}(n-m).
+&=\mathbb{P}(X_n=j\mid X_m=j,H,X_0=i)\\[0.2cm]
+&=\mathbb{P}(X_n=j\mid X_m=j)\\[0.2cm]
+&=\mathbb{P}(X_{n-m}=j\mid X_0=j)\\[0.2cm]
+&=p_{jj}(n-m).
 \end{aligned}
 \]
 Na primeira igualdade usamos $\{T_j=m\}=\{X_m=j\}\cap H$. Na segunda, que o
@@ -1247,7 +1244,7 @@ futuro após o instante $m$ não depende do passado $H\cap\{X_0=i\}$ uma vez
 conhecido o presente $X_m=j$. Na terceira, a homogeneidade da cadeia, e na última, a definição
 de $p_{jj}$.
 
-Substituindo na soma e lembrando que os termos com $m>n$ são nulos, obtemos
+Substituindo essa igualdade em \eqref{eq:particao-primeira-passagem}, obtemos
 \begin{equation}\label{eq:convolucao-passagem}
 p_{ij}(n)=\sum_{m=1}^{n}f_{ij}(m)\,p_{jj}(n-m),
 \qquad n\geqslant1.
@@ -1292,26 +1289,32 @@ definido e coincide com a soma dupla. É apenas nesse caso que usaremos a
 identidade em $s=1$.
 \end{proof}
 
-A identidade tem uma leitura direta. Para estar em $j$ no instante $n$, a cadeia
+A identidade tem uma interpretação clara. Para estar em $j$ no instante $n$, a cadeia
 passa por $j$ pela primeira vez em algum instante $m\leqslant n$; a partir daí, o
-trecho restante é uma cadeia que parte de $j$ e está em $j$ após $n-m$ passos. A
+trecho restante é uma cadeia que parte de $j$ e retorna a $j$ após $n-m$ passos. A
 probabilidade de cada cenário é o produto $f_{ij}(m)p_{jj}(n-m)$, e a soma em
 $m$ dá \eqref{eq:convolucao-passagem}. O caso $n=0$ é o único em que não há
 primeira passagem: a cadeia já está em $i$, e a contribuição correspondente é
 $\delta_{ij}$.
 
-Para $n=2$, a identidade \eqref{eq:convolucao-passagem} dá
+Para $n=2$, a identidade \eqref{eq:convolucao-passagem} fornece
 \[
-f_{ij}(2)=p_{ij}(2)-p_{ij}(1)\,p_{jj}(1),
+p_{ij}(2)=f_{ij}(1)\,p_{jj}(1)+f_{ij}(2)\,p_{jj}(0).
 \]
-o que mostra concretamente a diferença entre $f$ e $p$: o segundo termo
-desconta as trajetórias que passam por $j$ no instante $1$ e voltam a $j$ no
-instante $2$.
+Como $f_{ij}(1)=p_{ij}(1)$ e $p_{jj}(0)=1$, podemos isolar $f_{ij}(2)$ e obter
+\[
+f_{ij}(2)=p_{ij}(2)-p_{ij}(1)\,p_{jj}(1).
+\]
+Essa relação ilustra concretamente a diferença entre $f_{ij}(2)$ e $p_{ij}(2)$,
+pois o segundo termo desconta as trajetórias que atingem $j$ já no instante $1$
+e permanecem em $j$ no instante $2$.
 
-Resta o instrumento que permite passar de $|s|<1$ para $s=1$. Ele é o mesmo Lema
-de Abel que já apareceu nas notas de aula sobre funções geradoras de
-probabilidade; repetimos o enunciado e a prova para que o texto fique
-autossuficiente.
+Como anunciado anteriormente, o instrumento que permite passar de $|s|<1$ para
+$s=1$ é o Lema de Abel. Esse resultado já foi demonstrado em detalhes nas notas
+de aula
+\href{https://mat.unb.br/~cioletti/ensino/processo-ramificacao.pdf}{\emph{Introdução
+ao Processo de Ramificação}} (Seção~2, Lema~2); aqui apenas recordamos seu
+enunciado para conveniência do leitor e omitimos a demonstração.
 
 \begin{lemma}[Lema de Abel]\label{lem:abel}
 Seja $(a_n)_{n\geqslant0}$ uma sequência de números reais não negativos. Então
@@ -1322,47 +1325,11 @@ Seja $(a_n)_{n\geqslant0}$ uma sequência de números reais não negativos. Ent�
 com ambos os lados em $[0,+\infty]$.
 \end{lemma}
 
-\begin{proof}
-Para $0\leqslant s<1$, seja $A(s)=\sum_{n=0}^{\infty}a_n s^n\in[0,+\infty]$.
-Como $a_n\geqslant0$, a função $A$ é não decrescente em $[0,1)$: se
-$0\leqslant s\leqslant t<1$, então $s^n\leqslant t^n$ e, multiplicando por
-$a_n\geqslant0$ e somando, obtemos $A(s)\leqslant A(t)$. Logo existe
-$L=\lim_{s\uparrow1}A(s)=\sup_{0\leqslant s<1}A(s)$, em $[0,+\infty]$.
-
-Para cada $n$, a soma parcial $\sum_{k=0}^{n}a_k$ é o limite de
-$\sum_{k=0}^{n}a_k s^k$ quando $s\uparrow1$. Além disso,
-$\sum_{k=0}^{n}a_k s^k\leqslant A(s)\leqslant L$ para todo $s\in[0,1)$. Fazendo
-$s\uparrow1$ nessa desigualdade, obtemos $\sum_{k=0}^{n}a_k\leqslant L$ para todo
-$n$ e, passando ao supremo em $n$, $\sum_{n=0}^{\infty}a_n\leqslant L$.
-
-Para a desigualdade oposta, fixe $s\in[0,1)$. Como $s^n\leqslant1$ e
-$a_n\geqslant0$,
-$A(s)=\sum_{n=0}^{\infty}a_n s^n\leqslant\sum_{n=0}^{\infty}a_n$. Isso vale
-para todo $s\in[0,1)$ e, como $L$ é o supremo dos valores $A(s)$, concluímos que
-$L\leqslant\sum_{n=0}^{\infty}a_n$. As duas desigualdades dão a igualdade.
-\end{proof}
-
-A hipótese de que os coeficientes são não negativos não pode ser omitida. Para
-$a_n=(-1)^n$, a série $\sum_n a_n$ diverge, mas
-\[
-\sum_{n=0}^{\infty}(-1)^n s^n=\frac{1}{1+s}
-\longrightarrow\frac{1}{2}
-\qquad (s\uparrow1).
-\]
-O limite existe e não é igual à soma da série. O Lema de Abel não vale, portanto,
-sem a hipótese de não negatividade.
-
-O Lema de Abel é o que permite tomar o limite $s\uparrow1$ sem perder a
-informação de que a série pode divergir. Sem ele, saberíamos apenas que
-$P_{ii}(s)=1/(1-F_{ii}(s))$ para $|s|<1$; o lema garante que o limite quando
-$s\uparrow1$ é exatamente a soma que aparece no critério, inclusive quando essa
-soma é $+\infty$.
-
-A prova do critério combina três ingredientes. A identidade de convolução
-transforma a série de retornos em uma equação funcional para $P_{ii}$ e
-$F_{ii}$. O Lema de Abel permite tomar o limite $s\uparrow1$ nessa equação,
-inclusive quando o limite é infinito. O último passo é algébrico: resolver a
-equação e identificar o valor do limite com a definição de recorrência.
+Com o \Cref{thm:convolucao-geradoras} e o \Cref{lem:abel} em mãos, podemos
+demonstrar o \Cref{thm:criterio-recorrencia}. Basta tomar $j=i$ na identidade de
+convolução, isolar $P_{ii}(s)$ para $|s|<1$ e passar ao limite $s\uparrow1$ pelo
+Lema de Abel, o que preserva a igualdade inclusive quando
+$\sum_{n=0}^{\infty}p_{ii}(n)=\infty$.
 
 \begin{proof}[Prova do \Cref{thm:criterio-recorrencia}]
 Tomando $i=j$ na identidade de convolução, obtemos
@@ -1411,60 +1378,80 @@ coincidência.
 \begin{remark}[Retornos Sucessivos]\label{rem:retornos-sucessivos}
 A definição de recorrência pede que o primeiro retorno ocorra com probabilidade
 um. Mostramos agora que, quando isso acontece, os retornos se repetem
-indefinidamente, e que a probabilidade de $k$ retornos decai como $f_{ii}^k$.
-Para $k\geqslant0$, seja $R_k$ o instante do $k$-ésimo retorno a $i$, com
-$R_0=0$ e
+indefinidamente, e que a probabilidade de ocorrerem pelo menos $k$ retornos é
+$f_{ii}^k$. Defina $R_1:=T_i$ e, indutivamente para $k\geqslant2$, seja $R_k$ o
+instante do $k$-ésimo retorno a $i$, dado por
 \[
 R_k=\min\{n>R_{k-1}:X_n=i\},
 \]
-novamente com $\min\varnothing=+\infty$.
+novamente com $\min\varnothing=+\infty$ (em particular, $R_k=+\infty$ sempre que
+$R_{k-1}=+\infty$).
 
 Afirmamos que
 \begin{equation}\label{eq:retornos-sucessivos}
-\mathbb{P}(R_k<\infty\mid X_0=i)=f_{ii}^k, \qquad k\geqslant0.
+\mathbb{P}(R_k<\infty\mid X_0=i)=f_{ii}^k, \qquad k\geqslant1.
 \end{equation}
-Para $k=0$ a igualdade é imediata, e para $k=1$ ela é a definição de $f_{ii}$.
-Suponha agora $k\geqslant1$ e que a igualdade valha para $k$. Para
-$m\geqslant1$ com $\mathbb{P}(R_k=m\mid X_0=i)>0$, no evento $\{R_k=m\}$ temos
-$X_m=i$, e o evento $\{R_k=m\}$ pode ser escrito como $\{X_m=i\}\cap H$, onde $H$
-é determinado por $X_1,\ldots,X_{m-1}$. Pela propriedade de Markov estendida, o
-futuro após $m$ é uma cópia independente da cadeia a partir de $i$, de modo que
+Provamos \eqref{eq:retornos-sucessivos} por indução em $k$. Para $k=1$, temos
+$R_1=T_i$, e a igualdade é a definição de $f_{ii}$. Suponha agora que ela valha
+para um certo $k\geqslant1$. Como $\{R_{k+1}<\infty\}\subseteq\{R_k<\infty\}$,
+a lei da probabilidade total dá
+\[
+\mathbb{P}(R_{k+1}<\infty\mid X_0=i)
+=\sum_{m=1}^{\infty}\mathbb{P}(R_{k+1}<\infty\mid R_k=m,X_0=i)\,\mathbb{P}(R_k=m\mid X_0=i),
+\]
+omitindo os termos com $\mathbb{P}(R_k=m\mid X_0=i)=0$. 
+
+Por outro lado, para cada $m\geqslant1$
+com $\mathbb{P}(R_k=m\mid X_0=i)>0$, podemos escrever
+$\{R_k=m\}=\{X_m=i\}\cap H$, onde $H$ é o evento de que a cadeia visita $i$
+exatamente $k-1$ vezes entre os instantes $1$ e $m-1$, sendo portanto
+determinado por $X_1,\ldots,X_{m-1}$. Além disso, no evento $\{R_k=m\}$, a
+condição $R_{k+1}<\infty$ equivale à existência de $n>m$ tal que $X_n=i$. Pela
+propriedade de Markov estendida e pela homogeneidade,
 \[
 \mathbb{P}(R_{k+1}<\infty\mid R_k=m,X_0=i)
 =\mathbb{P}(T_i<\infty\mid X_0=i)=f_{ii}.
 \]
-Somando em $m$,
-\[
+Substituindo na soma acima, e usando a hipótese de indução obtemos
+\begin{align*}
 \mathbb{P}(R_{k+1}<\infty\mid X_0=i)
-=\sum_{m=1}^{\infty}\mathbb{P}(R_k=m\mid X_0=i)\,f_{ii}
-=f_{ii}\,\mathbb{P}(R_k<\infty\mid X_0=i)
+&=\sum_{m=1}^{\infty}f_{ii}\,\mathbb{P}(R_k=m\mid X_0=i)
+\\[0.2cm]
+&=f_{ii}\,\mathbb{P}(R_k<\infty\mid X_0=i)
 =f_{ii}^{k+1},
-\]
-o que prova \eqref{eq:retornos-sucessivos}.
+\end{align*}
+o que conclui a prova de \eqref{eq:retornos-sucessivos}.
 
-Se $f_{ii}<1$, então $\mathbb{P}(R_k<\infty\mid X_0=i)=f_{ii}^k\to0$. Como $N_i$
-conta o instante $0$, o evento $\{N_i-1\geqslant k\}$ é exatamente
-$\{R_k<\infty\}$ e, pela fórmula da cauda para variáveis não negativas com
-valores inteiros,
+Como $N_i$ conta o instante inicial, no evento $\{X_0=i\}$ temos
+$\{N_i-1\geqslant k\}=\{R_k<\infty\}$ para todo $k\geqslant1$. Os eventos
+$\{R_k<\infty\}$ formam uma sequência decrescente cuja interseção é
+$\{N_i=\infty\}$. Pela continuidade da probabilidade e por
+\eqref{eq:retornos-sucessivos},
 \[
-\mathbb{P}(N_i-1\geqslant k\mid X_0=i)=f_{ii}^k,
-\qquad
-\mathbb{E}[N_i-1\mid X_0=i]
-=\sum_{k=1}^{\infty}f_{ii}^k
-=\frac{f_{ii}}{1-f_{ii}}.
-\]
-Assim, $N_i$ tem distribuição geométrica de parâmetro $1-f_{ii}$, deslocada
-pelo instante inicial, e $\mathbb{E}[N_i\mid X_0=i]=1/(1-f_{ii})$, em acordo com a
-fórmula obtida na prova do critério.
-
-Se $f_{ii}=1$, então $\mathbb{P}(R_k<\infty\mid X_0=i)=1$ para todo $k$. Os eventos
-$\{R_k<\infty\}$ são decrescentes em $k$, e a continuidade da probabilidade dá
-\[
-\mathbb{P}(R_k<\infty \text{ para todo } k\mid X_0=i)
-=\lim_{k\to\infty}\mathbb{P}(R_k<\infty\mid X_0=i)=1.
+\mathbb{P}(N_i=\infty\mid X_0=i)
+=\lim_{k\to\infty}\mathbb{P}(R_k<\infty\mid X_0=i)
+=\lim_{k\to\infty}f_{ii}^k
+=\begin{cases}
+1, & \text{se } f_{ii}=1,\\
+0, & \text{se } f_{ii}<1.
+\end{cases}
 \]
 Portanto, um estado recorrente é visitado infinitas vezes quase certamente, e um
 estado transiente é visitado apenas finitas vezes quase certamente.
+
+No caso transiente ($f_{ii}<1$), a identidade
+$\mathbb{P}(N_i-1\geqslant k\mid X_0=i)=f_{ii}^k$ ($k\geqslant1$) mostra que,
+dado $X_0=i$, a variável $N_i$ segue distribuição geométrica em $\{1,2,\ldots\}$
+de parâmetro $1-f_{ii}$. Além disso, pela fórmula da cauda para variáveis não
+negativas com valores inteiros,
+\[
+\mathbb{E}[N_i-1\mid X_0=i]
+=\sum_{k=1}^{\infty}\mathbb{P}(N_i-1\geqslant k\mid X_0=i)
+=\sum_{k=1}^{\infty}f_{ii}^k
+=\frac{f_{ii}}{1-f_{ii}},
+\]
+donde $\mathbb{E}[N_i\mid X_0=i]=1/(1-f_{ii})$, em acordo com a fórmula obtida
+na prova do critério.
 \end{remark}
 
 A \Cref{tab:recorrencia-transiencia} resume as descrições equivalentes obtidas
@@ -1476,13 +1463,13 @@ até aqui.
 $i$. Em todas as linhas, $N_i$ conta as visitas a $i$ incluindo o instante
 inicial.}
 \label{tab:recorrencia-transiencia}
-\begin{tabular}{lll}
+\begin{tabular}{l!{\hspace{2cm}}l!{\hspace{2cm}}l}
 \toprule
 Quantidade & Recorrente & Transiente \\
-\midrule
-$f_{ii}$ & $1$ & $<1$ \\[0.08cm]
-$\sum_{n\geqslant0}p_{ii}(n)$ & $+\infty$ & $<+\infty$ \\[0.08cm]
-$\mathbb{E}[N_i\mid X_0=i]$ & $+\infty$ & $1/(1-f_{ii})$ \\[0.08cm]
+\midrule\\[-0.4cm]
+$f_{ii}$ & $1$ & $<1$ \\[0.58cm]
+$\displaystyle\sum_{n\geqslant0}p_{ii}(n)$ & $+\infty$ & $<+\infty$ \\[0.8cm]
+$\mathbb{E}[N_i\mid X_0=i]$ & $+\infty$ & $\displaystyle\frac{1}{1-f_{ii}}$ \\[0.8cm]
 $N_i$ & $+\infty$ quase certamente & finito quase certamente \\
 \bottomrule
 \end{tabular}
@@ -1490,11 +1477,13 @@ $N_i$ & $+\infty$ quase certamente & finito quase certamente \\
 
 \subsection{A Propriedade de Classe}
 
-A definição de recorrência é local, mas a relação de comunicação deve
-transportá-la. Se $i$ e $j$ se comunicam, a cadeia pode ir de $i$ a $j$ e voltar;
-essa ida e volta permite comparar as somas de probabilidades de retorno nos dois
-estados. O resultado a seguir formaliza essa ideia e é o que justifica falar de
-classes recorrentes e de classes transientes.
+Embora a recorrência seja definida para cada estado individualmente, veremos que
+esta propriedade é compartilhada por todos os estados de uma mesma classe de comunicação.
+Intuitivamente, se a cadeia pode ir de $i$ a $j$ e voltar com probabilidade
+positiva, as séries de probabilidades de retorno desses dois estados têm o mesmo
+comportamento. O próximo teorema formaliza essa propriedade, permitindo
+classificar não apenas estados, mas classes inteiras como recorrentes ou
+transientes.
 
 \begin{theorem}[Propriedade de Classe]\label{thm:propriedade-classe}
 Seja $C$ uma classe de comunicação.
@@ -1517,22 +1506,18 @@ Como $i\leftrightarrow j$, existem $m,n\geqslant1$ tais que
 \[
 \alpha:=p_{ij}(m)\,p_{ji}(n)>0.
 \]
-Pelas equações de Chapman--Kolmogorov, estudadas nas notas de aula sobre cadeias
-de Markov, para todo $r\geqslant0$,
+Aplicando duas vezes as equações de Chapman--Kolmogorov (estudadas nas notas de
+aula sobre cadeias de Markov) e retendo apenas a parcela correspondente a
+$k=\ell=j$, obtemos, para todo $r\geqslant0$,
 \[
-\begin{aligned}
 p_{ii}(m+r+n)
-&=\sum_{k\in S}p_{ik}(m)\,p_{ki}(r+n)\\
-&\geqslant p_{ij}(m)\,p_{ji}(r+n)
+=\sum_{k\in S}\sum_{\ell\in S}p_{ik}(m)\,p_{k\ell}(r)\,p_{\ell i}(n)
 \geqslant p_{ij}(m)\,p_{jj}(r)\,p_{ji}(n)
 =\alpha\,p_{jj}(r).
-\end{aligned}
 \]
-A desigualdade usa apenas uma das trajetórias possíveis de $i$ a $i$ em $m+r+n$
-passos: ir de $i$ a $j$ em $m$ passos, permanecer em $j$ durante $r$ passos e
-voltar a $i$ em $n$ passos. As equações de Chapman--Kolmogorov somam as
-probabilidades de todas as trajetórias, e a trajetória descrita é uma delas; como
-os termos são não negativos, a soma é pelo menos essa parcela.
+Probabilisticamente, essa cota consiste em restringir-se às trajetórias que
+partem de $i$, passam por $j$ no instante $m$, voltam a estar em $j$ no
+instante $m+r$ e chegam a $i$ no instante $m+r+n$.
 
 Somando em $r\geqslant0$, obtemos
 \[
