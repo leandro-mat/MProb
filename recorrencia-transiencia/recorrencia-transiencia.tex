@@ -1506,8 +1506,8 @@ Como $i\leftrightarrow j$, existem $m,n\geqslant1$ tais que
 \[
 \alpha:=p_{ij}(m)\,p_{ji}(n)>0.
 \]
-Aplicando duas vezes as equações de Chapman--Kolmogorov (estudadas nas notas de
-aula sobre cadeias de Markov) e retendo apenas a parcela correspondente a
+Aplicando duas vezes as equações de Chapman--Kolmogorov e 
+retendo apenas a parcela correspondente a
 $k=\ell=j$, obtemos, para todo $r\geqslant0$,
 \[
 p_{ii}(m+r+n)
@@ -1524,24 +1524,36 @@ Somando em $r\geqslant0$, obtemos
 \sum_{r=0}^{\infty}p_{ii}(m+r+n)
 \geqslant\alpha\sum_{r=0}^{\infty}p_{jj}(r).
 \]
-O membro esquerdo é uma cauda da série $\sum_t p_{ii}(t)$. Logo, se a série em
-$j$ diverge, a série em $i$ também diverge. Trocando os papéis de $i$ e $j$,
-obtemos a recíproca, e as duas séries têm o mesmo caráter. Isso prova (a).
+O membro esquerdo é uma cauda da série $\sum_{t=0}^{\infty}p_{ii}(t)$ e
+$\alpha>0$. Logo, se $\sum_{r=0}^{\infty}p_{jj}(r)=+\infty$, então
+$\sum_{t=0}^{\infty}p_{ii}(t)=+\infty$. Pelo \Cref{thm:criterio-recorrencia}, se
+$j$ é recorrente, então $i$ também é recorrente. Trocando os papéis de $i$ e
+$j$, concluímos que $i$ e $j$ são ambos recorrentes ou ambos transientes, o que
+prova (a).
 
-Para o item (b), suponha que $C$ contenha um estado recorrente $i$ e que $C$ não
-seja fechada. Pela \Cref{prop:fechado-transicoes}, existem $j\in C$ e $k\notin C$
-com $p_{jk}>0$. Como $C$ é uma classe de comunicação, o item (a) garante que
-$j$ é recorrente. Vamos mostrar que isso é impossível.
-
-De fato, como $k\notin C$ e $C$ é uma classe, $k$ não acessa $j$. Se $k\to j$,
-então $k\to j\to i$ e $i\to j\to k$, donde $k\leftrightarrow i$ e $k\in C$, uma
-contradição. Consequentemente, no evento $\{X_1=k\}$ a cadeia nunca mais visita
-$j$. Assim,
+Para o item (b), suponha por contradição que $C$ contenha um estado recorrente
+$i$ e não seja fechada. Pela \Cref{prop:fechado-transicoes}, existem $j\in C$ e
+$k\notin C$ tais que $p_{jk}>0$. Pelo item (a), o estado $j$ também é
+recorrente. Por outro lado, como $p_{jk}>0$, temos $j\to k$; se também valesse
+$k\to j$, teríamos $k\leftrightarrow j$ e logo $k\in C$, o que é impossível.
+Portanto, $k$ não acessa $j$, isto é, $p_{kj}(n)=0$ para todo $n\geqslant1$.
+Pela propriedade de Markov estendida e pela homogeneidade,
+$\mathbb{P}(X_n=j\mid X_1=k,X_0=j)=p_{kj}(n-1)=0$ para todo $n\geqslant2$. Já que
+$k\neq j$, e a identidade anterior é válida para todo $n\geqslant 2$, podemos concluir que $\mathbb{P}(T_j=+\infty\mid X_1=k,X_0=j)=1$. Assim,
+\begin{align*}
+\mathbb{P}(T_j=+\infty\mid X_0=j)
+&\geqslant\mathbb{P}(T_j=+\infty,X_1=k\mid X_0=j)\\
+&=\mathbb{P}(T_j=+\infty\mid X_1=k,X_0=j)\,p_{jk}
+=p_{jk}>0.
+\end{align*}
+Como $\{T_j<\infty\}$ e $\{T_j=+\infty\}$ são eventos complementares, segue que
 \[
-\mathbb{P}(T_j=+\infty\mid X_0=j)\geqslant\mathbb{P}(X_1=k\mid X_0=j)=p_{jk}>0,
+f_{jj}
+=\mathbb{P}(T_j<\infty\mid X_0=j)
+=1-\mathbb{P}(T_j=+\infty\mid X_0=j)
+\leqslant1-p_{jk}<1,
 \]
-o que diz que $j$ é transiente, em contradição com a recorrência de $j$.
-Portanto, $C$ é fechada.
+contradizendo a recorrência de $j$. Logo, $C$ é fechada.
 \end{proof}
 
 O item (b) explica por que uma classe recorrente não pode ter saídas. Se houvesse
@@ -1553,12 +1565,12 @@ um representante.
 
 \subsection{Espaço de Estados Finito}
 
-Passamos agora ao caso em que $S$ é finito. A intuição é que, sem espaço para
-escapar, a probabilidade não pode se dispersar indefinidamente: em cada instante,
-a massa total $1$ se distribui entre finitos estados e, se todos fossem
-transientes, cada estado receberia uma massa que tende a zero, o que é
-incompatível com a soma $1$. Para transformar essa ideia em prova, precisamos
-primeiro do decaimento das probabilidades de transição para um estado transiente.
+Passamos agora ao caso em que o espaço de estados $S$ é finito. Como a cadeia
+dispõe apenas de um número finito de estados, ela não pode escapar para o
+infinito, de modo que ao menos um estado deve ser recorrente. Para demonstrar
+esse fato, estabelecemos primeiro um resultado auxiliar, válido para qualquer
+espaço de estados enumerável, que garante que as probabilidades de transição
+para um estado transiente convergem para zero.
 
 \begin{proposition}[Decaimento das Probabilidades de Transição]%
 \label{prop:transiente-decaimento}
@@ -1567,15 +1579,20 @@ $n\to\infty$.
 \end{proposition}
 
 \begin{proof}
-Seja $j$ transiente. Pelo \Cref{thm:criterio-recorrencia},
-$\sum_n p_{jj}(n)<\infty$. Como $P_{jj}(1)<\infty$, a versão em $s=1$ da
-identidade de convolução do \Cref{thm:convolucao-geradoras} está bem definida e
-fornece
+Seja $j$ transiente. Pelo \Cref{thm:criterio-recorrencia}, temos
+$\sum_{n=0}^{\infty}p_{jj}(n)<\infty$. Pelo \Cref{thm:convolucao-geradoras},
 \[
-P_{ij}(1)=\delta_{ij}+f_{ij}\,P_{jj}(1)\leqslant1+P_{jj}(1)<\infty.
+P_{ij}(s)=\delta_{ij}+F_{ij}(s)\,P_{jj}(s), \qquad s\in(-1,1).
 \]
-Logo $\sum_n p_{ij}(n)<\infty$, e o termo geral de uma série convergente tende a
-zero: $p_{ij}(n)\to0$ quando $n\to\infty$.
+Fazendo $s\uparrow1$ e aplicando o Lema de Abel (\Cref{lem:abel}) a cada uma das
+séries envolvidas (cujos limites do lado direito são ambos finitos), obtemos
+\[
+\sum_{n=0}^{\infty}p_{ij}(n)
+=\delta_{ij}+f_{ij}\sum_{n=0}^{\infty}p_{jj}(n)
+\leqslant1+\sum_{n=0}^{\infty}p_{jj}(n)<\infty.
+\]
+Como o termo geral de uma série convergente tende a zero, segue que
+$p_{ij}(n)\to0$ quando $n\to\infty$.
 \end{proof}
 
 A proposição não se converte em uma caracterização: o decaimento
@@ -1625,13 +1642,16 @@ parcelas e podemos passar ao limite:
 \]
 o que contradiz a igualdade $1$. Logo existe pelo menos um estado recorrente.
 
-Para o item (b), se a cadeia é irredutível, então $S$ é uma única classe de
-comunicação. Pelo item (a), algum estado é recorrente; pelo
-\Cref{thm:propriedade-classe}, todos os estados da classe são recorrentes. A
-irredutibilidade é usada aqui para garantir que a classe é todo o espaço; sem
-ela, uma cadeia finita pode ter estados transientes, como o exemplo a seguir
-mostra.
+Para o item (b), suponha que a cadeia seja irredutível, isto é, que $S$ forme
+uma única classe de comunicação. Pelo item (a), existe ao menos um estado
+recorrente em $S$; aplicando o item (a) do \Cref{thm:propriedade-classe},
+concluímos que todos os estados de $S$ são recorrentes.
 \end{proof}
+
+Sem a hipótese de irredutibilidade, uma cadeia finita pode perfeitamente possuir
+estados transientes, como veremos no \Cref{ex:dois-estados-recorrencia}. O
+corolário a seguir caracteriza exatamente quais classes são recorrentes no caso
+finito.
 
 \begin{corollary}[Classes Fechadas em Espaço Finito]%
 \label{cor:classe-fechada-recorrente}
@@ -1730,30 +1750,30 @@ duas matrizes.
     x=1cm, y=1cm,
     >=Stealth,
     font=\small,
-    estado/.style={circle, draw=black!60, line width=0.7pt, fill=white,
-      minimum size=0.78cm, inner sep=0pt, font=\small, text=text},
-    seta/.style={->, black!62, line width=0.65pt,
-      shorten >=2.2pt, shorten <=2.2pt},
-    rotulo/.style={font=\scriptsize, text=muted, fill=white, inner sep=1.2pt},
+    estado/.style={circle, draw=teal, line width=0.9pt, fill=teal!10,
+      minimum size=0.95cm, inner sep=0pt, font=\small, text=text},
+    seta/.style={->, black!60, line width=0.55pt,
+      shorten >=2.5pt, shorten <=2.5pt},
+    peso/.style={font=\small, text=text, inner sep=2pt, fill=white},
   ]
     % Painel esquerdo: estado 1 transiente, estado 2 absorvente.
     \node[estado] (1) at (0,0) {$1$};
-    \node[estado] (2) at (2.30,0) {$2$};
-    \draw[seta] (1) to[loop above, looseness=8]
-      node[rotulo, above] {$\tfrac12$} (1);
-    \draw[seta] (1) -- node[rotulo, above] {$\tfrac12$} (2);
-    \draw[seta] (2) to[loop above, looseness=8]
-      node[rotulo, above] {$1$} (2);
-    \node[font=\footnotesize, text=text] at (1.15,-1.35)
+    \node[estado] (2) at (2.8,0) {$2$};
+    \draw[seta] (1) .. controls (-1.65,0.85) and (-1.65,-0.85) .. (1);
+    \node[peso, anchor=east] at (-1.50,0) {$\tfrac12$};
+    \draw[seta] (1) -- node[peso, above=2pt] {$\tfrac12$} (2);
+    \draw[seta] (2) .. controls (4.45,0.85) and (4.45,-0.85) .. (2);
+    \node[peso, anchor=west] at (4.30,0) {$1$};
+    \node[font=\footnotesize, text=text] at (1.4,-1.45)
       {$P=\begin{pmatrix}\tfrac12 & \tfrac12\\ 0 & 1\end{pmatrix}$};
 
     % Painel direito: cadeia irredutível e recorrente.
-    \begin{scope}[xshift=7.0cm]
+    \begin{scope}[xshift=7.4cm]
       \node[estado] (3) at (0,0) {$1$};
-      \node[estado] (4) at (2.30,0) {$2$};
-      \draw[seta] (3) to[bend left=18] node[rotulo, above] {$1$} (4);
-      \draw[seta] (4) to[bend left=18] node[rotulo, below] {$1$} (3);
-      \node[font=\footnotesize, text=text] at (1.15,-1.35)
+      \node[estado] (4) at (2.8,0) {$2$};
+      \draw[seta] (3) to[bend left=22] node[peso, above=2pt] {$1$} (4);
+      \draw[seta] (4) to[bend left=22] node[peso, below=2pt] {$1$} (3);
+      \node[font=\footnotesize, text=text] at (1.4,-1.45)
         {$P=\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$};
     \end{scope}
   \end{tikzpicture}
@@ -1773,8 +1793,9 @@ próxima seção aplica essas ferramentas ao passeio aleatório simétrico em
 $\mathbb{Z}^d$, onde o problema se torna estimar $p_{00}(2n)$.
 
 \begin{exercise}\label{exercise:absorvente}
-Uma cadeia de Markov $\mathbf{X}$ tem um estado absorvente $s$ que todos
-os outros estados acessam. Mostre que todos os estados exceto $s$ são transientes.
+Seja $\mathbf{X}$ uma cadeia de Markov em um espaço de estados $S$ com um estado
+absorvente $s\in S$ tal que $i\to s$ para todo $i\in S\setminus\{s\}$. Mostre
+que todo estado $i\in S\setminus\{s\}$ é transiente.
 \end{exercise}
 
 \begin{exercise}\label{exercise:visitas-recorrente}
@@ -1794,17 +1815,71 @@ Nas notas de aula sobre passeios aleatórios, o passeio simples foi estudado
 diretamente na reta, com o auxílio da contagem de trajetórias e de funções
 geradoras. Agora dispomos do formalismo de cadeias de Markov e dos critérios de
 recorrência e transiência da seção anterior, o que permite formular a mesma
-questão em dimensões maiores. A pergunta que organiza esta seção é simples de
-enunciar: para quais valores de $d$ o passeio aleatório simétrico em
+questão em dimensões maiores. A pergunta mais importante desta seção é simples de
+enunciar: para quais valores de $d$ (dimensão) o passeio aleatório simétrico em
 $\mathbb{Z}^d$ retorna à origem com probabilidade $1$? Veremos que a resposta
 separa $d=1$ e $d=2$ de $d\geqslant3$.
 
-Um passo a mais em cada direção aumenta o número de trajetórias que podem
-retornar à origem, mas diminui a probabilidade de cada trajetória individual.
-O conteúdo quantitativo da seção é o balanço entre esses dois efeitos. A
-resposta não é monótona de forma óbvia: em uma e duas dimensões o retorno é
-quase certo, mas em três ou mais dimensões ele deixa de ser quase certo, embora
-ainda possa ocorrer.
+À medida que a dimensão $d$ cresce, aumentam simultaneamente o número de
+trajetórias que retornam à origem e o número $2d$ de direções disponíveis a cada
+passo, o que reduz drasticamente o peso de cada trajetória individual. O cerne
+da análise desta seção é medir o resultado dessa competição por meio do
+comportamento assintótico de $p_{00}(2n)$. Como veremos, a mudança de regime não
+ocorre na passagem da reta para o plano, mas somente em dimensão três: em $d=1$
+e $d=2$ o passeio é recorrente, enquanto para $d\geqslant3$ ele se torna
+transiente, mantendo ainda assim probabilidade positiva de retorno.
+
+\begin{figure}[H]
+\centering
+% reticulado unidimensional
+\begin{tikzpicture}[scale=0.9,baseline=(current bounding box.center)]
+  \draw[black!55, line width=0.6pt] (-2.3,0) -- (2.3,0);
+  \foreach \x in {-2,-1,0,1,2} {
+    \fill[teal] (\x,0) circle (2.2pt);
+  }
+  \node[above=12pt, font=\bfseries, text=text] at (0,0) {$\mathbb{Z}$};
+\end{tikzpicture}
+\qquad \qquad
+% reticulado bidimensional
+\begin{tikzpicture}[scale=0.72,baseline=(current bounding box.center)]
+  \foreach \x in {-2,-1,0,1,2} {
+    \draw[black!55, line width=0.55pt] (\x,-2.2) -- (\x,2.2);
+  }
+  \foreach \y in {-2,-1,0,1,2} {
+    \draw[black!55, line width=0.55pt] (-2.2,\y) -- (2.2,\y);
+  }
+  \foreach \x in {-2,-1,0,1,2} {
+    \foreach \y in {-2,-1,0,1,2} {
+      \fill[teal] (\x,\y) circle (2pt);
+    }
+  }
+  \node[above=12pt, font=\bfseries, text=text] at (0,2.4) {$\mathbb{Z}^2$};
+\end{tikzpicture}
+\qquad \qquad
+% reticulado tridimensional
+\begin{tikzpicture}[scale=0.9,baseline=(current bounding box.center),
+    x={(-0.34cm,-0.22cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+  % linhas na direcao x
+  \foreach \y in {-1,0,1} \foreach \z in {-1,0,1}
+    \draw[black!55, line width=0.5pt] (-1.3,\y,\z) -- (1.3,\y,\z);
+  % linhas na direcao y
+  \foreach \x in {-1,0,1} \foreach \z in {-1,0,1}
+    \draw[black!55, line width=0.5pt] (\x,-1.3,\z) -- (\x,1.3,\z);
+  % linhas na direcao z
+  \foreach \x in {-1,0,1} \foreach \y in {-1,0,1}
+    \draw[black!55, line width=0.5pt] (\x,\y,-1.3) -- (\x,\y,1.3);
+  \foreach \x in {-1,0,1} {
+    \foreach \y in {-1,0,1} {
+      \foreach \z in {-1,0,1} {
+        \fill[teal] (\x,\y,\z) circle (1.8pt);
+      }
+    }
+  }
+  \node[above=14pt, font=\bfseries, text=text] at (0,0,1.6) {$\mathbb{Z}^3$};
+\end{tikzpicture}
+\caption{Os reticulados inteiros unidimensional, bidimensional e tridimensional. Cada ponto representa um vetor de coordenadas inteiras; no caso $d=1$ vemos a reta discreta, em $d=2$ uma grade infinita e em $d=3$ uma rede cristalina infinita.}
+\label{fig:reticulados}
+\end{figure}
 
 \subsection{O Reticulado e o Passeio Simétrico}\label{subsec:reticulado}
 
@@ -1827,52 +1902,9 @@ são ditos adjacentes, ou vizinhos.
 Cada vértice tem exatamente $2d$ vizinhos, a saber, os pontos $x\pm e_i$ com
 $i=1,\ldots,d$. O grafo é conexo: dados $x,y\in\mathbb{Z}^d$, podemos ir de
 $x$ a $y$ alterando uma coordenada de cada vez, e cada alteração unitária
-percorre uma aresta. Para $d=1$ recuperamos a reta $\mathbb{Z}$; para $d=2$,
-o reticulado quadrado. A \Cref{fig:reticulados} representa essas duas
-situações e deixa visível o que significa ser vizinho.
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[
-    x=1cm, y=1cm,
-    >=Stealth,
-    font=\small,
-    vertice/.style={circle, fill=teal, inner sep=0pt, minimum size=3.6pt},
-    aresta/.style={black!55, line width=0.6pt},
-  ]
-    % Painel esquerdo: a reta Z
-    \begin{scope}
-      \draw[aresta] (-2.7,0) -- (2.7,0);
-      \foreach \x in {-2,-1,0,1,2} {
-        \node[vertice] at (\x,0) {};
-      }
-      \node[font=\small, text=muted] at (-3.05,0) {$\cdots$};
-      \node[font=\small, text=muted] at (3.05,0) {$\cdots$};
-      \node[below=8pt, font=\small, text=text] at (0,0) {$\mathbb{Z}$};
-    \end{scope}
-
-    % Painel direito: o reticulado Z^2
-    \begin{scope}[xshift=5.40cm, yshift=-1.55cm]
-      \foreach \x in {0,...,3} {
-        \draw[aresta] (\x,0) -- (\x,3);
-      }
-      \foreach \y in {0,...,3} {
-        \draw[aresta] (0,\y) -- (3,\y);
-      }
-      \foreach \x in {0,...,3} {
-        \foreach \y in {0,...,3} {
-          \node[vertice] at (\x,\y) {};
-        }
-      }
-      \node[below=8pt, font=\small, text=text] at (1.5,0) {$\mathbb{Z}^2$};
-    \end{scope}
-  \end{tikzpicture}
-  \caption{Os reticulados $\mathbb{Z}$ e $\mathbb{Z}^2$. Os pontos são os
-  vértices e os segmentos ligam vértices vizinhos, isto é, pontos que distam
-  uma unidade na métrica euclidiana. Cada vértice de $\mathbb{Z}^d$ tem
-  exatamente $2d$ vizinhos.}
-  \label{fig:reticulados}
-\end{figure}
+percorre uma aresta. Para $d=1$ recuperamos a reta $\mathbb{Z}$, para $d=2$ o
+reticulado quadrado e para $d=3$ a rede cúbica, como ilustrado na
+\Cref{fig:reticulados}, que deixa visível o que significa ser vizinho.
 
 A construção não depende de uma origem privilegiada: a relação de vizinhança
 é invariante por translações, e a matriz de transição satisfará
@@ -1962,7 +1994,8 @@ probabilidade resultante.
 
 \subsection{Os Casos Unidimensional e Bidimensional}\label{subsec:polya-1-2}
 
-Comecemos por $d=1$, com $X_0=0$. Este é o passeio simples na reta, cujo
+Vamos começar pelo cado uni-dimensional $d=1$, com $X_0=0$. 
+Este é o passeio simples na reta, cujo
 passo é $+1$ ou $-1$ com probabilidade $1/2$ cada. O cálculo já apareceu nas
 notas de aula sobre passeios aleatórios; vamos repeti-lo para que a comparação
 com as dimensões seguintes fique explícita.
@@ -2009,7 +2042,10 @@ mecanismo que sustenta a recorrência em uma dimensão, e a questão nos casos
 seguintes será justamente saber se ele sobrevive ao aumento do número de
 direções.
 
-Passemos a $d=2$. Agora há quatro vizinhos, de modo que cada trajetória de
+
+\bigskip
+Vamos analisar agora o caso bi-dimensional $d=2$. Agora há quatro vizinhos, 
+de modo que cada trajetória de
 $2n$ passos tem probabilidade $4^{-2n}$. Para terminar na origem, o número de
 passos para a direita deve ser igual ao número de passos para a esquerda, e o
 mesmo deve ocorrer com os passos para cima e para baixo.
@@ -2250,9 +2286,9 @@ A \Cref{tab:expoentes} resume os casos considerados.
 \toprule
 Dimensão & Probabilidade de retorno em $2n$ passos & Série & Comportamento \\
 \midrule
-$d=1$ & $4^{-n}\binom{2n}{n}\sim\dfrac{1}{\sqrt{\pi n}}$ & diverge & recorrente \\
-$d=2$ & $4^{-2n}\binom{2n}{n}^{2}\sim\dfrac{1}{\pi n}$ & diverge & recorrente \\
-$d=3$ & $\leqslant Cn^{-3/2}$ & converge & transiente \\
+$d=1$ & $4^{-n}\binom{2n}{n}\sim\dfrac{1}{\sqrt{\pi n}}$ & diverge & recorrente \\[0.4cm]
+$d=2$ & $4^{-2n}\binom{2n}{n}^{2}\sim\dfrac{1}{\pi n}$ & diverge & recorrente \\[0.4cm]
+$d=3$ & $\leqslant Cn^{-3/2}$ & converge & transiente \\[0.4cm]
 $d\geqslant3$ & $\leqslant C_d\,n^{-d/2}$ & converge & transiente \\
 \bottomrule
 \end{tabular}
@@ -2274,22 +2310,26 @@ tem, portanto, distribuição geométrica em $\{0,1,2,\ldots\}$.
 
 \subsection{Coordenadas Rotacionadas}\label{subsec:rotacionadas}
 
-O cálculo bidimensional produziu o quadrado da probabilidade unidimensional.
-Vamos agora entender a razão dessa estrutura, o que também mostrará por que o
-argumento não se transporta para dimensões maiores.
+Na subseção anterior, o cálculo em $\mathbb{Z}^2$ revelou que a probabilidade de
+retorno em $2n$ passos é exatamente o quadrado da probabilidade unidimensional.
+Veremos agora a razão probabilística dessa coincidência: após uma rotação de
+$45^\circ$ nos eixos, o passeio aleatório simétrico no plano se decompõe em dois
+passeios simétricos unidimensionais independentes. Essa leitura também deixa
+claro por que o mesmo artifício não se estende a dimensões maiores.
 
-Para aliviar a notação nesta subseção, escrevemos $X_n=(A_n,B_n)$ para a
-posição do passeio no instante $n$ e definimos $Y_n=(U_n,V_n)$ por
+Para simplificar a notação nesta subseção, escrevemos $X_n=(A_n,B_n)$ para a
+posição do passeio no instante $n$ e definimos o processo transformado
+$Y_n=(U_n,V_n)$ por
 \[
 U_n=A_n-B_n,
 \qquad
 V_n=A_n+B_n.
 \]
-A transformação $(A,B)\mapsto(A-B,A+B)$ é linear e invertível, com
-determinante $2$. Ela gira os eixos em $45$ graus e dilata as distâncias pelo
-fator $\sqrt{2}$. A \Cref{fig:coordenadas-rotacionadas} mostra os eixos
-originais e os novos eixos, com as projeções ortogonais de $(A_n,B_n)$; os
-comprimentos assinados dessas projeções são $U_n/\sqrt{2}$ e $V_n/\sqrt{2}$.
+A aplicação linear $(A,B)\mapsto(A-B,A+B)$ é invertível, tem determinante $2$,
+gira os eixos coordenados em $45^\circ$ e dilata as distâncias pelo fator
+$\sqrt{2}$. A \Cref{fig:coordenadas-rotacionadas} ilustra essa mudança de
+coordenadas: as projeções ortogonais de $(A_n,B_n)$ sobre os eixos girados têm
+comprimentos com sinal $U_n/\sqrt{2}$ e $V_n/\sqrt{2}$.
 
 \begin{figure}[htbp]
   \centering
@@ -2341,15 +2381,18 @@ comprimentos assinados dessas projeções são $U_n/\sqrt{2}$ e $V_n/\sqrt{2}$.
   \caption{As coordenadas rotacionadas do passeio bidimensional. O ponto
   $(A_n,B_n)$ tem coordenadas usuais $A_n$ e $B_n$ nos eixos horizontal e
   vertical. As projeções ortogonais sobre as direções giradas têm comprimentos
-  assinados $U_n/\sqrt{2}$ e $V_n/\sqrt{2}$. As coordenadas correspondentes
-  nos eixos girados são $U_n=A_n-B_n$ e $V_n=A_n+B_n$.}
+  com sinal $U_n/\sqrt{2}$ e $V_n/\sqrt{2}$, correspondendo às novas coordenadas
+  $U_n=A_n-B_n$ e $V_n=A_n+B_n$.}
   \label{fig:coordenadas-rotacionadas}
 \end{figure}
 
-A observação central é que $(U_n)$ e $(V_n)$ são passeios aleatórios simétricos
-unidimensionais independentes. Como cada passo de $X$ é um dos quatro vetores
-$(1,0)$, $(-1,0)$, $(0,1)$ e $(0,-1)$, cada um com probabilidade $1/4$, os
-incrementos de $Y$ estão registrados na \Cref{tab:incrementos}.
+O fato decisivo é que $(U_n)_{n\geqslant0}$ e $(V_n)_{n\geqslant0}$ são dois
+passeios aleatórios simétricos unidimensionais independentes. Para verificar
+isso, escreva os incrementos no $j$-ésimo passo como
+$\Delta X_j=X_j-X_{j-1}$ e $\Delta Y_j=(\Delta U_j,\Delta V_j)=Y_j-Y_{j-1}$.
+Os quatro passos possíveis de $X$, cada um com probabilidade $1/4$,
+correspondem biunivocamente aos quatro pares de incrementos de $Y$, conforme
+resumido na \Cref{tab:incrementos}.
 
 \begin{table}[htbp]
 \centering
@@ -2357,7 +2400,7 @@ incrementos de $Y$ estão registrados na \Cref{tab:incrementos}.
 \toprule
 Passo de $X$ & $(1,0)$ & $(-1,0)$ & $(0,1)$ & $(0,-1)$ \\
 \midrule
-Incremento de $Y$ & $(1,1)$ & $(-1,-1)$ & $(-1,1)$ & $(1,-1)$ \\
+Incremento de $Y$ & $(1,1)$ & $(-1,-1)$ & $(-1,1)$ & $(1,-1)$ \\[0.15cm]
 Probabilidade & $1/4$ & $1/4$ & $1/4$ & $1/4$ \\
 \bottomrule
 \end{tabular}
@@ -2368,78 +2411,71 @@ todos com a mesma probabilidade.}
 \label{tab:incrementos}
 \end{table}
 
-Por exemplo, se o passo de $X$ é $(1,0)$, então $\Delta Y=(1,1)$, e
+Pela \Cref{tab:incrementos}, cada incremento $\Delta U_j$ assume os valores
+$+1$ e $-1$ com probabilidade $1/2$, e o mesmo ocorre com $\Delta V_j$. Mais
+ainda, para quaisquer $u,v\in\{-1,1\}$,
 \[
-\mathbb{P}\bigl(\Delta Y=(1,1)\bigr)
-=\mathbb{P}\bigl(\Delta X=(1,0)\bigr)=\frac{1}{4}.
-\]
-Em todos os casos, cada uma das quatro possibilidades tem probabilidade $1/4$.
-Em particular, cada incremento de $U$ é $+1$ ou $-1$ com probabilidade $1/2$,
-e o mesmo vale para $V$. Além disso,
-\[
-\mathbb{P}\bigl((\Delta U,\Delta V)=(u,v)\bigr)
+\mathbb{P}\bigl((\Delta U_j,\Delta V_j)=(u,v)\bigr)
 =\frac{1}{4}
-=\mathbb{P}(\Delta U=u)\,\mathbb{P}(\Delta V=v),
-\qquad u,v=\pm1,
+=\mathbb{P}(\Delta U_j=u)\,\mathbb{P}(\Delta V_j=v),
 \]
-em que $\Delta U=U_{n+1}-U_n$ e $\Delta V=V_{n+1}-V_n$.
-
-Essa fatoração em um passo, combinada com a independência dos incrementos de
-$X$ em passos distintos, implica a independência das duas sequências. De fato,
+o que mostra que $\Delta U_j$ e $\Delta V_j$ são independentes em cada passo
+$j$. Como os incrementos $\Delta X_1,\ldots,\Delta X_n$ são independentes, os
+pares $(\Delta U_1,\Delta V_1),\ldots,(\Delta U_n,\Delta V_n)$ também o são. Logo,
 para quaisquer escolhas $u_1,v_1,\ldots,u_n,v_n\in\{-1,1\}$,
-\[
+\begin{align*}
 \mathbb{P}\left(\bigcap_{j=1}^{n}
 \{(\Delta U_j,\Delta V_j)=(u_j,v_j)\}\right)
-=\prod_{j=1}^{n}\frac{1}{4},
-\]
-e o lado direito é o produto das probabilidades dos incrementos de $U$ e de
-$V$ separadamente. Iterando, a distribuição conjunta de qualquer número
-finito de incrementos de $U$ e de $V$ se fatoriza, o que é a definição de
-independência entre os processos. Logo, $(U_n)$ e $(V_n)$ são passeios
-simétricos independentes.
+&=\prod_{j=1}^{n}\frac{1}{4}
+=\left(\prod_{j=1}^{n}\frac{1}{2}\right)\left(\prod_{j=1}^{n}\frac{1}{2}\right)\\[0.15cm]
+&=\mathbb{P}(\Delta U_1=u_1,\ldots,\Delta U_n=u_n)\,
+\mathbb{P}(\Delta V_1=v_1,\ldots,\Delta V_n=v_n).
+\end{align*}
+Assim, as sequências de incrementos $(\Delta U_j)_{j\geqslant1}$ e
+$(\Delta V_j)_{j\geqslant1}$ são independentes entre si e cada uma consiste em
+variáveis independentes com distribuição uniforme em $\{-1,1\}$. Partindo de
+$X_0=\mathbf{0}$, temos $U_0=V_0=0$, e concluímos que $(U_n)_{n\geqslant0}$ e
+$(V_n)_{n\geqslant0}$ são dois passeios aleatórios simétricos unidimensionais
+independentes.
 
-Por outro lado,
+Invertendo a mudança de coordenadas, obtemos
 \[
 A_n=\frac{U_n+V_n}{2},
 \qquad
 B_n=\frac{V_n-U_n}{2},
 \]
-de modo que $X_n=\mathbf{0}$ se, e somente se, $U_n=V_n=0$. As novas
-coordenadas não percorrem todo o $\mathbb{Z}^2$: como $U_n+V_n=2A_n$, os
-inteiros $U_n$ e $V_n$ têm a mesma paridade. Isso não afeta o argumento, pois
-o que usamos é apenas que cada projeção, isoladamente, é um passeio simétrico
-em $\mathbb{Z}$.
-
-Usando a independência e a fórmula unidimensional \eqref{eq:retorno-1d}, obtemos
+de modo que $X_n=\mathbf{0}$ se, e somente se, $U_n=0$ e $V_n=0$. Pela
+independência entre $(U_n)$ e $(V_n)$ e pela fórmula unidimensional
+\eqref{eq:retorno-1d}, segue imediatamente que
 \begin{equation}\label{eq:retorno-2d-rotacionado}
 p_{\mathbf{0},\mathbf{0}}(2n)
 =\mathbb{P}(U_{2n}=0\mid X_0=\mathbf{0})\,
 \mathbb{P}(V_{2n}=0\mid X_0=\mathbf{0})
 =\left[4^{-n}\binom{2n}{n}\right]^2.
 \end{equation}
-Essa expressão coincide com \eqref{eq:retorno-2d-quadrado}, como era de se
-esperar. O argumento também explica por que o fator $4^{-2n}$ e o quadrado do
-coeficiente binomial aparecem juntos: cada uma das duas projeções contribui
-com um fator $4^{-n}\binom{2n}{n}$.
+Recuperamos assim a identidade \eqref{eq:retorno-2d-quadrado} sem recorrer à
+Identidade de Vandermonde: o quadrado surge diretamente porque retornar à origem
+no plano equivale ao retorno simultâneo de dois passeios unidimensionais
+independentes.
 
-O argumento é especial ao plano. Em $\mathbb{Z}^3$, cada passo altera uma
-única coordenada e os seis incrementos possíveis têm todos probabilidade
-$1/6$. Duas combinações lineares das coordenadas não podem produzir dois
-passeios simétricos independentes em $\mathbb{Z}$: a independência exigiria
-que cada um dos quatro pares de sinais recebesse probabilidade $1/4$, enquanto
-qualquer reunião de direções recebe um múltiplo de $1/6$. É essa rigidez da
-escolha uniforme entre as direções que impede a repetição do argumento em três
-ou mais dimensões.
+Essa decomposição, porém, é própria do plano. Em $\mathbb{Z}^d$, cada passo
+escolhe uniformemente uma das $2d$ direções coordenadas, ao passo que $d$
+passeios simétricos unidimensionais independentes exigiriam $2^d$ combinações
+equiprováveis de sinais em $\{-1,1\}^d$. A igualdade $2d=2^d$ só ocorre em
+$d=1$ e $d=2$. Em particular, para $d=3$, há apenas $6$ incrementos possíveis de
+probabilidade $1/6$ cada, de modo que nenhuma mudança linear de coordenadas
+consegue decompor o passeio tridimensional em passeios unidimensionais
+independentes (nem mesmo em dois, já que múltiplos de $1/6$ não produzem
+probabilidades iguais a $1/4$).
 
-Os três argumentos desta seção usam ferramentas distintas. Em $d=1$, a
-contagem binomial fornece uma fórmula exata. Em $d=2$, a Identidade de
-Vandermonde simplifica a soma de coeficientes multinomiais e revela que a
-probabilidade é o quadrado da unidimensional. Em $d=3$, a cota pelo máximo dos
-coeficientes multinomiais é suficiente para exibir o decaimento $n^{-3/2}$.
-A rotação mostra que o caso bidimensional tem uma estrutura própria, que não
-se repete em dimensões maiores. O que une os três casos é o critério de
-recorrência: em todos eles, a questão se reduz a decidir se uma série de
-termos positivos converge.
+Olhando em conjunto para os três casos da seção, cada dimensão pediu uma
+ferramenta própria: em $d=1$, a contagem binomial deu a expressão exata; em
+$d=2$, tanto a Identidade de Vandermonde quanto a rotação em $45^\circ$
+reduziram o problema ao quadrado do caso unidimensional; em $d=3$, a cota pelo
+termo máximo dos coeficientes multinomiais bastou para estabelecer o decaimento
+$O(n^{-3/2})$. O fio condutor em todos eles é o critério de recorrência, que
+reduz o comportamento de longo prazo do passeio à convergência ou divergência da
+série $\sum_{n=0}^{\infty}p_{\mathbf{0},\mathbf{0}}(2n)$.
 
 Os exercícios a seguir contrastam o reticulado com outro grafo de grau
 constante e com variantes assimétricas na reta. Em todos os casos, a pergunta
@@ -2483,12 +2519,8 @@ positiva ou negativa tende a se afastar da origem, e a análise muda; os dois
 últimos exercícios exploram essa possibilidade na reta. A \Cref{tab:expoentes}
 resume os expoentes: $n^{-1/2}$ em $d=1$, $n^{-1}$ em $d=2$ e $O(n^{-3/2})$ em
 $d=3$. O expoente $d/2$ é a assinatura quantitativa da transição, e a dimensão
-$d=2$ é o limiar: é a última em que o decaimento é lento o bastante para
-tornar infinita a soma das probabilidades de retorno.
+$d=2$ é o limiar.
 
-Em resumo, o passeio simétrico retorna sempre em uma e duas dimensões, mas não
-em três ou mais; o que separa esses regimes é a somabilidade da série das
-probabilidades de retorno, e não a possibilidade de retorno em si.
 
 \section{Problemas}\label{sec:problemas}
 
