@@ -81,7 +81,9 @@ citecolor={red}, urlcolor={blue!80!black}]{hyperref}
 pdftitle={Recorrência e Transiência},
 pdfauthor={L. Cioletti},
 pdfsubject={recorrência e transiência de cadeias de Markov, classes de comunicação, Teorema de Pólya, reticulados},
-pdfkeywords={cadeias de Markov, recorrência, transiência, classes de comunicação, conjuntos fechados, tempo de primeira passagem, Teorema de Pólya, reticulados, MAT-UnB}
+pdfkeywords={cadeias de Markov, recorrência, transiência, classes de comunicação,
+  conjuntos fechados, tempo de primeira passagem, Teorema de Pólya, reticulados,
+  MAT-UnB}
 }
 
 % --- PACOTE E COMANDO PARA A LICENÇA CREATIVE COMMONS ---
@@ -265,14 +267,14 @@ a cadeia não abandona. A resposta motiva o estudo da recorrência,
 porque separa o espaço em regiões nas quais o retorno ao ponto de
 partida pode ser analisado de forma independente.
 
-Ao longo de toda a seção, $\mathbf{X}=(X_n)_{n\geqslant0}$ denota 
-uma cadeia de Markov homogênea tomando valores em um espaço de estados enumerável $S$ e
-matriz de transição $P=(p_{ij})_{i,j\in S}$. Recorde que $p_{ij}(n)$
+Ao longo de toda a seção, $\mathbf{X}=(X_n)_{n\geqslant0}$ denota
+uma cadeia de Markov homogênea tomando valores em um espaço de estados enumerável
+$S$, com matriz de transição $P=(p_{ij})_{i,j\in S}$. Recorde que $p_{ij}(n)$
 denota a entrada $ij$ de $P^n$ e que $p_{ij}(0)=\delta_{ij}$.
 
 Uma maneira útil de visualizar $P$ é desenhar o grafo de transições:
 os vértices são os estados e há uma seta de $i$ para $j$ quando
-$p_{ij}>0$. Pensando no grafo de transição, $p_{ij}(n)>0$ significa que existe um
+$p_{ij}>0$. Pensando no grafo de transições, $p_{ij}(n)>0$ significa que existe um
 passeio orientado de $n$ setas de $i$ até $j$ (\Cref{def:passeio-caminho}),
 com a convenção de que, para $n=0$, o passeio é trivial. As classes de comunicação serão as partes
 do grafo em que todos os vértices se alcançam mutuamente; os conjuntos
@@ -291,42 +293,42 @@ a cadeia pode ficar presa.
 
 \subsection{A Relação de Comunicação}
 
-Uma das noções importantes em cadeias de Markov que vamos apresentar 
-nesta seção é a de alcance. 
-Vamos dizer que $i$ acessa $j$ para indicar que a cadeia, partindo do estado $i$, 
+Uma das noções importantes da teoria das cadeias de Markov que vamos apresentar
+nesta seção é a de acessibilidade.
+Vamos dizer que $i$ acessa $j$ para indicar que a cadeia, partindo do estado $i$,
 tem probabilidade positiva
-de visitar o estado $j$ em algum instante. 
+de visitar o estado $j$ em algum instante.
 Como estamos interessados em
 possibilidades, e não no valor exato dessa probabilidade, basta que
 alguma probabilidade de transição em $n$ passos seja positiva.
 
-Outra noção importante ao longo do texto é a de estados comunicantes. 
-Como veremos esta noção induz de maneira natural um partição do
-espaço de estados $S$ em classes de equivalência. 
-Recorde que uma relação ``$\sim$'' em um conjunto $S$ é chamada 
+Outra noção importante ao longo do texto é a de estados comunicantes.
+Como veremos, essa noção induz de maneira natural uma partição do
+espaço de estados $S$ em classes de equivalência.
+Recorde que uma relação ``$\sim$'' em um conjunto $S$ é chamada
 de relação de equivalência se é reflexiva ($i\sim i$ para todo $i\in S$),
 simétrica (se $i\sim j$, então $j\sim i$) e transitiva (se $i\sim j$ e
 $j\sim k$, então $i\sim k$). Antes de construir a relação de equivalência
-que estamos interessados, precisamos introduzir mais alguns conceitos.
+que nos interessa, precisamos introduzir mais alguns conceitos.
 
 \begin{definition}[Acessibilidade]\label{def:acessa}
 Para $i,j\in S$, dizemos que $i$ acessa $j$, e escrevemos $i\to j$,
 se existe $n\geqslant0$ tal que $p_{ij}(n)>0$.
 \end{definition}
 
-A inclusão de $n=0$ na definição garante que acessibilidade
+A inclusão de $n=0$ na definição garante que a acessibilidade
 seja uma relação reflexiva, já que
 $p_{ii}(0)=\delta_{ii}=1$, e portanto todo estado acessa a si mesmo, mesmo que
-aconteça de $p_{ii}=0$. Essa convenção irá ser útil também para garantir a reflexividade da
+aconteça de $p_{ii}=0$. Essa convenção será útil também para garantir a reflexividade da
 relação de comunicação, que será apresentada adiante.
 
 Um exemplo mínimo esclarece o papel de $n=0$. Seja $S=\{1,2\}$ com
 $p_{12}=1$ e $p_{22}=1$. Então $1\to2$ e $2\to2$, mas $p_{11}(n)=0$
 para todo $n\geqslant1$; o único modo de ter $1\to1$ é usar $n=0$.
 Sem essa convenção, o estado $1$ não acessaria a si mesmo, embora seja
-o ponto de partida da trajetória. O mesmo exemplo mostra que ``$\to$''
-pode não ser simétrica, já que neste caso $1\to2$, mas $2\nrightarrow1$.
-A \Cref{fig:exemplo-minimo} representa o grafo de transição desse exemplo.
+o ponto de partida da trajetória. O mesmo exemplo mostra que a relação ``$\to$''
+pode não ser simétrica, já que, nesse caso, $1\to2$, mas $2\nrightarrow1$.
+A \Cref{fig:exemplo-minimo} representa o grafo de transições desse exemplo.
 
 \begin{figure}[H]
   \centering
@@ -351,7 +353,7 @@ A \Cref{fig:exemplo-minimo} representa o grafo de transição desse exemplo.
     \draw[seta] (n2) .. controls (5.65,0.85) and (5.65,-0.85) .. (n2);
     \node[peso, anchor=west] at (5.5,0) {$1$};
   \end{tikzpicture}
-  \caption{Grafo de transição.}
+  \caption{Grafo de transições.}
   \label{fig:exemplo-minimo}
 \end{figure}
 
@@ -368,7 +370,7 @@ são dois a dois distintos.
 
 Na terminologia de teoria dos grafos, os dois conceitos são distintos: um
 passeio pode repetir vértices e percorrer laços ($p_{kk}>0$), ao passo que um
-caminho é auto-evitante. Para descrever as probabilidades de transição em $n$
+caminho é autoevitante. Para descrever as probabilidades de transição em $n$
 passos e para concatenar trechos de trajetórias, a noção adequada é a de
 passeio, pois repetições de estados podem ocorrer livremente. Por outro lado,
 para a relação de acessibilidade $i\to j$, existe um passeio de $i$ a $j$ se, e
@@ -385,12 +387,12 @@ p_{ik_1}p_{k_1k_2}\cdots p_{k_{n-1}j},
 \qquad n\geqslant2.
 \end{equation}
 A igualdade é obtida iterando as equações de Chapman--Kolmogorov; para
-$n=1$, ela se reduz a $p_{ij}(1)=p_{ij}$. 
-Esta fórmula é consequência da fórmula da $n$-ésima potência da matriz de
+$n=1$, ela se reduz a $p_{ij}(1)=p_{ij}$.
+Essa fórmula é consequência da fórmula da $n$-ésima potência da matriz de
 transição $P$ e foi discutida em detalhes nas notas de aula sobre
 \href{https://mat.unb.br/~cioletti/ensino/cadeias-markov.pdf}{\emph{Cadeias de Markov}}.
 Por questão de completude, vamos mostrar novamente como obtê-la por meio de indução.
-Para $n=2$, esta identidade é exatamente a equação de Chapman--Kolmogorov:
+Para $n=2$, essa identidade é exatamente a equação de Chapman--Kolmogorov:
 \[
 p_{ij}(2)=\sum_{k_1\in S}p_{ik_1}p_{k_1j}.
 \]
@@ -413,15 +415,15 @@ somatório é o produto das probabilidades ao longo de um passeio, e
 $p_{ij}(n)$ é a soma desses produtos sobre todos os passeios.
 
 É importante observar que os conceitos abordados até o momento
-não exigem que o espaço de estados $S$ seja um conjunto finito. 
-Entretanto, se $S$ é um conjunto infinito, então as somas que aparecem acima 
-devem ser entendidas como séries infinitas de termos não negativos. 
-Desta forma, dizer que $i\to j$ significa que existe um passeio orientado
-finito no grafo de transição cujo os pesos de cada aresta é positivo e este passeio
-conecta $i$ a $j$.
+não exigem que o espaço de estados $S$ seja um conjunto finito.
+Entretanto, se $S$ é um conjunto infinito, então as somas que aparecem acima
+devem ser entendidas como séries infinitas de termos não negativos.
+Dessa forma, dizer que $i\to j$ significa que existe um passeio orientado
+finito no grafo de transições, com peso positivo em cada aresta, que conecta
+$i$ a $j$.
 
 A relação ``$\to$'' não é simétrica em geral, já que o fato de $i$ acessar $j$
-não garante que $j$ acesse $i$. 
+não garante que $j$ acesse $i$.
 
 \begin{definition}[Estados Comunicantes]\label{def:comunicam}
 Dizemos que $i$ e $j$ se comunicam, e escrevemos $i\leftrightarrow j$,
@@ -435,8 +437,8 @@ constitui uma relação de equivalência em $S$, o que permite particionar o
 espaço de estados em classes de elementos mutuamente acessíveis.
 
 \begin{proposition}\label{prop:comunicacao-equivalencia}
-A relação de comunicação ``$\leftrightarrow$'' em $S$ é uma relação 
-reflexiva, simétrica e transitiva. Portanto uma relação de equivalência em $S$.
+A relação de comunicação ``$\leftrightarrow$'' em $S$ é uma relação
+reflexiva, simétrica e transitiva. Portanto, é uma relação de equivalência em $S$.
 \end{proposition}
 
 \begin{proof}
@@ -453,7 +455,7 @@ Markov,
 p_{ik}(m+n)
 &=\sum_{l\in S}p_{il}(m)p_{lk}(n)
 \\[0.2cm]
-\nonumber 
+\nonumber
 &\geqslant p_{ij}(m)p_{jk}(n)>0.
 \end{align}
 Na primeira igualdade, a soma percorre todos os estados intermediários
@@ -467,10 +469,10 @@ transitividade está provada.
 Na verdade, a desigualdade usada na prova mostra algo mais geral: a
 relação ``$\to$'' já é transitiva. Se $i\to j$ e $j\to k$, a concatenação
 dos passeios dá $i\to k$. A relação ``$\to$'' é, portanto, reflexiva e
-transitiva, mas não simétrica. Este tipo de relação é chamada de pré-ordem. 
-O leitor deve ter cuidado para não confundir relação de pré-ordem com relação 
-de ordem parcial são conceitos de relação distintos.
-Já a  relação ``$\leftrightarrow$'' consiste na parte simétrica da relação ``$\to$'', 
+transitiva, mas não simétrica. Esse tipo de relação é chamado de pré-ordem.
+O leitor deve ter cuidado para não confundir relação de pré-ordem com relação
+de ordem parcial: são conceitos distintos.
+Já a relação ``$\leftrightarrow$'' é a parte simétrica da relação ``$\to$'',
 e a proposição diz que essa parte simétrica define uma relação de equivalência.
 
 A prova mostra por que a transitividade não é imediata. Se $i$ chega a
@@ -482,7 +484,7 @@ também pode chegar a $k$ por outros estados intermediários. Por isso a
 equação de Chapman--Kolmogorov fornece uma desigualdade, e não uma
 igualdade: o termo $l=j$ é apenas uma das parcelas da soma em \eqref{eq-aux1-rel-equiv}.
 
-\begin{definition}[Classes Comunicantes]\label{def:classe-comunicacao}
+\begin{definition}[Classes de Comunicação]\label{def:classe-comunicacao}
 Para $i\in S$, a classe de comunicação de $i$ é
 \[
 C_i=\{j\in S: i\leftrightarrow j\}.
@@ -531,7 +533,7 @@ alcança qualquer outro por um passeio orientado --- e a cadeia é irredutível
 quando todo o grafo é fortemente conexo.
 A irredutibilidade é uma hipótese
 frequente porque impede que a análise se fragmente em partes que não se
-comunicam; quando esta hipótese não se verifica, as classes de comunicação fornecem a
+comunicam; quando essa hipótese não se verifica, as classes de comunicação fornecem a
 decomposição natural em subproblemas.
 
 Vale insistir em um ponto que a definição de ``$\to$'' deixa claro:
@@ -697,7 +699,7 @@ Um estado $i\in S$ é absorvente se o conjunto $\{i\}$ é fechado.
 
 Intuitivamente, uma vez que a cadeia atinge um estado absorvente, ela
 nunca mais o abandona. A proposição seguinte permite reconhecer essa
-situação diretamente à partir da matriz de transição.
+situação diretamente a partir da matriz de transição.
 
 \begin{proposition}[Caracterização dos Conjuntos Fechados]\label{prop:fechado-transicoes}
 Seja $C\subseteq S$. Então $C$ é fechado se, e somente se,
@@ -776,7 +778,7 @@ sentido da inclusão: se $C$ é uma classe fechada e $D\subseteq C$ é fechado e
 não vazio, então $D=C$. De
 fato, tome $i\in D$; para todo $j\in C$, temos $i\to j$ e, como $D$ é
 fechado, $j\in D$. Assim $C\subseteq D$, e a igualdade segue. Por isso, as
-classes fechadas desempenham papel central na análise: uma vez que a cadeia
+classes fechadas desempenham um papel central na análise: uma vez que a cadeia
 entra em uma delas, ali permanece, de modo que o estudo dos retornos pode ser
 feito inteiramente no interior da própria classe.
 
@@ -888,7 +890,7 @@ $3\to5$ e $4\to5$ cruzam a fronteira da classe de origem. As setas
 internas a $C_3$ não cruzam fronteira alguma.
 
 O exemplo mostra que uma classe fechada não precisa ser um único
-estado. Neste exemplo a classe $C_3$ tem dois estados e é fechada. 
+estado. Nesse exemplo a classe $C_3$ tem dois estados e é fechada.
 Em contrapartida, embora $C_1$ contenha o laço $1\to1$ e o ciclo
 $1\to2\to3\to1$, ela não é fechada, pois existem duas setas que partem de
 $C_1$ para fora da classe ($3\to4$ e $3\to5$). Em particular, $C_2=\{4\}$ é uma classe unitária que
@@ -966,7 +968,7 @@ P=
 \tfrac12 & 0 & 0 & 0 & \tfrac12
 \end{pmatrix}.
 \]
-Pode ser útil desenhar o diagrama de transições.
+Pode ser útil desenhar o grafo de transições.
 \end{exercise}
 
 \begin{exercise}\label{exercise:classe-fechada-finita}
@@ -996,7 +998,7 @@ p_{ij}(n)=\mathbb{P}(X_n=j\mid X_0=i),
 \]
 são as entradas da matriz $P^n$ e que a lei da cadeia fica determinada pela
 distribuição inicial e por $P$. A principal pergunta desta seção é a
-seguinte. Fixado um estado $i$, a cadeia que parte de $i$ está fadada a retornar
+seguinte: fixado um estado $i$, a cadeia que parte de $i$ está fadada a retornar
 a $i$, ou existe uma probabilidade positiva de que ela se afaste e nunca mais
 volte?
 
@@ -1012,16 +1014,16 @@ instante finito é igual a $1$ ou estritamente menor do que $1$. O caminho que
 seguimos tem três etapas. Primeiro, definimos o instante do
 primeiro retorno e os dois tipos de estado que ele distingue. Depois, traduzimos
 a pergunta sobre o retorno em uma condição sobre a série $\sum_n p_{ii}(n)$,
-com o auxílio de funções geradoras. Por fim, mostramos que essa condição é
-constante em cada classe de comunicação e que, em espaço de estados finito,
-sempre existem estados recorrentes.
+com o auxílio de funções geradoras. Por fim, mostramos que o caráter recorrente
+ou transiente é o mesmo em todos os estados de cada classe de comunicação e que,
+em espaço de estados finito, sempre existem estados recorrentes.
 
 Como as probabilidades $p_{ij}(n)$ são entradas de potências de $P$, elas não
 dependem da distribuição inicial. Ao longo da seção, trabalharemos com
 probabilidades e esperanças condicionadas ao estado inicial, escritas na forma
 $\mathbb{P}(A\mid X_0=i)$ e $\mathbb{E}[Z\mid X_0=i]$. Quando
 $\mathbb{P}(X_0=i)=0$, interpretamos $\mathbb{P}(\cdot\mid X_0=i)$ como a lei
-da cadeia auxiliar cuja distribuição inicial está concentrada em $i$, cuja
+da cadeia auxiliar de distribuição inicial concentrada em $i$, cuja
 existência é garantida nas notas de aula sobre cadeias de Markov. Assim,
 essas expressões estão sempre bem definidas e vale
 $p_{ij}(n)=\mathbb{P}(X_n=j\mid X_0=i)$.
@@ -1060,8 +1062,8 @@ A definição também descreve o complementar de $\{T_j\leqslant n\}$:
 Essa descrição será usada quando condicionarmos no instante da primeira
 passagem.
 
-Como o mínimo do conjunto vazio foi declarado $+\infty$, a variável $T_j$ não é
-uma variável aleatória com valores inteiros no sentido usual. As expressões
+Como o mínimo do conjunto vazio foi declarado $+\infty$, $T_j$ não é uma
+variável aleatória com valores inteiros no sentido usual. As expressões
 $\mathbb{P}(T_j=n\mid X_0=i)$, para $n\geqslant1$, e
 $\mathbb{P}(T_j<\infty\mid X_0=i)$ devem ser
 lidas com essa convenção. Em particular, $\{T_j=+\infty\}$ é o evento de que a
@@ -1090,8 +1092,8 @@ todas as trajetórias de $i$ a $j$ em $n$ passos, inclusive as que visitam $j$ e
 instantes intermediários; $f_{ij}(n)$ conta apenas as trajetórias que visitam
 $j$ pela primeira vez no instante $n$. Por isso $f_{ij}(n)\leqslant p_{ij}(n)$,
 e a desigualdade pode ser estrita. Para $n=1$ as duas coincidem:
-$f_{ij}(1)=p_{ij}$. O exemplo ao final da seção mostra a diferença em um caso
-concreto.
+$f_{ij}(1)=p_{ij}$. O \Cref{ex:dois-estados-recorrencia} mostra a diferença em
+um caso concreto.
 
 Estamos interessados no caso $j=i$. A soma acima é então a probabilidade de que a
 cadeia retorne a $i$, e é ela que distingue os dois tipos de estado.
@@ -1175,8 +1177,8 @@ $P$, enquanto $f_{ij}(0)=0$ reflete o fato de que $T_j\geqslant1$. Escrevemos
 f_{ij}=F_{ij}(1)=\sum_{n=1}^{\infty}f_{ij}(n)=\mathbb{P}(T_j<\infty\mid X_0=i)\leqslant1.
 \]
 Note que $F_{ij}$ é a função geradora de uma subdistribuição: a massa restante,
-\[ 1-f_{ij}=\mathbb{P}(T_j=+\infty\mid X_0=i),\] 
-não entra como coeficiente da série. 
+\[ 1-f_{ij}=\mathbb{P}(T_j=+\infty\mid X_0=i),\]
+não entra como coeficiente da série.
 Em particular, $i$ é recorrente se e somente se $f_{ii}=1$.
 
 Como $0\leqslant p_{ij}(n)\leqslant1$ e $0\leqslant f_{ij}(n)\leqslant1$, as
@@ -1241,8 +1243,8 @@ notas de aula sobre cadeias de Markov,
 \]
 Na primeira igualdade usamos $\{T_j=m\}=\{X_m=j\}\cap H$. Na segunda, que o
 futuro após o instante $m$ não depende do passado $H\cap\{X_0=i\}$ uma vez
-conhecido o presente $X_m=j$. Na terceira, a homogeneidade da cadeia, e na última, a definição
-de $p_{jj}$.
+conhecido o presente $X_m=j$. Na terceira, usamos a homogeneidade da cadeia; na
+última, a definição de $p_{jj}$.
 
 Substituindo essa igualdade em \eqref{eq:particao-primeira-passagem}, obtemos
 \begin{equation}\label{eq:convolucao-passagem}
@@ -1399,7 +1401,7 @@ a lei da probabilidade total dá
 \mathbb{P}(R_{k+1}<\infty\mid X_0=i)
 =\sum_{m=1}^{\infty}\mathbb{P}(R_{k+1}<\infty\mid R_k=m,X_0=i)\,\mathbb{P}(R_k=m\mid X_0=i),
 \]
-omitindo os termos com $\mathbb{P}(R_k=m\mid X_0=i)=0$. 
+omitindo os termos com $\mathbb{P}(R_k=m\mid X_0=i)=0$.
 
 Por outro lado, para cada $m\geqslant1$
 com $\mathbb{P}(R_k=m\mid X_0=i)>0$, podemos escrever
@@ -1412,7 +1414,7 @@ propriedade de Markov estendida e pela homogeneidade,
 \mathbb{P}(R_{k+1}<\infty\mid R_k=m,X_0=i)
 =\mathbb{P}(T_i<\infty\mid X_0=i)=f_{ii}.
 \]
-Substituindo na soma acima, e usando a hipótese de indução obtemos
+Substituindo na soma acima e usando a hipótese de indução, obtemos
 \begin{align*}
 \mathbb{P}(R_{k+1}<\infty\mid X_0=i)
 &=\sum_{m=1}^{\infty}f_{ii}\,\mathbb{P}(R_k=m\mid X_0=i)
@@ -1450,7 +1452,7 @@ negativas com valores inteiros,
 =\sum_{k=1}^{\infty}f_{ii}^k
 =\frac{f_{ii}}{1-f_{ii}},
 \]
-donde $\mathbb{E}[N_i\mid X_0=i]=1/(1-f_{ii})$, em acordo com a fórmula obtida
+donde $\mathbb{E}[N_i\mid X_0=i]=1/(1-f_{ii})$, de acordo com a fórmula obtida
 na prova do critério.
 \end{remark}
 
@@ -1506,7 +1508,7 @@ Como $i\leftrightarrow j$, existem $m,n\geqslant1$ tais que
 \[
 \alpha:=p_{ij}(m)\,p_{ji}(n)>0.
 \]
-Aplicando duas vezes as equações de Chapman--Kolmogorov e 
+Aplicando duas vezes as equações de Chapman--Kolmogorov e
 retendo apenas a parcela correspondente a
 $k=\ell=j$, obtemos, para todo $r\geqslant0$,
 \[
@@ -1538,8 +1540,9 @@ recorrente. Por outro lado, como $p_{jk}>0$, temos $j\to k$; se também valesse
 $k\to j$, teríamos $k\leftrightarrow j$ e logo $k\in C$, o que é impossível.
 Portanto, $k$ não acessa $j$, isto é, $p_{kj}(n)=0$ para todo $n\geqslant1$.
 Pela propriedade de Markov estendida e pela homogeneidade,
-$\mathbb{P}(X_n=j\mid X_1=k,X_0=j)=p_{kj}(n-1)=0$ para todo $n\geqslant2$. Já que
-$k\neq j$, e a identidade anterior é válida para todo $n\geqslant 2$, podemos concluir que $\mathbb{P}(T_j=+\infty\mid X_1=k,X_0=j)=1$. Assim,
+$\mathbb{P}(X_n=j\mid X_1=k,X_0=j)=p_{kj}(n-1)=0$ para todo $n\geqslant2$. Como
+$k\neq j$ e a identidade anterior vale para todo $n\geqslant2$, podemos
+concluir que $\mathbb{P}(T_j=+\infty\mid X_1=k,X_0=j)=1$. Assim,
 \begin{align*}
 \mathbb{P}(T_j=+\infty\mid X_0=j)
 &\geqslant\mathbb{P}(T_j=+\infty,X_1=k\mid X_0=j)\\
@@ -1601,7 +1604,7 @@ passeios aleatórios simétricos em $\mathbb{Z}$ e em $\mathbb{Z}^2$, que
 estudaremos na próxima seção, as probabilidades de retorno tendem a zero e, ainda
 assim, os estados são recorrentes.
 
-A hipótese de que $S$ é finito não é técnica. Vejamos o que acontece sem ela.
+A hipótese de que $S$ é finito não é meramente técnica. Vejamos o que acontece sem ela.
 
 \begin{remark}[A Necessidade da Finitude]\label{rem:finitude-necessaria}
 Considere $S=\mathbb{Z}$ e a cadeia determinística que avança uma unidade a cada
@@ -1695,7 +1698,7 @@ $T_1=1$. Assim,
 e o estado $1$ é transiente. Para o estado $1$, o evento $\{T_1>n\}$ é
 $\{X_1\neq1,\ldots,X_n\neq1\}$, e a única forma de evitar $1$ nos primeiros $n$
 passos é ir para $2$ no primeiro passo e permanecer lá. Logo
-$\mathbb{P}(T_1>n\mid X_0=1)=1/2$ para todo $n\geqslant1$, em acordo com
+$\mathbb{P}(T_1>n\mid X_0=1)=1/2$ para todo $n\geqslant1$, de acordo com
 $\mathbb{P}(T_1=+\infty\mid X_0=1)=1/2$. A mesma conclusão segue do critério. Para
 $n\geqslant1$, estar em $1$ após $n$ passos exige ter permanecido em $1$ em todos
 os passos, de modo que $p_{11}(n)=(1/2)^n$ e
@@ -1711,7 +1714,7 @@ fechada. Isso ilustra o \Cref{thm:propriedade-classe} e o
 \Cref{cor:classe-fechada-recorrente}: em espaço finito, as classes recorrentes
 são exatamente as classes fechadas.
 
-Vamos conferir a identidade de convolução neste exemplo. Para o estado $1$,
+Vamos conferir a identidade de convolução nesse exemplo. Para o estado $1$,
 $f_{11}(1)=1/2$ e $f_{11}(n)=0$ para $n\geqslant2$, de modo que
 \[
 F_{11}(s)=\frac{s}{2}.
@@ -1736,7 +1739,7 @@ a cadeia passa de um estado ao outro deterministicamente. Os dois estados se
 comunicam, e a cadeia é irredutível. Partindo de $1$, temos $T_1=2$ quase
 certamente; partindo de $2$, temos $T_2=2$ quase certamente. Logo os dois estados
 são recorrentes. Pelo critério, $p_{11}(n)=1$ para $n$ par e $p_{11}(n)=0$ para
-$n$ ímpar, de modo que a série $\sum_n p_{11}(n)$ diverge. Para esta matriz,
+$n$ ímpar, de modo que a série $\sum_n p_{11}(n)$ diverge. Para essa matriz,
 $F_{11}(s)=s^2$ e $P_{11}(s)=1+s^2+s^4+\cdots=1/(1-s^2)$, e a identidade de
 convolução se reduz a $1/(1-s^2)=1/(1-s^2)$. O exemplo também ilustra o
 \Cref{thm:finito-recorrente}: o espaço é finito e a cadeia é irredutível, como o
@@ -1777,7 +1780,7 @@ duas matrizes.
         {$P=\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$};
     \end{scope}
   \end{tikzpicture}
-  \caption{Grafos de transição das duas cadeias de dois estados do exemplo. À
+  \caption{Grafos de transições das duas cadeias de dois estados do exemplo. À
   esquerda, o estado $1$ tem um laço de probabilidade $1/2$ e uma seta para o
   estado $2$, que é absorvente; à direita, os dois estados se comunicam, com
   probabilidade $1$ em cada direção. As setas indicam transições com
@@ -1790,7 +1793,7 @@ complementares. O critério é analítico: decide a recorrência por meio da
 convergência de uma série de probabilidades de retorno. A propriedade de classe é
 estrutural: reduz a decisão ao estudo de um representante de cada classe. A
 próxima seção aplica essas ferramentas ao passeio aleatório simétrico em
-$\mathbb{Z}^d$, onde o problema se torna estimar $p_{00}(2n)$.
+$\mathbb{Z}^d$, onde o problema se torna estimar $p_{\mathbf{0},\mathbf{0}}(2n)$.
 
 \begin{exercise}\label{exercise:absorvente}
 Seja $\mathbf{X}$ uma cadeia de Markov em um espaço de estados $S$ com um estado
@@ -1809,14 +1812,12 @@ $\sum_n p_{ij}(n)<\infty$ para todo estado $i$.
 
 \section{Passeios Aleatórios em Uma, Duas e Três Dimensões}\label{sec:passeios-dimensoes}
 
-% Corpo da seção apenas; o cabeçalho está no arquivo principal.
-
 Nas notas de aula sobre passeios aleatórios, o passeio simples foi estudado
 diretamente na reta, com o auxílio da contagem de trajetórias e de funções
 geradoras. Agora dispomos do formalismo de cadeias de Markov e dos critérios de
 recorrência e transiência da seção anterior, o que permite formular a mesma
 questão em dimensões maiores. A pergunta mais importante desta seção é simples de
-enunciar: para quais valores de $d$ (dimensão) o passeio aleatório simétrico em
+enunciar: para quais valores da dimensão $d$ o passeio aleatório simétrico em
 $\mathbb{Z}^d$ retorna à origem com probabilidade $1$? Veremos que a resposta
 separa $d=1$ e $d=2$ de $d\geqslant3$.
 
@@ -1824,7 +1825,7 @@ separa $d=1$ e $d=2$ de $d\geqslant3$.
 trajetórias que retornam à origem e o número $2d$ de direções disponíveis a cada
 passo, o que reduz drasticamente o peso de cada trajetória individual. O cerne
 da análise desta seção é medir o resultado dessa competição por meio do
-comportamento assintótico de $p_{00}(2n)$. Como veremos, a mudança de regime não
+comportamento assintótico de $p_{\mathbf{0},\mathbf{0}}(2n)$. Como veremos, a mudança de regime não
 ocorre na passagem da reta para o plano, mas somente em dimensão três: em $d=1$
 e $d=2$ o passeio é recorrente, enquanto para $d\geqslant3$ ele se torna
 transiente, mantendo ainda assim probabilidade positiva de retorno.
@@ -1877,7 +1878,10 @@ transiente, mantendo ainda assim probabilidade positiva de retorno.
   }
   \node[above=14pt, font=\bfseries, text=text] at (0,0,1.6) {$\mathbb{Z}^3$};
 \end{tikzpicture}
-\caption{Os reticulados inteiros unidimensional, bidimensional e tridimensional. Cada ponto representa um vetor de coordenadas inteiras; no caso $d=1$ vemos a reta discreta, em $d=2$ uma grade infinita e em $d=3$ uma rede cristalina infinita.}
+\caption{Os reticulados inteiros unidimensional, bidimensional e tridimensional.
+Cada ponto representa um vetor de coordenadas inteiras; no caso $d=1$ vemos a
+reta discreta, em $d=2$ uma grade infinita e em $d=3$ uma rede cristalina
+infinita.}
 \label{fig:reticulados}
 \end{figure}
 
@@ -1907,7 +1911,7 @@ reticulado quadrado e para $d=3$ a rede cúbica, como ilustrado na
 \Cref{fig:reticulados}, que deixa visível o que significa ser vizinho.
 
 A construção não depende de uma origem privilegiada: a relação de vizinhança
-é invariante por translações, e a matriz de transição satisfará
+é invariante por translações, e a matriz de transição satisfaz
 $p_{xy}=p_{\mathbf{0},y-x}$. Essa homogeneidade espacial é o que permite
 fixar a origem $\mathbf{0}$ sem perda de generalidade e comparar os retornos
 em dimensões diferentes.
@@ -1945,7 +1949,7 @@ recorrentes ou todos são transientes. Por isso, podemos dizer simplesmente
 que o passeio é recorrente ou transiente, sem qualificar o ponto de partida.
 Além disso, como a origem $\mathbf{0}$ é um estado como qualquer outro, basta
 analisar as probabilidades de retorno $p_{\mathbf{0},\mathbf{0}}(n)$, em que,
-como antes, $p_{xy}(n)=\mathbb{P}(\mathbf{X}_n=y\mid \mathbf{X}_0=x)$.
+como antes, $p_{xy}(n)=\mathbb{P}(X_n=y\mid X_0=x)$.
 
 Recordamos o critério da seção anterior: o passeio é recorrente se, e somente
 se,
@@ -1956,7 +1960,7 @@ A soma tem uma interpretação útil: ela é o número esperado de visitas à
 origem, contando o instante inicial,
 \[
 \sum_{n=0}^{\infty}p_{\mathbf{0},\mathbf{0}}(n)
-=\mathbb{E}\bigl[\#\{n\geqslant0:\mathbf{X}_n=\mathbf{0}\}\bigm|\mathbf{X}_0=\mathbf{0}\bigr].
+=\mathbb{E}\bigl[\#\{n\geqslant0:X_n=\mathbf{0}\}\bigm|X_0=\mathbf{0}\bigr].
 \]
 Assim, o critério diz que o passeio é recorrente exatamente quando esse
 número esperado de visitas é infinito.
@@ -1986,7 +1990,7 @@ O passeio aleatório simétrico em $\mathbb{Z}^d$ é recorrente para $d=1,2$ e
 transiente para $d\geqslant3$.
 \end{theorem}
 
-A demonstração ocupa as três subseções seguintes. Em cada uma calculamos, ou
+A demonstração ocupa as duas subseções seguintes. Em cada uma calculamos, ou
 estimamos, $p_{\mathbf{0},\mathbf{0}}(2n)$ e aplicamos o critério de
 recorrência. A estrutura do argumento é a mesma nos três casos; o que muda é a
 dificuldade de contar as trajetórias que retornam e o tamanho assintótico da
@@ -1994,8 +1998,8 @@ probabilidade resultante.
 
 \subsection{Os Casos Unidimensional e Bidimensional}\label{subsec:polya-1-2}
 
-Vamos começar pelo cado uni-dimensional $d=1$, com $X_0=0$. 
-Este é o passeio simples na reta, cujo
+Vamos começar pelo caso unidimensional $d=1$, com $X_0=0$.
+Esse é o passeio simples na reta, cujo
 passo é $+1$ ou $-1$ com probabilidade $1/2$ cada. O cálculo já apareceu nas
 notas de aula sobre passeios aleatórios; vamos repeti-lo para que a comparação
 com as dimensões seguintes fique explícita.
@@ -2044,7 +2048,7 @@ direções.
 
 
 \bigskip
-Vamos analisar agora o caso bi-dimensional $d=2$. Agora há quatro vizinhos, 
+Vamos analisar agora o caso bidimensional $d=2$. Agora há quatro vizinhos,
 de modo que cada trajetória de
 $2n$ passos tem probabilidade $4^{-2n}$. Para terminar na origem, o número de
 passos para a direita deve ser igual ao número de passos para a esquerda, e o
@@ -2123,7 +2127,8 @@ que a origem é recorrente. Assim, o passeio simétrico no plano também retorna
 mais rapidamente do que na reta.
 
 Vale observar que o expoente $1$ está exatamente no limiar entre a
-convergência e a divergência da série de potências $\sum_n n^{-\alpha}$.
+convergência e a divergência da série harmônica generalizada
+$\sum_{n=1}^{\infty} n^{-\alpha}$.
 Ainda assim, o fator constante $\pi$ não altera o caráter da série, e a
 recorrência se mantém. O plano é, nesse sentido, a dimensão crítica.
 
@@ -2304,13 +2309,13 @@ Em $d\geqslant3$, a transiência não significa que o passeio nunca mais visita
 a origem. Ela significa que o número total de visitas é finito com
 probabilidade $1$. Pela propriedade de Markov estendida, depois de cada retorno a
 situação se renova, e a probabilidade de um novo retorno é a mesma
-$f=\mathbb{P}(T_{\mathbf{0}}<\infty\mid \mathbf{X}_0=\mathbf{0})<1$; o número de retornos
+$f=\mathbb{P}(T_{\mathbf{0}}<\infty\mid X_0=\mathbf{0})<1$; o número de retornos
 tem, portanto, distribuição geométrica em $\{0,1,2,\ldots\}$.
 \end{remark}
 
 \subsection{Coordenadas Rotacionadas}\label{subsec:rotacionadas}
 
-Na subseção anterior, o cálculo em $\mathbb{Z}^2$ revelou que a probabilidade de
+Na \Cref{subsec:polya-1-2}, o cálculo em $\mathbb{Z}^2$ revelou que a probabilidade de
 retorno em $2n$ passos é exatamente o quadrado da probabilidade unidimensional.
 Veremos agora a razão probabilística dessa coincidência: após uma rotação de
 $45^\circ$ nos eixos, o passeio aleatório simétrico no plano se decompõe em dois
@@ -2483,9 +2488,9 @@ constante e com variantes assimétricas na reta. Em todos os casos, a pergunta
 ou finita? Não apresentamos soluções.
 
 \begin{exercise}\label{exercise:arvore-binaria}
-A árvore binária infinita $T$ é o grafo em que cada vértice tem exatamente
-três vizinhos. Mostre que o passeio aleatório em $T$ que escolhe
-uniformemente um vizinho a cada passo é transiente.
+A árvore $3$-regular infinita $T$ é a árvore (grafo conexo e acíclico) em que
+cada vértice tem exatamente três vizinhos. Mostre que o passeio aleatório em
+$T$ que escolhe uniformemente um vizinho a cada passo é transiente.
 \end{exercise}
 
 \begin{exercise}\label{exercise:passeio-assimetrico}
@@ -2510,12 +2515,13 @@ mas com velocidades muito diferentes, e essa diferença é a manifestação
 quantitativa da mudança de dimensão. Em $d=3$, o número esperado de visitas à
 origem é finito: o passeio pode retornar, e o faz com probabilidade positiva,
 mas a probabilidade de que isso ocorra infinitas vezes é nula. É essa
-distinção entre voltar algumas vezes e voltar sempre que o critério captura.
+distinção entre voltar finitas vezes e voltar infinitas vezes que o critério
+captura.
 
 Vale registrar o papel da simetria. Ela foi usada tanto na contagem das
 trajetórias, que trata as direções opostas de modo igual, quanto na
-independência das coordenadas rotacionadas. Um passeio com deriva média
-positiva ou negativa tende a se afastar da origem, e a análise muda; os dois
+independência das coordenadas rotacionadas. Um passeio com deslocamento médio
+positivo ou negativo tende a se afastar da origem, e a análise muda; os dois
 últimos exercícios exploram essa possibilidade na reta. A \Cref{tab:expoentes}
 resume os expoentes: $n^{-1/2}$ em $d=1$, $n^{-1}$ em $d=2$ e $O(n^{-3/2})$ em
 $d=3$. O expoente $d/2$ é a assinatura quantitativa da transição, e a dimensão
