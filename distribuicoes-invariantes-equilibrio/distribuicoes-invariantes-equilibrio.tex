@@ -1,0 +1,1856 @@
+% !TeX spellcheck = pt_BR
+\documentclass[12pt,portuguese]{article}
+
+%----------------------------------------------------------------------
+% PACOTES ESSENCIAIS E TRADUÇÃO
+%----------------------------------------------------------------------
+\usepackage[brazilian]{babel}     % Suporte à língua portuguesa
+\usepackage[utf8]{inputenc}       % Codificação de entrada
+\usepackage[T1]{fontenc}          % Codificação da fonte
+\usepackage{lmodern}              % Fonte escalável
+
+%----------------------------------------------------------------------
+% PACOTES MATEMÁTICOS
+%----------------------------------------------------------------------
+\usepackage{amsmath, amsthm, amssymb, amstext, mathtools}
+\usepackage{mathrsfs}             % Para fontes como \mathscr
+\usepackage{dsfont}               % Para o indicador de conjunto \mathds{1}
+\usepackage[all]{xy}              % Para diagramas comutativos
+\usepackage{imakeidx}             % Criação de Lista de Símbolos / Índice
+
+% Desigualdades sempre com símbolos inclinados
+\let\leq\leqslant
+\let\le\leqslant
+\let\ge\geqslant
+\let\geq\geqslant
+
+%----------------------------------------------------------------------
+% FORMATAÇÃO, LAYOUT E CORES
+%----------------------------------------------------------------------
+\usepackage{geometry}
+\usepackage{varwidth}
+\usepackage{graphicx}
+\usepackage[pdftex]{xcolor}
+\usepackage{titlesec}
+\usepackage{appendix}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{fontawesome5}
+\usepackage{lucide-icons}
+\usepackage{caption}
+\usepackage{stackengine}
+\captionsetup{width=0.8\textwidth}
+
+% Definição de Cores
+\definecolor{teal}{RGB}{15,118,110}
+\definecolor{text}{RGB}{28,25,23}
+\definecolor{muted}{RGB}{87,83,78}
+\definecolor{card}{RGB}{255,255,255}
+\definecolor{border}{RGB}{231,229,228}
+
+% Definição de margens e espaçamento
+\setlength{\topmargin}{-0.7in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{9.55in}
+\setlength{\textwidth}{6.5in}
+\setlength{\baselineskip}{12mm}
+
+% Formatação dos títulos de seção
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\itshape}{\thesubsubsection.}{0.6em}{}
+
+%----------------------------------------------------------------------
+% TIKZ E GRÁFICOS
+%----------------------------------------------------------------------
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,calc,fit,matrix,nfold,decorations.pathreplacing,calligraphy,tikzmark,patterns,arrows.meta,bending,hobby}
+
+%----------------------------------------------------------------------
+% REFERÊNCIAS, LINKS E METADADOS DO PDF
+%----------------------------------------------------------------------
+\usepackage[pdftex, colorlinks, linkcolor={red!50!black},
+citecolor={red}, urlcolor={blue!80!black}]{hyperref}
+
+\hypersetup{
+pdftitle={Distribuições Invariantes e Convergência ao Equilíbrio},
+pdfauthor={L. Cioletti},
+pdfsubject={distribuições invariantes, recorrência nula e positiva, período, aperiodicidade, teorema da convergência, acoplamento, teorema ergódico},
+pdfkeywords={cadeias de Markov, distribuição invariante, distribuição estacionária, recorrência positiva,
+  recorrência nula, período, aperiodicidade, acoplamento, teorema ergódico, MAT-UnB}
+}
+
+% --- PACOTE E COMANDO PARA A LICENÇA CREATIVE COMMONS ---
+\usepackage[type={CC},modifier={by-nc-sa},version={4.0}]{doclicense}
+\newcommand\blfootnote[1]{%
+\begingroup
+\renewcommand\thefootnote{}\footnote{#1}%
+\addtocounter{footnote}{-1}%
+\endgroup
+}
+
+%----------------------------------------------------------------------
+% ALIASCNT E AMBIENTES DE TEOREMA (Cleveref)
+%----------------------------------------------------------------------
+\usepackage{aliascnt}
+\theoremstyle{definition}
+\newtheorem{theorem}{Teorema}
+
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definição}
+\aliascntresetthe{definition}
+
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Exemplo}
+\aliascntresetthe{example}
+
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposição}
+\aliascntresetthe{proposition}
+
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corolário}
+\aliascntresetthe{corollary}
+
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lema}
+\aliascntresetthe{lemma}
+
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Observação}
+\aliascntresetthe{remark}
+
+% O primeiro argumento é o espaço acima do ambiente. Acrescentamos 0,4 cm ao
+% valor usual de 3pt para separar melhor os exercícios.
+\newtheoremstyle{plainexercise}
+  {14.4pt}{3pt}{\normalfont}{}{\bfseries}{.}{.5em}
+  {\thmnumber{#2}\thmnote{ #3}}
+\theoremstyle{plainexercise}
+\newtheorem{exercise}{Exercício}
+
+% Versão marcada dos exercícios: a estrela fica pendurada na margem esquerda,
+% como nas notas anteriores.
+\newtheoremstyle{starredexercise}
+  {14.4pt}{3pt}{\normalfont}{}{\bfseries}{.}{.5em}
+  {\llap{\textasteriskcentered\,}\thmnumber{#2}\thmnote{ #3}}
+\theoremstyle{starredexercise}
+\newtheorem{starredexercise}[exercise]{Exercício}
+\theoremstyle{definition}
+
+% Ambientes não numerados usados no texto
+\newtheorem*{property}{Propriedade}
+\newtheorem*{solution}{Solução}
+
+% Se um enumerate for o primeiro conteúdo de um teorema/exercício (cabeçalho
+% ainda pendente, \@inlabel true), o \leavevmode dispara o \everypar do amsthm
+% que coloca o cabeçalho na própria linha, antes da lista iniciar.
+\makeatletter
+\setlist[enumerate]{before={\if@inlabel\leavevmode\fi}}
+\makeatother
+
+% Nomes em português para os ambientes
+\AtBeginDocument{\renewcommand{\proofname}{\normalfont\textbf{Prova}}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% Cleveref (deve vir depois de hyperref e amsthm)
+\usepackage[brazilian,nameinlink]{cleveref}
+
+\crefname{theorem}{teorema}{teoremas}
+\Crefname{theorem}{Teorema}{Teoremas}
+\crefname{definition}{definição}{definições}
+\Crefname{definition}{Definição}{Definições}
+\crefname{lemma}{lema}{lemas}
+\Crefname{lemma}{Lema}{Lemas}
+\crefname{proposition}{proposição}{proposições}
+\Crefname{proposition}{Proposição}{Proposições}
+\crefname{corollary}{corolário}{corolários}
+\Crefname{corollary}{Corolário}{Corolários}
+\crefname{example}{exemplo}{exemplos}
+\Crefname{example}{Exemplo}{Exemplos}
+\crefname{exercise}{exercício}{exercícios}
+\Crefname{exercise}{Exercício}{Exercícios}
+\crefname{remark}{observação}{observações}
+\Crefname{remark}{Observação}{Observações}
+\crefname{section}{seção}{seções}
+\Crefname{section}{Seção}{Seções}
+
+%----------------------------------------------------------------------
+% MACROS ADICIONAIS
+%----------------------------------------------------------------------
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\graphicspath{{./}{../arquivos-aux/}}
+
+% Seno na convenção em português
+\renewcommand{\sin}{\operatorname{sen}}
+
+% Máximo divisor comum
+\newcommand{\mdc}{\operatorname{mdc}}
+
+% Evita hifenização e quebra de sílabas no abstract mantendo a justificação
+\expandafter\def\expandafter\abstract\expandafter{%
+  \abstract
+  \hyphenpenalty=10000
+  \exhyphenpenalty=10000
+  \emergencystretch=1.5em
+}
+
+%----------------------------------------------------------------------
+% DOCUMENTO PRINCIPAL
+%----------------------------------------------------------------------
+\begin{document}
+
+% --- CABEÇALHO COM O LOGO DA UnB ---
+\vspace*{-0.8cm}
+\begin{figure}[H]
+\includegraphics{logo-mat-unb.pdf}
+\end{figure}
+
+% --- TÍTULO, AUTOR E DATA ---
+\vspace*{0.3cm}
+\begin{center}
+{\LARGE\bf Distribuições Invariantes e Convergência ao Equilíbrio}
+\vspace{1cm}
+
+{\large \bf L. Cioletti}
+\vspace{0.3cm}
+
+{\footnotesize dezembro de 2026}
+\end{center}
+
+% --- LICENÇA NO RODAPÉ ---
+\blfootnote{%
+\doclicenseImage[imagewidth=2.6em]\
+\begingroup
+\hypersetup{urlcolor=darkgray}
+\href{\doclicenseURL}{%
+\doclicenseName{} -- Attribution-NonCommercial-ShareAlike 4.0 International%
+}%
+\endgroup
+}
+
+% --- RESUMO (ABSTRACT) ---
+\begin{abstract}
+Nestas notas de aula concluímos o estudo das cadeias de Markov a tempo
+discreto examinando o comportamento de longo prazo. Recordamos de forma
+compacta a classificação dos estados, com o tempo médio de retorno, as noções
+de recorrência nula e positiva, o período, a aperiodicidade e a ergodicidade,
+e a propriedade de classe correspondente. Em seguida, introduzimos a noção de
+distribuição invariante e demonstramos que uma cadeia irredutível possui uma
+distribuição invariante se, e somente se, algum de seus estados é
+positivamente recorrente, caso em que a distribuição é única e coincide com o
+inverso do tempo médio de retorno. Na direção da convergência, mostramos que
+uma cadeia aperiódica, irredutível e positivamente recorrente tem
+probabilidades de transição convergindo para essa distribuição, com uma
+demonstração por acoplamento, e discutimos a recorrência nula, com aplicação
+aos passeios simétricos na reta e no plano. Por fim, demonstramos o teorema
+ergódico na forma forte, que identifica a proporção assintótica de visitas a
+um estado com o inverso do seu tempo médio de retorno. A exposição segue de
+perto as Seções~12.9 e~12.10 do Capítulo~12 da referência
+\cite{GrimmettWelsh2014}.
+\end{abstract}
+
+\section{Classificação de Estados}\label{sec:classificacao-estados}
+
+Nas notas de \href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência e Transiência}} estudamos a dicotomia entre estados recorrentes e transientes e obtivemos um critério numérico para distingui-los. Para descrever o comportamento de longo prazo de uma cadeia de Markov, porém, essa dicotomia não basta. Dentro dos estados recorrentes é preciso separar os que retornam, em média, em tempo finito dos que retornam com tempo médio infinito, e é preciso registrar a estrutura aritmética dos instantes em que o retorno é possível, pois é ela que controla a existência do limite das probabilidades de transição. Na Subseção~1.1, recordamos a classificação de estados que será usada nas duas seções seguintes; na Subseção~1.2, estabelecemos três lemas técnicos necessários às demonstrações.
+
+\subsection{Definições e Propriedade de Classe}\label{subsec:classificacao}
+
+\begin{definition}[Tempo médio de retorno]\label{def:tempo-medio-retorno}
+O \emph{tempo médio de retorno} ao estado $i$ é
+\[
+\mu_i=\mathbb{E}[T_i\mid X_0=i]=\sum_{n\geqslant1}n\,f_{ii}(n),
+\]
+se $i$ é recorrente, e convencionamos $\mu_i=+\infty$ se $i$ é transiente.
+\end{definition}
+
+A série acima é a esperança de $T_i$ calculada com os pesos $f_{ii}(n)=\mathbb{P}(T_i=n\mid X_0=i)$, que formam a distribuição de $T_i$ sob $\mathbb{P}(\cdot\mid X_0=i)$. Para um estado transiente o retorno pode simplesmente não ocorrer, e a convenção $\mu_i=+\infty$ uniformiza os enunciados que vêm a seguir sem exigir um tratamento separado desse caso.
+
+\begin{definition}[Estados nulos e positivamente recorrentes]\label{def:recorrencia-nula-positiva}
+Seja $i$ um estado recorrente. Dizemos que $i$ é \emph{nulo recorrente} se $\mu_i=+\infty$ e que $i$ é \emph{positivamente recorrente}, ou \emph{não nulo}, se $\mu_i<+\infty$.
+\end{definition}
+
+Assim, entre os estados recorrentes a distinção está na finitude do tempo médio de retorno: em ambos os casos o retorno ocorre quase certamente e infinitas vezes, mas no caso nulo as visitas se tornam rarefeitas a ponto de o intervalo médio entre elas ser infinito.
+
+\begin{definition}[Período e aperiodicidade]\label{def:periodo}
+Seja $A_i=\{n\geqslant1:p_{ii}(n)>0\}$ o conjunto dos instantes em que o retorno
+ao estado $i$ é possível. Quando $A_i\neq\varnothing$, o \emph{período} do estado
+$i$ é
+\[
+d_i=\mdc(A_i),
+\]
+o máximo divisor comum desse conjunto. Dizemos que $i$ é \emph{aperiódico} se
+$d_i=1$ e \emph{periódico} se $d_i>1$. Se $A_i=\varnothing$, o período não fica
+definido.
+
+O máximo divisor comum de um conjunto de inteiros positivos é o maior inteiro positivo que divide todos os seus elementos. Em particular, $A_i\neq\varnothing$ se $i$ é recorrente, pois o retorno ocorre quase certamente, e também se $i$ se comunica com um estado distinto de si mesmo, pois $p_{ii}(m+n)\geqslant p_{ij}(m)p_{ji}(n)>0$. É apenas nesses casos que precisaremos da definição.
+\end{definition}
+
+\begin{definition}[Estado ergódico]\label{def:ergodica}
+O estado $i$ é \emph{ergódico} se é aperiódico e positivamente recorrente.
+\end{definition}
+
+A ergodicidade reúne as duas propriedades que aparecem nas hipóteses do teorema da convergência: a aperiodicidade, que impede a distribuição de oscilar entre subclasses de estados, e a recorrência positiva, que fornece um tempo médio de retorno finito e, com ele, a distribuição de equilíbrio da cadeia.
+
+Nas notas de \href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência e Transiência}} demonstramos que a recorrência é uma propriedade de classe, isto é, que dois estados que se comunicam são ambos recorrentes ou ambos transientes. O teorema seguinte estende essa conclusão ao período e à recorrência positiva.
+
+\begin{theorem}[Propriedade de classe do período e da recorrência positiva]\label{thm:propriedade-classe-periodo}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov em $S$ e suponha que $i\leftrightarrow j$. Então:
+\begin{enumerate}[label=(\alph*)]
+  \item $i$ e $j$ têm o mesmo período;
+  \item $i$ é recorrente se, e somente se, $j$ é recorrente;
+  \item $i$ é positivamente recorrente se, e somente se, $j$ é positivamente recorrente;
+  \item $i$ é ergódico se, e somente se, $j$ é ergódico.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Podemos supor $i\neq j$, pois para $i=j$ não há nada a demonstrar. Como $i\leftrightarrow j$, existem inteiros $m,n\geqslant1$ tais que
+\[
+\alpha:=p_{ij}(m)\,p_{ji}(n)>0;
+\]
+tais $m$ e $n$ são os comprimentos de um caminho de $i$ a $j$ e de um caminho de $j$ a $i$, respectivamente.
+
+\smallskip
+\noindent\textbf{Item (a).}
+Vamos comparar os instantes de retorno a $i$ com os instantes de retorno a $j$ passando pelos caminhos de ida e volta. Para isso usamos as equações de Chapman--Kolmogorov, recordadas nas notas de \href{https://mat.unb.br/~cioletti/ensino/cadeias-markov.pdf}{\emph{Cadeias de Markov}}, segundo as quais a probabilidade de ir de $i$ a $i$ em $m+r+n$ passos é pelo menos a de ir de $i$ a $j$ em $m$ passos, de $j$ a $j$ em $r$ passos e de $j$ a $i$ em $n$ passos. Isto é, para todo $r\geqslant0$,
+\begin{equation}
+p_{ii}(m+r+n)\geqslant p_{ij}(m)\,p_{jj}(r)\,p_{ji}(n)=\alpha\,p_{jj}(r).
+\end{equation}
+Tomando $r=0$, com a convenção $p_{jj}(0)=1$, obtemos $p_{ii}(m+n)\geqslant\alpha>0$, de modo que $m+n$ pertence ao conjunto $A_i=\{s\geqslant1:p_{ii}(s)>0\}$. O mesmo argumento com os papéis de $i$ e $j$ trocados mostra que $A_j$ também é não vazio; logo os dois períodos estão definidos. Como $d_i$ é o máximo divisor comum dos elementos de $A_i$, ele divide cada um deles, em particular $m+n$.
+
+Seja agora $r\in A_j$, isto é, um inteiro positivo com $p_{jj}(r)>0$. Pela desigualdade acima, $p_{ii}(m+r+n)\geqslant\alpha\,p_{jj}(r)>0$, logo $m+r+n\in A_i$ e, novamente, $d_i\mid m+r+n$. Como já sabemos que $d_i\mid m+n$, concluímos que $d_i\mid r$. Assim, $d_i$ divide todos os elementos de $A_j$ e, portanto, divide o máximo divisor comum desse conjunto, ou seja, $d_i\mid d_j$.
+
+O argumento é simétrico nos papéis de $i$ e $j$: percorrendo primeiro o caminho de $j$ a $i$ e depois o de $i$ a $j$, obtemos, com o mesmo cálculo, $d_j\mid d_i$. Logo $d_i=d_j$.
+
+\smallskip
+\noindent\textbf{Item (b).}
+Este é exatamente o conteúdo da propriedade de classe da recorrência, demonstrada nas notas de \href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência e Transiência}}. O argumento é da mesma natureza do que acabamos de fazer no item (a): comparam-se as séries $\sum_s p_{ii}(s)$ e $\sum_s p_{jj}(s)$ por meio dos caminhos de ida e volta, de modo que a convergência de uma delas equivale à da outra.
+
+\smallskip
+\noindent\textbf{Item (c).}
+Adiamos a demonstração deste item. Ela usa o teorema de existência e unicidade da distribuição invariante, que estabeleceremos na seção seguinte, e será concluída imediatamente após aquele resultado, ao final da prova do \Cref{thm:existencia-invariante}.
+
+\smallskip
+\noindent\textbf{Item (d).}
+Por \Cref{def:ergodica}, $i$ é ergódico se, e somente se, é aperiódico e positivamente recorrente. Pelo item (a), a aperiodicidade é comum aos dois estados e, pelo item (c), cuja prova se completa na seção seguinte, a recorrência positiva também. Logo a ergodicidade de $i$ equivale à de $j$, e o item (d) segue dos três anteriores.
+\end{proof}
+
+Em virtude do teorema, podemos atribuir os adjetivos recorrente, transiente, nulo, positivo, periódico, aperiódico e ergódico a uma classe de comunicação inteira: se a propriedade vale para um de seus estados, vale para todos. Uma cadeia irredutível possui uma única classe de comunicação, e assim os mesmos adjetivos se aplicam à própria cadeia. É nesse sentido que falaremos, por exemplo, de uma cadeia aperiódica e positivamente recorrente.
+
+\subsection{Lemas Preparatórios}\label{subsec:lemas}
+
+Os três resultados a seguir preparam o terreno para o estudo das distribuições
+invariantes. O primeiro registra que, em uma cadeia irredutível, a recorrência
+de um estado garante que ele será visitado a partir de qualquer estado inicial.
+O segundo converte a aperiodicidade em positividade eventual das probabilidades
+de retorno, e é o único lugar em que faremos um pequeno argumento aritmético. O
+terceiro mostra que, ao observar a cadeia apenas em instantes múltiplos do
+período, a periodicidade desaparece.
+
+\begin{lemma}[Visita garantida]\label{lem:visita-garantida}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov irredutível em um
+espaço de estados enumerável $S$, e seja $j\in S$ um estado recorrente. Então
+\[
+\mathbb{P}(T_j<\infty)=1
+\]
+qualquer que seja a distribuição inicial da cadeia. Em particular,
+$\mathbb{P}(T_j<\infty\mid X_0=i)=1$ para todo $i\in S$.
+\end{lemma}
+
+\begin{proof}
+Para $i,j\in S$, seja
+\[
+f_{ij}=\mathbb{P}(T_j<\infty\mid X_0=i)
+=\mathbb{P}(X_n=j\text{ para algum }n\geqslant1\mid X_0=i)
+\]
+a probabilidade de que a cadeia, partindo de $i$, visite $j$ em algum instante
+posterior ao inicial. Com essa notação, a recorrência de $j$ significa
+$f_{jj}=1$, como vimos nas notas de
+\href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência
+e Transiência}}.
+
+Fixamos primeiro $i\neq j$ e vamos mostrar que $f_{ij}=1$. Como a cadeia é
+irredutível, o conjunto $\{n\geqslant1:p_{ji}(n)>0\}$ não é vazio; seja $m$ o
+seu menor elemento. Pela minimalidade de $m$, toda trajetória que parte de $j$,
+passa por $i$ no instante $m$ e não passa por $j$ nos instantes intermediários
+contribui para $p_{ji}(m)$, e nenhuma trajetória que passe por $j$ antes de $m$
+pode contribuir. Mais precisamente, pelas equações de Chapman--Kolmogorov,
+\[
+p_{ji}(m)=\mathbb{P}\bigl(X_m=i,\ X_r\neq j\text{ para }1\leqslant r<m
+\mid X_0=j\bigr),
+\]
+pois, se houvesse $1\leqslant r<m$ com $X_r=j$, teríamos
+$p_{ji}(m)\geqslant p_{jj}(r)\,p_{ji}(m-r)>0$ com $1\leqslant m-r<m$, o que
+contradiria a escolha de $m$.
+
+Seja $B=\{X_n\neq j\text{ para todo }n\geqslant1\}$ o evento de que a cadeia
+nunca retorna a $j$ depois do instante $0$, de modo que
+$\mathbb{P}(B\mid X_0=j)=1-f_{jj}$. No evento
+$\{X_m=i,\ X_r\neq j\text{ para }1\leqslant r<m\}$, a cadeia está em $i\neq j$
+no instante $m$ e não visitou $j$ antes disso; a partir daí, pela propriedade
+de Markov aplicada no instante $m$ e pela homogeneidade, a probabilidade de
+nunca mais visitar $j$ é $1-f_{ij}$. Assim,
+\[
+\mathbb{P}(B\mid X_0=j)
+\geqslant p_{ji}(m)\,(1-f_{ij}).
+\]
+Se $j$ é recorrente, então $f_{jj}=1$ e o lado esquerdo é $0$. Como
+$p_{ji}(m)>0$ e $1-f_{ij}\geqslant0$, concluímos que $f_{ij}=1$. Isso encerra o
+caso $i\neq j$; o caso $i=j$ é a própria hipótese $f_{jj}=1$.
+
+Falta remover o condicionamento ao estado inicial. Seja
+$\lambda_i=\mathbb{P}(X_0=i)$ a distribuição inicial. Pelo teorema da
+probabilidade total para a partição $\{X_0=i\}$, $i\in S$,
+\[
+\mathbb{P}(T_j<\infty)=\sum_{i\in S}\lambda_i\,
+\mathbb{P}(T_j<\infty\mid X_0=i)=\sum_{i\in S}\lambda_i f_{ij}
+=\sum_{i\in S}\lambda_i=1,
+\]
+pois todos os $f_{ij}$ valem $1$. A distribuição inicial é arbitrária, o que
+conclui a prova.
+\end{proof}
+
+O lema seguinte substitui a condição ``$p_{ii}(n)>0$ para todo $n$ grande'' por
+uma hipótese verificável, a aperiodicidade. Ele será usado, na prova do teorema
+da convergência, para garantir que a cadeia produto é irredutível.
+
+\begin{lemma}[Positividade eventual]\label{lem:positividade-eventual}
+Seja $i\in S$ um estado aperiódico. Então existe $N\geqslant1$ tal que
+$p_{ii}(n)>0$ para todo $n\geqslant N$.
+\end{lemma}
+
+\begin{proof}
+Seja $A=\{n\geqslant1:p_{ii}(n)>0\}$ o conjunto dos instantes em que é possível
+estar em $i$ partindo de $i$. Por definição de período, a aperiodicidade de $i$
+significa que o máximo divisor comum dos elementos de $A$ é $1$.
+
+O conjunto $A$ é fechado sob adição. De fato, se $m,n\in A$, as equações de
+Chapman--Kolmogorov dão
+\[
+p_{ii}(m+n)=\sum_{k\in S}p_{ik}(m)\,p_{ki}(n)\geqslant p_{ii}(m)\,p_{ii}(n)>0,
+\]
+pois todos os termos da série são não negativos e um deles é positivo. Em
+particular, $A$ é infinito: se $n\in A$, então $kn\in A$ para todo $k\geqslant1$.
+
+Como o máximo divisor comum de $A$ é $1$, existem $n_1,\ldots,n_r\in A$ e
+inteiros $z_1,\ldots,z_r$, não todos nulos, tais que
+$z_1n_1+\cdots+z_rn_r=1$: o subgrupo de $\mathbb{Z}$ gerado por $A$ é
+$\mathbb{Z}$ inteiro e, por definição, é formado pelas combinações inteiras de
+elementos de $A$. Separando as parcelas de coeficientes positivos e negativos,
+escrevemos essa identidade como $a-b=1$, onde
+\[
+a=\sum_{z_\ell>0}z_\ell\,n_\ell,
+\qquad
+b=\sum_{z_\ell<0}(-z_\ell)\,n_\ell.
+\]
+Cada uma das duas expressões é uma soma de elementos de $A$, repetidos segundo
+os coeficientes, e a soma vazia convencionamos valer $0$. Como $A$ é fechado sob
+adição, $a\in A$ e, se $b\geqslant1$, também $b\in A$. Se $b=0$, então $a=1\in A$
+e $2=1+1\in A$; nesse caso tomamos $a=2$ e $b=1$. Em qualquer caso, obtivemos
+$a,b\in A$ com $a-b=1$.
+
+Se $b=1$, então $1\in A$ e, pela propriedade de fechamento, $n\in A$ para todo
+$n\geqslant1$; nesse caso $N=1$ serve. Suponhamos então $b\geqslant2$ e tomemos
+$N=b(b-1)$. Para $n\geqslant N$, a divisão euclidiana escreve $n=qb+r$ com
+$q\geqslant0$ e $0\leqslant r<b$. Como $n\geqslant b(b-1)$, temos
+$q=\lfloor n/b\rfloor\geqslant b-1\geqslant r$. Usando $a=b+1$, reescrevemos
+\[
+n=qb+r=(q-r)b+r(b+1)=(q-r)b+ra,
+\]
+onde o coeficiente $q-r$ é não negativo. Se $r=0$, então $n=qb$ com $q\geqslant1$
+e $n\in A$; se $r\geqslant1$, então $n$ é soma de $q-r$ cópias de $b$ e de $r$
+cópias de $a$, com pelo menos uma parcela, e novamente $n\in A$. Em ambos os
+casos $p_{ii}(n)>0$ para todo $n\geqslant N$.
+\end{proof}
+
+\smallskip
+\noindent\textbf{Consequência para pares de estados.}
+Se a cadeia é irredutível e aperiódica, então para todos $i,k\in S$ existe
+$N_{ik}\geqslant1$ tal que $p_{ik}(n)>0$ para todo $n\geqslant N_{ik}$. De fato,
+pelo \Cref{thm:propriedade-classe-periodo}(a), todos os estados têm o mesmo
+período, logo cada $i$ é aperiódico e o \Cref{lem:positividade-eventual} fornece
+o seu $N_i$. Pela irredutibilidade, escolhemos $m\geqslant1$ com
+$p_{ik}(m)>0$. Então, para todo $t\geqslant1$,
+\[
+p_{ik}(m+t)=\sum_{j\in S}p_{ij}(t)\,p_{jk}(m)\geqslant p_{ii}(t)\,p_{ik}(m),
+\]
+de modo que $p_{ik}(m+t)>0$ sempre que $t\geqslant N_i$. Basta tomar
+$N_{ik}=N_i+m$.
+
+Passamos ao último resultado desta seção. A ideia é simples: se a cadeia só pode
+voltar a um estado em instantes múltiplos do período, então, olhando apenas para
+esses instantes, a restrição aritmética desaparece.
+
+\begin{lemma}[Amostragem no período]\label{lem:amostragem-periodo}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov irredutível em $S$,
+com todos os estados de período $d\geqslant1$, e defina
+\[
+Y_n=X_{nd},\qquad n\geqslant0.
+\]
+Então $\mathbf{Y}=(Y_n)_{n\geqslant0}$ é uma cadeia de Markov homogênea em $S$,
+com probabilidades de transição
+\[
+p^Y_{ij}=\mathbb{P}(Y_1=j\mid Y_0=i)=p_{ij}(d),
+\qquad i,j\in S,
+\]
+e, em $m$ passos, $p^Y_{ij}(m)=p_{ij}(md)$. Além disso, todo estado $i\in S$ é
+aperiódico para $\mathbf{Y}$ e cada classe de comunicação de $\mathbf{Y}$ é
+fechada; restrita a ela, $\mathbf{Y}$ é uma cadeia irredutível e aperiódica.
+\end{lemma}
+
+\begin{proof}
+\smallskip
+\noindent\textbf{Parte 1: $\mathbf{Y}$ é uma cadeia de Markov homogênea.}
+Fixados $n\geqslant0$ e estados $i_0,\ldots,i_n,j$, suponha que o evento
+$H=\{Y_0=i_0,\ldots,Y_n=i_n\}$ tenha probabilidade positiva. O evento
+$H'=\{Y_0=i_0,\ldots,Y_{n-1}=i_{n-1}\}$ é determinado por
+$X_0,\ldots,X_{nd-1}$ (quando $n=0$, tomamos $H'=\Omega$), e
+$H=H'\cap\{X_{nd}=i_n\}$. Pela Propriedade de Markov estendida, vista nas notas
+de \href{https://mat.unb.br/~cioletti/ensino/cadeias-markov.pdf}{\emph{Cadeias
+de Markov}}, aplicada no instante $nd$ ao evento passado $H'$ e ao estado
+$X_{nd}=i_n$, o trecho de $nd$ a $(n+1)d$ tem a mesma lei que o trecho de $0$ a
+$d$ a partir de $i_n$. Assim,
+\[
+\mathbb{P}\bigl(Y_{n+1}=j\mid Y_0=i_0,\ldots,Y_n=i_n\bigr)
+=p_{i_nj}(d).
+\]
+O lado direito depende apenas de $i_n$ e não de $n$, o que estabelece ao mesmo
+tempo a propriedade de Markov e a homogeneidade. Iterando, obtemos
+$p^Y_{ij}(m)=p_{ij}(md)$.
+
+\smallskip
+\noindent\textbf{Parte 2: todo estado é aperiódico para $\mathbf{Y}$.}
+Fixe $i\in S$ e seja $A=\{n\geqslant1:p_{ii}(n)>0\}$, cujo máximo divisor comum
+é $d$. O período de $i$ em $\mathbf{Y}$ é o máximo divisor comum de
+\[
+D=\{m\geqslant1:p^Y_{ii}(m)>0\}=\{m\geqslant1:p_{ii}(md)>0\}.
+\]
+Todo elemento de $A$ é múltiplo de $d$: o subgrupo de $\mathbb{Z}$ gerado por $A$
+é $d\mathbb{Z}$ e contém $A$. Assim $A=dD$, e do máximo divisor comum de $A$,
+que é $d$ vezes o máximo divisor comum de $D$, segue que o máximo divisor comum
+de $D$ é $1$. Além disso, $D$ é fechado sob adição, pois se $m,n\in D$ então
+$p_{ii}((m+n)d)>0$ pelas equações de Chapman--Kolmogorov.
+
+Estamos agora na situação do lema anterior: $D$ é um subconjunto não vazio de
+$\mathbb{N}$, fechado sob adição, com máximo divisor comum $1$. Repetindo os
+dois passos daquela prova, obtemos $N\geqslant1$ tal que $m\in D$ para todo
+$m\geqslant N$. Por definição de $D$, isso significa
+\[
+p^Y_{ii}(m)=p_{ii}(md)>0
+\qquad\text{para todo }m\geqslant N,
+\]
+isto é, $i$ é aperiódico para $\mathbf{Y}$. Como $i$ é arbitrário, todo estado é
+aperiódico para $\mathbf{Y}$.
+
+\smallskip
+\noindent\textbf{Parte 3: as classes de $\mathbf{Y}$ são fechadas e
+irredutíveis.} Fixe $i\in S$ e ponha
+\[
+C=\{j\in S:p_{ij}(md)>0\text{ para algum }m\geqslant1\}\cup\{i\}.
+\]
+Mostremos primeiro que os instantes de visita a um estado $j$ a partir de $i$,
+incluindo o instante $0$ quando $j=i$, estão todos na mesma classe de
+congruência módulo $d$. Se $p_{ij}(m)>0$ e $p_{ij}(m')>0$ com $0\leqslant m<m'$,
+escolha $L$ com $p_{ji}(L)>0$; então $p_{ii}(m+L)>0$ e $p_{ii}(m'+L)>0$. Como
+vimos na Parte 2, todo elemento de $A_i=\{n\geqslant1:p_{ii}(n)>0\}$ é múltiplo
+de $d$; logo $d\mid(m+L)$ e $d\mid(m'+L)$, donde $d\mid(m'-m)$.
+
+O conjunto $C$ é fechado para $\mathbf{Y}$: se $j\in C$ e
+$p^Y_{jk}=p_{jk}(d)>0$, tome $m\geqslant0$ com $p_{ij}(md)>0$ (para $j=i$,
+$m=0$ serve); então
+\[
+p_{ik}((m+1)d)\geqslant p_{ij}(md)\,p_{jk}(d)>0,
+\]
+logo $k\in C$. Em particular, as linhas de $P^d$ relativas aos estados de $C$
+somam $1$ dentro de $C$, e $\mathbf{Y}$ restrita a $C$ é uma cadeia de Markov.
+
+Mostremos agora que $\mathbf{Y}$ é irredutível em $C$. Sejam $j,k\in C$ e
+escolha $L\geqslant1$ com $p_{jk}(L)>0$. Como $j,k\in C$, existem $m,n$ com
+$p_{ij}(md)>0$ e $p_{ik}(nd)>0$. Então
+\[
+p_{ik}(md+L)\geqslant p_{ij}(md)\,p_{jk}(L)>0,
+\]
+e, pela afirmação de congruência aplicada ao par $(i,k)$, os instantes $nd$ e
+$md+L$ são congruentes módulo $d$, de modo que $d\mid L$. Assim
+$p^Y_{jk}(L/d)=p_{jk}(L)>0$. Do mesmo modo, tomando $L'$ com $p_{ji}(L')>0$,
+obtemos $p_{ii}(md+L')\geqslant p_{ij}(md)\,p_{ji}(L')>0$; como todo elemento de
+$A_i$ é múltiplo de $d$, segue que $d\mid(md+L')$ e portanto $d\mid L'$, logo
+$j$ alcança $i$ em $\mathbf{Y}$. Portanto $C$ é exatamente a classe de $i$ em
+$\mathbf{Y}$ e, restrita a ela, $\mathbf{Y}$ é irredutível e, pela Parte 2,
+aperiódica.
+\end{proof}
+
+Observamos que $\mathbf{Y}$ não é necessariamente irredutível quando
+$\mathbf{X}$ é irredutível de período $d>1$: em uma cadeia de período $2$ que
+alterna entre dois estados, $\mathbf{Y}$ permanece para sempre no estado
+inicial. O que o lema garante é a aperiodicidade em cada classe de $\mathbf{Y}$,
+que é a única propriedade que usaremos adiante.
+
+\section{Distribuições Invariantes}\label{sec:distribuicoes-invariantes}
+
+\subsection{Distribuições Invariantes e o Teorema de Existência}\label{subsec:invariantes-definicao}
+
+Passamos agora ao estudo do comportamento de longo prazo de uma cadeia de
+Markov: o que se pode dizer de $X_n$ no limite quando $n\to\infty$? Como a
+sequência $(X_n)_{n\geqslant0}$ está sujeita a flutuações aleatórias, ela não
+converge (em geral) para nenhum estado particular. Por outro lado, veremos na
+próxima seção que a sua distribuição se acomoda em um equilíbrio. Antes de
+enunciar esse teorema limite, convém explorar quais podem ser os limites
+possíveis. Todo limite distribucional é necessariamente invariante sob a
+evolução da cadeia, o que nos leva à definição seguinte.
+
+\begin{definition}[Distribuição invariante]\label{def:distribuicao-invariante}
+  Seja $\mathbf{X}$ uma cadeia de Markov com matriz de transição $P$. Dizemos
+  que o vetor $\pi=(\pi_i:i\in S)$ é uma \emph{distribuição invariante} da
+  cadeia se:
+  \begin{enumerate}[label=(\alph*)]
+    \item $\pi_i\geqslant0$ para todo $i\in S$ e $\sum_{i\in S}\pi_i=1$;
+    \item $\pi=\pi P$, isto é,
+      \begin{equation}\label{eq:invariante-piP}
+        \pi_j=\sum_{i\in S}\pi_i p_{ij}, \qquad j\in S.
+      \end{equation}
+  \end{enumerate}
+\end{definition}
+
+A mesma noção aparece na literatura sob os nomes de distribuição estacionária,
+de equilíbrio ou de regime estacionário; já a expressão \emph{medida
+invariante} é, mais comumente, reservada para as soluções não negativas de
+$\pi=\pi P$ sem a exigência de soma $1$, ou mesmo de soma finita.
+
+Uma distribuição invariante é, de fato, invariante com o passar do tempo: se
+$X_0$ tem distribuição $\pi$, então $X_n$ tem distribuição $\pi P^n$ e
+\[
+  \pi P^n=\pi P\cdot P^{n-1}=\pi P^{n-1}=\cdots=\pi,
+\]
+de modo que $X_n$ tem distribuição $\pi$ qualquer que seja $n\geqslant0$.
+
+O resultado central desta seção é o seguinte critério, que liga a existência de
+uma distribuição invariante à finitude dos tempos médios de retorno.
+
+\begin{theorem}[Existência e unicidade da distribuição invariante]\label{thm:existencia-invariante}
+  Considere uma cadeia de Markov irredutível.
+  \begin{enumerate}[label=(\alph*)]
+    \item Existe uma distribuição invariante $\pi$ se, e somente se, algum
+      estado é positivamente recorrente.
+    \item Se existe uma distribuição invariante $\pi$, então todo estado é
+      positivamente recorrente e
+      \[
+        \pi_i=\frac{1}{\mu_i}, \qquad i\in S,
+      \]
+      onde $\mu_i$ é o tempo médio de retorno ao estado $i$. Em particular,
+      $\pi$ é a única distribuição invariante.
+  \end{enumerate}
+\end{theorem}
+
+Vamos demonstrar o \Cref{thm:existencia-invariante} exibindo uma solução
+explícita da equação vetorial $\rho=\rho P$. Na busca por essa solução, é
+natural considerar um vetor $\rho$ cujas entradas indiquem as proporções de
+tempo passadas nos diversos estados. Com esse propósito, fixamos um estado
+$k\in S$ e fazemos a cadeia partir dele. Seja $W_i$ o número de visitas
+subsequentes ao estado $i$ antes do primeiro retorno ao estado inicial $k$.
+Assim, $W_i$ pode ser escrito em qualquer uma das formas
+\begin{equation}\label{eq:W-visitas}
+  W_i=\sum_{m\geqslant1}\mathds{1}_{\{X_m=i,\;T_k\geqslant m\}}
+  =\sum_{m=1}^{T_k}\mathds{1}_{\{X_m=i\}}, \qquad i\in S,
+\end{equation}
+onde $T_k=\min\{n\geqslant1:X_n=k\}$ é o tempo de primeira passagem pelo
+estado inicial $k$ e $\mathds{1}_A$ é a função indicadora de $A$. Observe que
+$W_k=1$ quando $T_k<\infty$. Nosso candidato para o vetor $\rho$ é
+\begin{equation}\label{eq:rho-visitas}
+  \rho_i=\mathbb{E}[W_i\mid X_0=k], \qquad i\in S.
+\end{equation}
+
+A razão para essa escolha é simples: por \eqref{eq:W-visitas}, a variável $W_i$
+conta quantas vezes a cadeia visita $i$ durante um ciclo completo que começa em
+$k$ e termina no primeiro retorno a $k$. Logo, $\rho_i$ é o número médio de
+visitas a $i$ em um tal ciclo, e o número médio de passos do ciclo é
+$\mathbb{E}[T_k\mid X_0=k]=\mu_k$. Esperamos, portanto, que $\rho_i$ seja
+proporcional à fração de tempo passada em $i$, e é isso que a proposição
+seguinte confirma.
+
+\begin{proposition}[O vetor $\rho$]\label{prop:rho-invariante}
+  \emph{Para uma cadeia irredutível e recorrente, e um estado $k\in S$ fixado,
+  o vetor $\rho=(\rho_i:i\in S)$ definido em \eqref{eq:rho-visitas} satisfaz:}
+  \begin{enumerate}[label=(\alph*)]
+    \item $\rho_k=1$;
+    \item $\sum_{i\in S}\rho_i=\mu_k$, \emph{independentemente de $\mu_k$ ser
+      finito ou não};
+    \item $\rho=\rho P$;
+    \item $0<\rho_i<\infty$ \emph{para todo $i\in S$}.
+  \end{enumerate}
+\end{proposition}
+
+No item (b) a identidade vale no sentido estendido, ou seja, em $[0,+\infty]$:
+ela continua verdadeira mesmo quando $\mu_k=+\infty$, caso em que ambos os
+membros são iguais a $+\infty$. Escreveremos, abreviadamente,
+$\sum_{i\in S}\rho_i=\mu_k$ em ambos os casos.
+
+A proposição e o teorema fornecem uma consequência útil. Considere uma cadeia
+de Markov irredutível e positivamente recorrente e fixe um estado $k$. Como a
+cadeia é positiva, temos $\mu_k<\infty$. Pelo \Cref{thm:existencia-invariante},
+existe uma única distribuição invariante $\pi$, e $\pi_k=1/\mu_k$. Pela
+\Cref{prop:rho-invariante}(b) e (c), o vetor $\nu:=\pi_k\rho$ satisfaz
+$\nu=\nu P$ e $\sum_{i\in S}\nu_i=1$. Pela unicidade da distribuição
+invariante, $\pi=\nu$. Portanto, $\rho_i=\nu_i/\pi_k=\pi_i/\pi_k$. Ou seja, o
+candidato $\rho$, normalizado por $\pi_k$, é exatamente a distribuição
+invariante, e as entradas de $\rho$ medem as visitas relativas ao estado $k$.
+Enunciamos essa conclusão como corolário.
+
+\begin{corollary}[Visitas entre retornos]\label{cor:visitas-entre-retornos}
+  \emph{Sejam $i,k\in S$ estados distintos de uma cadeia de Markov irredutível
+  e positivamente recorrente, com distribuição invariante $\pi$. O número médio
+  de visitas ao estado $i$ entre duas visitas consecutivas ao estado $k$ é
+  igual a $\pi_i/\pi_k$.}
+\end{corollary}
+
+\subsection{A Prova da Proposição sobre \texorpdfstring{$\rho$}{rho}}\label{subsec:prova-prop-rho}
+
+Nesta subseção demonstramos os quatro itens da proposição sobre $\rho$.
+Fixamos um estado $k\in S$ e trabalhamos com as variáveis $W_i$, definidas
+em \eqref{eq:W-visitas}, e com $\rho_i=\mathbb{E}[W_i\mid X_0=k]$, definida em
+\eqref{eq:rho-visitas}.
+Recorde que $W_i$ conta quantas vezes a cadeia está em $i$ no intervalo de
+tempos que vai de $1$ até $T_k$, de modo que $W_i$ é uma variável aleatória
+que toma valores em $\mathbb{N}\cup\{+\infty\}$.
+Ao longo de toda a prova, todas as variáveis aleatórias que aparecem dentro de
+esperanças e somas são não negativas.
+Por isso todas as esperanças e todas as séries são tomadas em $[0,+\infty]$,
+sem qualquer restrição de integrabilidade, e as trocas de soma e de esperança
+são aplicações da convergência monótona.
+Adotamos também a convenção usual $0\cdot(+\infty)=0$ nos produtos da forma
+$\rho_i\,p_{ij}$ e $\rho_i\,p_{ij}(r)$: como os $\rho_i$ podem valer
+$+\infty$, o produto de um fator nulo por $+\infty$ é declarado nulo, o que é
+exatamente o que a convergência monótona fornece para séries de termos não
+negativos.
+
+\smallskip
+\noindent\textbf{Item (a).}
+A cadeia é suposta recorrente, logo $k$ é recorrente e
+\[
+  \mathbb{P}(T_k<\infty\mid X_0=k)=1.
+\]
+No evento $\{T_k<\infty\}$, que tem probabilidade $1$ quando $X_0=k$, vale
+$T_k<\infty$ e, pela definição de tempo de primeira passagem, $X_m\neq k$ para
+$1\leqslant m\leqslant T_k-1$ e $X_{T_k}=k$.
+Assim, dos $T_k$ instantes $m=1,2,\ldots,T_k$, exatamente um é passado em $k$,
+a saber, o instante $m=T_k$.
+Segue que $W_k=1$ quase certamente em relação a
+$\mathbb{P}(\cdot\mid X_0=k)$ e, portanto,
+\[
+  \rho_k=\mathbb{E}[W_k\mid X_0=k]=1.
+\]
+
+\smallskip
+\noindent\textbf{Item (b).}
+O tempo entre duas visitas consecutivas a $k$ tem de ser gasto em algum estado,
+e é isso que a identidade seguinte registra.
+Em cada instante $m=1,2,\ldots,T_k$ a cadeia está em um único estado $i$, de
+modo que, somando sobre os estados, $T_k$ é o número total de instantes
+contados por todas as variáveis $W_i$:
+\[
+  T_k=\sum_{i\in S}W_i.
+\]
+A igualdade vale também no evento $\{T_k=+\infty\}$, em que ambos os lados
+valem $+\infty$, pois os termos $W_i$ são inteiros não negativos.
+Tomando esperança condicional e usando a convergência monótona para séries de
+termos não negativos, podemos trocar a esperança e a soma:
+\[
+  \mu_k=\mathbb{E}[T_k\mid X_0=k]
+  =\sum_{i\in S}\mathbb{E}[W_i\mid X_0=k]
+  =\sum_{i\in S}\rho_i.
+\]
+Na etapa seguinte, será útil escrever essas esperanças por meio da fórmula de
+cauda para variáveis inteiras não negativas, discutida nas notas de
+\href{https://mat.unb.br/~cioletti/ensino/momentos-geradoras.pdf}{\emph{Momentos e Funções Geradoras de Momentos}}:
+\[
+  \mathbb{E}[W_i\mid X_0=k]
+  =\sum_{m\geqslant1}\mathbb{P}(X_m=i,\,T_k\geqslant m\mid X_0=k).
+\]
+A identidade $\mu_k=\sum_{i\in S}\rho_i$ vale em $[0,+\infty]$: ela é uma
+igualdade entre elementos de $[0,+\infty]$, e não apenas entre números reais,
+de modo que continua verdadeira quando $\mu_k=+\infty$.
+
+\smallskip
+\noindent\textbf{Item (c).}
+Começamos por escrever $\rho_j$ como uma soma sobre os instantes.
+Combinando a definição de $\rho_j$ com \eqref{eq:rho-visitas} e a fórmula de
+cauda do item anterior, obtemos, para $j\in S$,
+\[
+  \rho_j=\sum_{m\geqslant1}\mathbb{P}(X_m=j,\,T_k\geqslant m\mid X_0=k).
+\]
+O evento $\{T_k\geqslant m\}$ depende apenas de $X_0,X_1,\ldots,X_{m-1}$, pois
+ele significa que a cadeia não passou por $k$ nos instantes
+$1,\ldots,m-1$.
+Podemos então condicionar ao valor de $X_{m-1}$ e aplicar a Propriedade de
+Markov estendida, vista nas notas de
+\href{https://mat.unb.br/~cioletti/ensino/cadeias-markov.pdf}{\emph{Cadeias de Markov}}.
+Dado $\{X_{m-1}=i,\,T_k\geqslant m\}$, a probabilidade de que o passo seguinte
+leve a $j$ é $p_{ij}$, sem nenhuma dependência do passado além do estado
+presente $i$.
+Ora, decompomos pela posição da cadeia em $X_{m-1}$ e escrevemos, para
+$m\geqslant1$,
+\[
+\begin{aligned}
+  \mathbb{P}(X_m=j,\,T_k\geqslant m\mid X_0=k)
+  &=\sum_{i\in S}\mathbb{P}(X_{m-1}=i,\,X_m=j,\,T_k\geqslant m\mid X_0=k)\\[0.2cm]
+  &=\sum_{i\in S}\mathbb{P}(X_m=j\mid X_{m-1}=i,\,T_k\geqslant m,\,X_0=k)\notag\\[0.2cm]
+  &\qquad\times\mathbb{P}(X_{m-1}=i,\,T_k\geqslant m\mid X_0=k)\\[0.2cm]
+  &=\sum_{i\in S}p_{ij}\,\mathbb{P}(X_{m-1}=i,\,T_k\geqslant m\mid X_0=k).
+\end{aligned}
+\]
+Todos os termos dessa soma são não negativos, o que permite somar em $m$ e
+trocar as duas somas:
+\[
+  \rho_j=\sum_{i\in S}\sum_{m\geqslant1}p_{ij}\,
+  \mathbb{P}(X_{m-1}=i,\,T_k\geqslant m\mid X_0=k)
+  =\sum_{i\in S}p_{ij}\sum_{m\geqslant1}
+  \mathbb{P}(X_{m-1}=i,\,T_k\geqslant m\mid X_0=k).
+\]
+Não há aqui nenhum problema de convergência: para séries de termos não
+negativos a ordem das somatórias é irrelevante, e o valor comum, eventualmente
+$+\infty$, é o mesmo em qualquer ordem.
+Fazendo $r=m-1$, o fator $p_{ij}$ sai da soma interna e obtemos
+\[
+  \rho_j=\sum_{i\in S}p_{ij}\sum_{r\geqslant0}
+  \mathbb{P}(X_r=i,\,T_k\geqslant r+1\mid X_0=k).
+\]
+Resta identificar a soma interna com $\rho_i$, e para isso separamos os casos
+$i\neq k$ e $i=k$.
+Se $i\neq k$, a condição $\{T_k\geqslant r+1\}$ diz que a cadeia não passou por
+$k$ nos instantes $1,2,\ldots,r$, de modo que a soma interna percorre
+exatamente os instantes $r=0,1,\ldots,T_k-1$ e conta as visitas a $i$ nesses
+instantes:
+\[
+  \sum_{r\geqslant0}\mathbb{P}(X_r=i,\,T_k\geqslant r+1\mid X_0=k)
+  =\mathbb{E}\Big[\sum_{r=0}^{T_k-1}\mathds{1}_{\{X_r=i\}}\Bigm| X_0=k\Big]
+  =\mathbb{E}[W_i\mid X_0=k]=\rho_i,
+\]
+onde usamos \eqref{eq:W-visitas} na penúltima igualdade.
+Se $i=k$, o termo $r=0$ vale
+$\mathbb{P}(X_0=k\mid X_0=k)=1$, enquanto todos os termos com $r\geqslant1$ se
+anulam, pois $\{T_k\geqslant r+1\}$ com $r\geqslant1$ força $X_r\neq k$.
+Logo a soma interna vale $1$, que é exatamente $\rho_k$ pelo item (a).
+Em ambos os casos a soma interna é $\rho_i$ e concluímos que
+\[
+  \rho_j=\sum_{i\in S}\rho_i\,p_{ij}
+\]
+para todo $j\in S$, isto é, $\rho=\rho P$.
+
+\smallskip
+\noindent\textbf{Item (d).}
+Usaremos o item (a), isto é, $\rho_k=1$, e a irredutibilidade da cadeia.
+Como a cadeia é irredutível, para cada $i\in S$ existem inteiros
+$m,n\geqslant0$ tais que $p_{ik}(m)>0$ e $p_{ki}(n)>0$.
+Do item (c) segue $\rho=\rho P$ e, iterando, $\rho=\rho P^{r}$ para todo
+$r\geqslant0$, com a convenção $P^0=I$.
+Escolhendo $r=m$ e $r=n$ e escrevendo as coordenadas, obtemos
+\[
+  \rho_k=\sum_{i\in S}\rho_i\,p_{ik}(m)
+  \quad\text{e}\quad
+  \rho_i=\sum_{l\in S}\rho_l\,p_{li}(n).
+\]
+Em cada uma dessas somas todos os termos são não negativos.
+Retendo apenas a parcela $i$ na primeira soma e a parcela $k$ na segunda,
+obtemos
+\[
+  \rho_k\geqslant\rho_i\,p_{ik}(m)
+  \quad\text{e}\quad
+  \rho_i\geqslant\rho_k\,p_{ki}(n).
+\]
+Com a convenção $0\cdot(+\infty)=0$, os produtos estão bem definidos mesmo
+quando algum $\rho$ vale $+\infty$.
+Como $\rho_k=1$ e $p_{ik}(m)>0$, a primeira desigualdade mostra que
+$\rho_i\leqslant 1/p_{ik}(m)<+\infty$; como $p_{ki}(n)>0$, a segunda mostra que
+$\rho_i\geqslant p_{ki}(n)>0$.
+Reunindo as duas,
+\[
+  p_{ki}(n)\leqslant\rho_i\leqslant\frac{1}{p_{ik}(m)},
+\]
+o que prova que $0<\rho_i<+\infty$ para todo $i\in S$ e conclui a demonstração
+da proposição.
+
+\subsection{O Lema de Convergência Limitada}\label{subsec:lema-convergencia}
+
+Nesta subseção enunciamos e provamos um lema técnico que permite passar ao
+limite dentro de uma série com infinitos termos. Ele será usado na demonstração
+do teorema de existência e unicidade, quando precisarmos concluir que uma soma
+do tipo $\sum_i\pi_i\alpha_i(n)$ tende a zero a partir do comportamento de cada
+termo, e novamente no teorema da convergência.
+
+\begin{lemma}[Convergência limitada]\label{lem:convergencia-limitada}
+Seja $\lambda=(\lambda_i:i\in S)$ uma distribuição no conjunto enumerável $S$.
+Sejam $\alpha_i(n)$, com $i\in S$ e $n\geqslant1$, números reais tais que
+$|\alpha_i(n)|\leqslant M<\infty$ para todos $i\in S$ e $n$, e suponha ainda que
+\[
+\lim_{n\to\infty}\alpha_i(n)=0 \qquad \text{para todo } i\in S.
+\]
+Então
+\[
+\sum_{i\in S}\lambda_i\alpha_i(n)\longrightarrow0 \qquad \text{quando } n\to\infty.
+\]
+\end{lemma}
+
+\begin{proof}
+Como $\lambda_i\geqslant0$ e $\sum_i\lambda_i=1$, a série que define a soma é
+absolutamente convergente para cada $n$, de modo que $\sum_{i\in S}$ está bem
+definida e não depende da ordem dos termos.
+
+Fixemos um subconjunto finito $F$ de $S$ e separemos a soma em duas partes, a
+que percorre $F$ e a que percorre o complementar. Pela desigualdade triangular e
+pela cota $|\alpha_i(n)|\leqslant M$, obtemos
+\begin{align*}
+\sum_{i\in S}\bigl|\lambda_i\alpha_i(n)\bigr|
+&\leqslant\sum_{i\in F}\lambda_i\,|\alpha_i(n)|+M\sum_{i\notin F}\lambda_i
+\\[0.3cm]
+&\longrightarrow M\sum_{i\notin F}\lambda_i
+\qquad\text{quando } n\to\infty,
+\\[0.3cm]
+&\longrightarrow 0 \qquad\text{quando } F\uparrow S.
+\end{align*}
+
+O primeiro limite usa apenas que $F$ é finito: a soma sobre $F$ tem um número
+fixo de parcelas e, em cada uma delas, $\lambda_i|\alpha_i(n)|\to0$ porque
+$\alpha_i(n)\to0$. O segundo limite usa que $\lambda$ é uma distribuição: a
+cauda $\sum_{i\notin F}\lambda_i$ é o resto de uma série convergente de termos
+não negativos e, portanto, tende a zero quando $F$ cresce para todo o $S$.
+
+Concluímos do exposto que, dado $\varepsilon>0$, existe um subconjunto finito
+$F$ com $M\sum_{i\notin F}\lambda_i<\varepsilon/2$ e, para esse $F$ fixado,
+existe $N$ tal que $\sum_{i\in F}\lambda_i|\alpha_i(n)|<\varepsilon/2$ para todo
+$n\geqslant N$. Logo
+\[
+\Bigl|\sum_{i\in S}\lambda_i\alpha_i(n)\Bigr|
+\leqslant\sum_{i\in S}\bigl|\lambda_i\alpha_i(n)\bigr|<\varepsilon
+\qquad\text{para todo } n\geqslant N,
+\]
+o que é a convergência anunciada.
+\end{proof}
+
+Vale a pena reconhecer a estrutura do argumento: a limitação uniforme controla a
+cauda da série por um múltiplo de $\sum_{i\notin F}\lambda_i$, e o decaimento
+termo a termo controla o pedaço finito. Essa é a mesma ideia do teorema da
+convergência limitada da teoria da integração: lá, a soma é substituída por uma
+integral e a limitação uniforme autoriza a troca do limite pela integral. Aqui
+a função limite é identicamente nula, de modo que a conclusão se reduz a dizer
+que a soma tende a zero.
+
+\subsection{A Prova do Teorema de Existência e Unicidade}\label{subsec:prova-existencia}
+
+Passamos agora à demonstração do \Cref{thm:existencia-invariante}. A prova tem
+duas partes independentes. Na primeira, supomos a existência de um estado
+positivamente recorrente e construímos, a partir de $\rho$ e da
+\Cref{prop:rho-invariante}, a distribuição invariante. Na segunda,
+partimos de uma distribuição invariante arbitrária $\pi$ e mostramos que ela
+força todos os estados a serem positivamente recorrentes, com
+$\pi_i=\mu_i^{-1}$. Como consequência, a distribuição invariante fica
+determinada e é única.
+
+\smallskip
+\noindent\textbf{Parte (a).} Suponhamos que $k\in S$ seja positivamente
+recorrente, de modo que $\mu_k<\infty$. Como $k$ é recorrente e a cadeia é
+irredutível, a propriedade de classe da recorrência mostra que todos os estados
+são recorrentes; logo a \Cref{prop:rho-invariante} é aplicável. Seja $\rho$ a
+família definida em
+\eqref{eq:rho-visitas}. Pela \Cref{prop:rho-invariante}(b) e (c), $\rho$
+satisfaz $\rho=\rho P$ e, além disso, $\sum_{i\in S}\rho_i=\mu_k$, identidade
+que vale em $[0,+\infty]$. Podemos então normalizar
+\[
+  \pi_i=\frac{1}{\mu_k}\,\rho_i, \qquad i\in S.
+\]
+Como $\rho_i\geqslant0$ e $\mu_k<\infty$, os números $\pi_i$ são não
+negativos e
+\[
+  \sum_{i\in S}\pi_i=\frac{1}{\mu_k}\sum_{i\in S}\rho_i=1,
+\]
+de modo que $\pi$ é uma distribuição de probabilidade em $S$. Por outro
+lado, a linearidade do produto de matrizes (aqui, apenas uma soma de termos não
+negativos) dá
+\[
+  \pi=\frac{1}{\mu_k}\rho=\frac{1}{\mu_k}\rho P=\pi P.
+\]
+Assim, $\pi$ satisfaz \eqref{eq:invariante-piP} e é uma distribuição
+invariante da cadeia. Isso conclui a parte (a).
+
+\medskip
+\noindent\textbf{Parte (b).} Suponhamos agora que $\pi$ seja uma distribuição
+invariante qualquer da cadeia. Vamos mostrar, em três etapas, que todos os
+estados são positivamente recorrentes e que $\pi_i=\mu_i^{-1}$ para todo
+$i\in S$.
+
+\smallskip
+\noindent\textbf{Primeira etapa: positividade de $\pi$.} Mostremos
+primeiro que
+\[
+  \pi_i>0 \qquad \text{para todo } i\in S.
+\]
+Como $\sum_{i\in S}\pi_i=1$, existe $k\in S$ com $\pi_k>0$. Seja
+$i\in S$. Pela irredutibilidade, existe $m\geqslant1$ tal que
+$p_{ki}(m)>0$. Como $\pi=\pi P$, iterando \eqref{eq:invariante-piP}
+obtemos $\pi=\pi P^m$. Daí, lembrando que as entradas de $P^m$ são não
+negativas,
+\[
+  \pi_i=\sum_{j\in S}\pi_j\,p_{ji}(m)\geqslant \pi_k\,p_{ki}(m)>0,
+\]
+pois todos os termos da soma são não negativos e retivemos apenas o termo
+$j=k$. Fica assim provado que $\pi$ tem massa estritamente positiva em cada
+estado.
+
+\smallskip
+\noindent\textbf{Segunda etapa: todos os estados são recorrentes.} Pela
+irredutibilidade, ou todos os estados são transientes, ou todos são recorrentes;
+esse é o resultado de propriedade de classe demonstrado nas notas de
+\href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência
+e Transiência}}. Suponhamos, por absurdo, que todos os estados sejam
+transientes. Naquelas mesmas notas provamos que, nesse caso, as probabilidades
+de transição decaem:
+\[
+  p_{ij}(n)\longrightarrow0 \qquad (n\to\infty), \qquad i,j\in S.
+\]
+Como $\pi=\pi P^n$ para todo $n\geqslant1$, temos, para cada $j\in S$,
+\[
+  \pi_j=\sum_{i\in S}\pi_i\,p_{ij}(n).
+\]
+Se $S$ é finito, basta fazer $n\to\infty$ na soma, que é finita, e usar
+$p_{ij}(n)\to0$ para concluir $\pi_j=0$. Se $S$ é infinito, a passagem ao
+limite dentro da série exige um argumento adicional, fornecido pelo
+\Cref{lem:convergencia-limitada}: tomamos $\lambda_i=\pi_i$ e
+$\alpha_i(n)=p_{ij}(n)$, de modo que $|\alpha_i(n)|\leqslant1$ e
+$\alpha_i(n)\to0$ para cada $i$, com $\sum_i\lambda_i=1<\infty$; o lema
+garante então que a série tende a $0$. Em ambos os casos obtemos
+$\pi_j=0$, o que contradiz a positividade estabelecida na primeira etapa.
+Logo, nossa suposição é falsa: todos os estados são recorrentes e, em
+particular, $i$ é recorrente.
+
+\smallskip
+\noindent\textbf{Terceira etapa: o truque da estacionariedade.} Vamos agora relacionar
+$\mu_i$ com $\pi_i$. Suponhamos que $X_0$ tenha distribuição $\pi$. Como
+$\pi$ é invariante, $X_n$ tem distribuição $\pi$ para todo $n$; mais do
+que isso, toda a lei da sequência $\mathbf{X}$ é invariante por um
+deslocamento de um passo. Em outras palavras,
+\begin{equation}\label{eq:estacoes-deslizantes}
+  (X_1,X_2,\ldots,X_{n-1}) \ \text{ e } \ (X_0,X_1,\ldots,X_{n-2})
+  \ \text{ têm a mesma distribuição conjunta,}
+\end{equation}
+para todo $n\geqslant2$. Para verificar \eqref{eq:estacoes-deslizantes},
+basta calcular a probabilidade de um cilindro. Dados
+$i_1,\ldots,i_{n-1}\in S$, o condicionamento a $X_0$ e a propriedade de
+Markov dão
+\[
+  \mathbb{P}(X_1=i_1,\ldots,X_{n-1}=i_{n-1})
+  =\sum_{i\in S}\pi_i\,p_{i,i_1}p_{i_1,i_2}\cdots p_{i_{n-2},i_{n-1}},
+\]
+e a soma em $i$ de $\pi_i\,p_{i,i_1}$ é exatamente $(\pi P)_{i_1}=\pi_{i_1}$,
+pela invariância de $\pi$. Logo
+\[
+  \mathbb{P}(X_1=i_1,\ldots,X_{n-1}=i_{n-1})
+  =\pi_{i_1}p_{i_1,i_2}\cdots p_{i_{n-2},i_{n-1}}
+  =\mathbb{P}(X_0=i_1,\ldots,X_{n-2}=i_{n-1}),
+\]
+que é a igualdade das distribuições conjuntas. Essa é a única propriedade de
+$\pi$ usada nesta etapa: sob a distribuição invariante, a lei da sequência
+não muda quando deslocamos o tempo de um passo.
+
+Definamos, para $r\geqslant0$,
+\[
+  a_r=\mathbb{P}(X_m\neq i \text{ para } 0\leqslant m\leqslant r).
+\]
+Vamos calcular $\mathbb{P}(T_i\geqslant n,\,X_0=i)$. Para $n=1$, o evento
+$\{T_i\geqslant1\}$ é certo, logo
+\[
+  \mathbb{P}(T_i\geqslant1,\,X_0=i)=\mathbb{P}(X_0=i)=\pi_i.
+\]
+Para $n\geqslant2$, escrevemos o evento $\{T_i\geqslant n\}$ como
+$\{X_m\neq i \text{ para } 1\leqslant m\leqslant n-1\}$ e separamos o caso
+$X_0=i$ do caso $X_0\neq i$:
+\[
+  \begin{aligned}
+    \mathbb{P}(T_i\geqslant n,\,X_0=i)
+    &=\mathbb{P}\bigl(X_0=i,\ X_m\neq i\ (1\leqslant m\leqslant n-1)\bigr)\\[0.3cm]
+    &=\mathbb{P}\bigl(X_m\neq i\ (1\leqslant m\leqslant n-1)\bigr)
+      -\mathbb{P}\bigl(X_m\neq i\ (0\leqslant m\leqslant n-1)\bigr)\\[0.3cm]
+    &=\mathbb{P}\bigl(X_m\neq i\ (0\leqslant m\leqslant n-2)\bigr)
+      -\mathbb{P}\bigl(X_m\neq i\ (0\leqslant m\leqslant n-1)\bigr)\\[0.3cm]
+    &=a_{n-2}-a_{n-1},
+  \end{aligned}
+\]
+Na passagem da segunda para a terceira linha usamos \eqref{eq:estacoes-deslizantes}:
+o evento ``nenhuma visita a $i$ nos instantes $1,\ldots,n-1$'' tem a mesma
+probabilidade que o evento ``nenhuma visita a $i$ nos instantes
+$0,\ldots,n-2$''; na última linha usamos apenas a definição de $a_r$.
+Observe que a diferença é não negativa, como deve ser, pois
+$\{X_m\neq i \text{ para } 0\leqslant m\leqslant n-1\}$ está contido em
+$\{X_m\neq i \text{ para } 0\leqslant m\leqslant n-2\}$ e portanto
+$a_{n-1}\leqslant a_{n-2}$.
+
+Para somar em $n$, usamos a fórmula de cauda para variáveis que tomam valores
+nos inteiros não negativos, já estabelecida nas notas de
+\href{https://mat.unb.br/~cioletti/ensino/momentos-geradoras.pdf}{\emph{Momentos
+e Funções Geradoras de Momentos}}: $\mathbb{E}[T_i\mid X_0=i]=\sum_{n\geqslant1}\mathbb{P}(T_i\geqslant n\mid X_0=i)$.
+Multiplicando por $\pi_i=\mathbb{P}(X_0=i)$ e trocando a esperança pela soma
+(possível porque todos os termos são não negativos, por convergência monótona),
+obtemos
+\[
+  \pi_i\mu_i
+  =\mathbb{P}(X_0=i)\sum_{n\geqslant1}\mathbb{P}(T_i\geqslant n\mid X_0=i)
+  =\sum_{n\geqslant1}\mathbb{P}(T_i\geqslant n,\,X_0=i),
+\]
+identidade que vale em $[0,+\infty]$, inclusive quando $\mu_i=+\infty$.
+Substituindo os valores calculados acima,
+\[
+  \pi_i\mu_i=\pi_i+\sum_{n\geqslant2}\bigl(a_{n-2}-a_{n-1}\bigr)
+  =\pi_i+a_0-\lim_{n\to\infty}a_n
+  =1-\lim_{n\to\infty}a_n,
+\]
+pois a soma é telescópica e $a_0=\mathbb{P}(X_0\neq i)=1-\pi_i$. Registramos
+essa relação:
+\begin{equation}\label{eq:pi-mu}
+  \pi_i\mu_i=1-\lim_{n\to\infty}a_n.
+\end{equation}
+
+Resta identificar o limite. A sequência $a_r$ é decrescente e os eventos
+$\{X_m\neq i \text{ para } 0\leqslant m\leqslant r\}$ decrescem para
+$\{X_m\neq i \text{ para todo } m\geqslant0\}$, de modo que, por continuidade
+de cima,
+\[
+  \lim_{n\to\infty}a_n=\mathbb{P}(X_m\neq i \text{ para todo } m\geqslant0).
+\]
+Como $i$ é recorrente, o \Cref{lem:visita-garantida} garante que
+$\mathbb{P}(T_i<\infty)=1$ qualquer que seja a distribuição inicial, em
+particular $\mathbb{P}(T_i<\infty\mid X_0=i)=1$. O evento
+$\{X_m\neq i \text{ para todo } m\geqslant0\}$ está contido em
+$\{T_i=\infty\}$, que tem probabilidade nula. Logo
+$\lim_{n\to\infty}a_n=0$. Voltando a \eqref{eq:pi-mu},
+\[
+  \pi_i\mu_i=1.
+\]
+Como $\pi_i>0$, segue $\mu_i=\pi_i^{-1}<\infty$: o estado $i$ é
+positivamente recorrente. Como $i\in S$ era arbitrário, todos os estados são
+positivamente recorrentes. Além disso, a igualdade $\pi_i=\mu_i^{-1}$
+determina $\pi_i$ de maneira única a partir dos tempos médios de retorno, o
+que conclui a prova da parte (b) e, com ela, a prova do
+\Cref{thm:existencia-invariante}.
+
+\smallskip
+\noindent\textbf{Conclusão da prova do teorema de propriedade de classe.}
+Podemos agora concluir o item (c) do \Cref{thm:propriedade-classe-periodo},
+que havíamos deixado em suspenso. Suponhamos que $i$ seja positivamente
+recorrente e que $i\leftrightarrow j$, e seja $C=\{k\in S: i\leftrightarrow k\}$
+a classe de comunicação de $i$. Como $i$ é recorrente, o teorema de
+propriedade de classe das notas de
+\href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência
+e Transiência}}, que também estabelece que toda classe recorrente é fechada,
+garante que $C$ é fechada: não há transição de um estado de
+$C$ para um estado fora de $C$. A cadeia restrita a $C$, com matriz de
+transição
+\[
+  P_C=(p_{kl})_{k,l\in C},
+\]
+está, portanto, bem definida e é uma matriz estocástica, já que as linhas
+relativas a estados de $C$ somam $1$ dentro de $C$. Além disso, essa
+cadeia restrita é irredutível, pois dois estados quaisquer de $C$ se
+comunicam em $S$ por caminhos que não podem sair de $C$ (a classe é
+fechada) e, portanto, se comunicam dentro de $C$. O estado $i$ continua
+positivamente recorrente na cadeia restrita, porque o tempo de primeira
+passagem $T_i$ e sua esperança não dependem dos estados fora de $C$.
+Aplicando o item (a) do \Cref{thm:existencia-invariante} à cadeia restrita,
+obtemos uma distribuição invariante para ela; aplicando em seguida o item (b)
+do mesmo teorema, concluímos que todos os estados de $C$ são positivamente
+recorrentes na cadeia restrita. Em particular, $j$ é positivamente
+recorrente. Como $j$ era um estado arbitrário da classe, fica provado o item
+(c) e encerra-se a demonstração do \Cref{thm:propriedade-classe-periodo}.
+
+\subsection{Exercícios}\label{subsec:exercicios-invariantes}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=1.3cm, y=1.3cm, font=\small]
+    % grelha 3x3: arestas horizontais
+    \draw[black!80, line width=0.8pt] (0,0) -- (2,0) -- (4,0);
+    \draw[black!80, line width=0.8pt] (0,2) -- (2,2) -- (4,2);
+    \draw[black!80, line width=0.8pt] (0,4) -- (2,4) -- (4,4);
+    % arestas verticais
+    \draw[black!80, line width=0.8pt] (0,0) -- (0,2) -- (0,4);
+    \draw[black!80, line width=0.8pt] (2,0) -- (2,2) -- (2,4);
+    \draw[black!80, line width=0.8pt] (4,0) -- (4,2) -- (4,4);
+    % diagonais: quadrado superior esquerdo e quadrado inferior direito
+    \draw[black!80, line width=0.8pt] (0,2) -- (2,4);
+    \draw[black!80, line width=0.8pt] (2,0) -- (4,2);
+
+    % vértices
+    \foreach \x in {0,2,4}{
+      \foreach \y in {0,2,4}{
+        \fill[teal] (\x,\y) circle (2.1pt);
+      }
+    }
+
+    % rótulos destacados
+    \node[below=3pt, font=\small, text=teal!85!black] at (0,0) {$A$};
+    \node[below=3pt, font=\small, text=teal!85!black] at (2,0) {$B$};
+  \end{tikzpicture}
+  \caption{Grafo do passeio simétrico do exercício. O grafo tem nove vértices
+  dispostos em grade $3\times 3$, e cada aresta representa uma transição possível
+  do passeio simétrico entre vértices vizinhos da grade, incluindo as duas
+  diagonais dos quadrados superior esquerdo e inferior direito. Os vértices $A$
+  (base esquerda) e $B$ (base central) são, respectivamente, o vértice inicial e o
+  vértice cujas visitas devem ser contadas no item (ii) do exercício.}
+  \label{fig:grafo-exercicio}
+\end{figure}
+\begin{exercise}[Passeio em um grafo]\label{exercise:grafo-invariante}
+Uma partícula parte do vértice $A$ e executa um passeio aleatório simétrico no
+grafo representado na \Cref{fig:grafo-exercicio}. A cada passo ela se desloca
+para um dos vizinhos do vértice em que se encontra, escolhido uniformemente ao
+acaso.
+
+\begin{enumerate}
+  \item[(i)] Determine a distribuição invariante da cadeia.
+  \item[(ii)] Determine o número médio de visitas ao vértice $B$ antes de o
+  passeio retornar a $A$. O \Cref{cor:visitas-entre-retornos} pode ser usado
+  aqui.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Passeio simétrico na reta]\label{exercise:passeio-nulo}
+Considere o passeio aleatório simétrico na reta $\mathbb{Z}$. Mostre que toda
+distribuição invariante $\pi=(\pi_n:n\in\mathbb{Z})$ satisfaz
+\[
+\pi_n=\tfrac12\bigl(\pi_{n-1}+\pi_{n+1}\bigr) \qquad \text{para todo } n\in\mathbb{Z},
+\]
+e deduza que o passeio é nulo recorrente. Na dedução, use o
+\Cref{thm:existencia-invariante} e o fato de que uma solução não negativa e
+somável da equação harmônica acima é identicamente nula.
+\end{exercise}
+
+\section{Convergência ao Equilíbrio}\label{sec:convergencia-equilibrio}
+
+\subsection{O Teorema da Convergência}\label{subsec:teorema-convergencia}
+
+O resultado principal da teoria das cadeias de Markov a tempo discreto é que,
+sob condições razoáveis, a distribuição da cadeia converge para a única
+distribuição invariante. Já sabemos que a sequência $X_n$ em geral não
+converge: o que se acomoda é a sua distribuição. Vamos agora precisar sob
+quais hipóteses essa acomodação ocorre, e qual é o limite. A demonstração usa
+uma técnica engenhosa, o acoplamento, que consiste em construir duas cópias da
+cadeia no mesmo espaço de probabilidade e em compará-las a partir do instante
+em que elas se encontram.
+
+Antes de enunciar o teorema, o exemplo a seguir descreve, em um problema
+concreto de adivinhação, o mecanismo de acoplamento que será usado na prova.
+
+\begin{example}[O jogo de acoplamento]
+\label{ex:jogo-acoplamento}
+Um baralho é embaralhado e as cartas são distribuídas uma a uma, com a face
+para cima. Pede-se a uma pessoa que escolha, em segredo, uma carta entre as
+primeiras seis ou sete, digamos. Se o valor nominal dessa carta é $m$ (ás
+valendo $1$ e figuras valendo $10$), deixamos passar as $m-1$ cartas seguintes
+e pedimos que ela anote o valor nominal da $m$-ésima carta depois da escolhida,
+isto é, da carta que vem logo depois das que passaram. Repetindo a regra,
+cada carta anotada determina a carta seguinte da sequência, até que se chegue a
+uma carta cujo valor $X$, digamos, seja maior do que o
+número de cartas restantes. Essa carta é a última da sequência, e chamamos $X$
+de escore da pessoa.
+
+Ainda assim, com probabilidade alta conseguimos adivinhar o escore. Procedemos
+assim: seguimos as mesmas regras, começando, para simplificar, pela primeira
+carta, e obtemos um escore $Y$. Com probabilidade alta, $X=Y$.
+
+Por que isso acontece? Suponha que a pessoa escolha a $m_1$-ésima carta, depois
+a $m_2$-ésima, e assim por diante, enquanto nós escolhemos a $n_1$-ésima (com
+$n_1=1$), depois a $n_2$-ésima, etc. Se $m_i=n_j$ para algum par $i,j$, então,
+a partir dessa carta, os dois percursos coincidem para sempre: o valor lido é o
+mesmo, o salto determinado por esse valor é o mesmo e as etapas seguintes
+também coincidem. Nesse caso dizemos que os dois percursos estão presos um ao
+outro. A primeira vez em que isso ocorre é o instante em que o acoplamento
+ocorre.
+
+Antes do acoplamento, sempre que as duas posições estão próximas o suficiente
+para que os intervalos de destino se intersectem, existe uma probabilidade
+positiva de que ambas cheguem à etapa seguinte exatamente na mesma carta. Em um modelo idealizado de baralho infinito em que
+cada etapa oferece, de forma independente, uma oportunidade de acoplamento com
+probabilidade pelo menos $\delta>0$, o acoplamento ocorreria quase certamente
+após um número finito de etapas. Para um baralho comum de $52$
+cartas, a sequência termina antes que essa garantia assintótica tenha tempo de
+se impor, mas ainda assim há uma chance razoável de que o acoplamento ocorra
+antes de a última carta ser distribuída. É essa chance que explica por que o
+palpite $Y$ coincide com o escore $X$ com probabilidade alta.
+\end{example}
+
+\begin{theorem}[Teorema da convergência]\label{thm:convergencia-equilibrio}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov em $S$
+aperiódica, irredutível e positivamente recorrente. Então, para todos
+$i,j\in S$,
+\[
+p_{ij}(n)\longrightarrow\pi_j
+\qquad\text{quando } n\to\infty,
+\]
+onde $\pi$ é a única distribuição invariante da cadeia.
+\end{theorem}
+
+\begin{proof}
+A prova usa o acoplamento. Construímos um par ordenado
+$\mathbf{Z}=(\mathbf{X},\mathbf{Y})$ de cadeias de Markov independentes
+$\mathbf{X}=(X_n)_{n\geqslant0}$ e $\mathbf{Y}=(Y_n)_{n\geqslant0}$, ambas
+com espaço de estados $S$ e matriz de transição $P$. O processo
+$\mathbf{Z}=(Z_n)_{n\geqslant0}$ é definido por $Z_n=(X_n,Y_n)$.
+
+Antes de qualquer outra coisa, precisamos saber que $\mathbf{Z}$ é uma cadeia
+de Markov em $S\times S$. Isso é consequência direta da independência das duas
+coordenadas: o futuro do par depende do passado do par apenas através do par
+no instante presente, e cada coordenada evolui de acordo com a sua própria
+propriedade de Markov. As probabilidades de transição se calculam assim:
+\begin{equation}\label{eq:acoplamento}
+\begin{aligned}
+p_{(i,j),(k,l)}
+&= \mathbb{P}\bigl(Z_{n+1}=(k,l)\mid Z_n=(i,j)\bigr) \\[0.2cm]
+&= \mathbb{P}\bigl(X_{n+1}=k\mid X_n=i\bigr)\,
+   \mathbb{P}\bigl(Y_{n+1}=l\mid Y_n=j\bigr) \\[0.2cm]
+&= p_{ik}\,p_{jl},
+\end{aligned}
+\end{equation}
+onde a passagem da primeira para a segunda linha é a independência de
+$\mathbf{X}$ e $\mathbf{Y}$. A homogeneidade no tempo de $\mathbf{Z}$ segue da
+homogeneidade de $\mathbf{X}$ e de $\mathbf{Y}$, de modo que
+$p_{(i,j),(k,l)}$ de fato não depende de $n$.
+
+Passemos à irredutibilidade de $\mathbf{Z}$. Como $\mathbf{X}$ é irredutível e
+aperiódica, o corolário do \Cref{lem:positividade-eventual} garante que, para
+todos $i,k\in S$, existe $N_{ik}$ tal que $p_{ik}(n)>0$ para todo
+$n\geqslant N_{ik}$. Dados então $i,j,k,l\in S$, tomando
+$N=\max\{N_{ik},N_{jl}\}$ obtemos
+\[
+p_{(i,j),(k,l)}(n)=p_{ik}(n)\,p_{jl}(n)>0
+\qquad\text{para todo } n\geqslant N,
+\]
+o que mostra que $(i,j)$ leva a $(k,l)$ e, pela arbitrariedade dos pares, que
+$\mathbf{Z}$ é irredutível. \emph{Somente aqui usamos a aperiodicidade}: ela
+serve unicamente para tornar $\mathbf{Z}$ irredutível. Observe que a
+irredutibilidade de $\mathbf{Z}$ é mais forte que a de $\mathbf{X}$, pois
+permite acoplar a partir de qualquer par de estados iniciais, e não apenas a
+partir de dois estados que já se comunicam.
+
+Suponhamos agora que $\mathbf{X}$ seja positivamente recorrente. Pelo
+\Cref{thm:existencia-invariante}, $\mathbf{X}$ possui uma única distribuição
+invariante $\pi$. Vamos verificar que $\mathbf{Z}$ herda uma distribuição
+invariante, dada pelo produto das coordenadas. Seja
+$\nu=(\nu_{ij})_{i,j\in S}$ definida por
+\[
+\nu_{ij}=\pi_i\pi_j.
+\]
+Para checar a invariância, calculamos, usando \eqref{eq:acoplamento} e a
+invariância de $\pi$,
+\[
+\sum_{i,j\in S}\nu_{ij}\,p_{(i,j),(k,l)}
+= \sum_{i\in S}\pi_i p_{ik}\sum_{j\in S}\pi_j p_{jl}
+= \pi_k\pi_l
+= \nu_{kl},
+\]
+para todos $k,l\in S$. Além disso,
+\[
+\sum_{i,j\in S}\nu_{ij}=\sum_{i\in S}\pi_i\sum_{j\in S}\pi_j=1,
+\]
+de modo que $\nu$ é uma distribuição. Assim, $\mathbf{Z}$ é irredutível e
+possui distribuição invariante; pelo item~(b) do
+\Cref{thm:existencia-invariante}, todos os seus estados são positivamente
+recorrentes e, em particular, $\mathbf{Z}$ é recorrente.
+
+Fixemos $s\in S$ e consideremos o instante em que as duas coordenadas se
+encontram pela primeira vez no mesmo estado $s$:
+\[
+T=\min\{n\geqslant1:Z_n=(s,s)\},
+\]
+com a convenção $T=+\infty$ se o mínimo não existir. Este é o tempo de
+primeira passagem de $\mathbf{Z}$ pelo estado $(s,s)$, no sentido já fixado
+nas notas de \href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência e Transiência}}. Como $\mathbf{Z}$ é
+irredutível e recorrente, o lema da visita garantida
+(\Cref{lem:visita-garantida}) se aplica e nos dá
+\[
+\mathbb{P}\bigl(T<\infty\mid Z_0=(i,j)\bigr)=1,
+\]
+quaisquer que sejam $i,j\in S$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=0.9cm, y=1cm, >=Stealth, font=\small]
+    % eixos
+    \draw[->, black!65, line width=0.6pt] (0,0) -- (13.0,0)
+      node[below right=1pt, font=\small, text=text] {$n$};
+    \draw[->, black!65, line width=0.6pt] (0,0) -- (0,6.3)
+      node[above=2pt, font=\small, text=text] {$S$};
+
+    % nível s
+    \draw[black!45, densely dotted, line width=0.5pt] (0,3.0) -- (12.6,3.0);
+    \node[left=3pt, font=\small, text=text] at (0,3.0) {$s$};
+
+    % instante T
+    \draw[black!55, densely dotted, line width=0.55pt] (7,0) -- (7,3.0);
+    \node[below=3pt, font=\small, text=text] at (7,0) {$T$};
+
+    % cadeia X (contínua, teal)
+    \draw[teal, line width=1.1pt]
+      (0,3.0) -- (1,3.9) -- (2,4.9) -- (3,4.3) -- (4,3.2) -- (5,1.6) -- (6,2.5) -- (7,3.0);
+    \draw[teal, line width=1.1pt]
+      (7,3.0) -- (8,2.7) -- (9,1.7) -- (10,2.6) -- (11,1.4) -- (12,2.3);
+
+    % cadeia Y (tracejada, cinza)
+    \draw[black!65, densely dashed, line width=0.7pt]
+      (0,1.0) -- (1,1.7) -- (2,1.0) -- (3,1.1) -- (4,0.8) -- (5,1.2) -- (6,1.6) -- (7,3.0);
+    \draw[black!65, densely dashed, line width=0.7pt]
+      (7,3.0) -- (8,3.5) -- (9,3.9) -- (10,3.2) -- (11,3.7) -- (12,3.4);
+
+    % pontos nos instantes visitados por X
+    \foreach \p in {(0,3.0),(1,3.9),(2,4.9),(3,4.3),(4,3.2),(5,1.6),(6,2.5),
+                    (8,2.7),(9,1.7),(10,2.6),(11,1.4),(12,2.3)}{
+      \fill[teal] \p circle (1.5pt);
+    }
+    % pontos nos instantes visitados por Y
+    \foreach \p in {(0,1.0),(1,1.7),(2,1.0),(3,1.1),(4,0.8),(5,1.2),(6,1.6),
+                    (8,3.5),(9,3.9),(10,3.2),(11,3.7),(12,3.4)}{
+      \fill[black!65] \p circle (1.5pt);
+    }
+    % ponto de encontro em (T,s)
+    \fill[white] (7,3.0) circle (3.1pt);
+    \fill[teal] (7,3.0) circle (1.9pt);
+
+    % legenda interna
+    \draw[teal, line width=1.1pt] (9.2,5.95) -- (10.4,5.95)
+      node[right=2pt, font=\scriptsize, text=text] {cadeia $X$};
+    \draw[black!65, densely dashed, line width=0.7pt] (9.2,5.40) -- (10.4,5.40)
+      node[right=2pt, font=\scriptsize, text=text] {cadeia $Y$};
+  \end{tikzpicture}
+  \caption{Acoplamento de duas cadeias de Markov até o primeiro instante de
+  encontro. As cadeias $X$ (linha contínua, em teal) e $Y$ (linha tracejada, em
+  cinza) evoluem independentemente e se encontram no estado $s$ no instante
+  $T$, assinalado pela linha pontilhada vertical. Depois de $T$, ambas evoluem
+  a partir de $s$ segundo a mesma matriz de transição, sem que suas trajetórias
+  precisem coincidir. Condicionadas ao evento $\{T\leqslant n\}$, as variáveis
+  $X_n$ e $Y_n$ têm a mesma distribuição.}
+  \label{fig:acoplamento}
+\end{figure}
+
+A ideia central da prova é a seguinte observação, ilustrada na
+\Cref{fig:acoplamento}. O instante $T$ é um tempo de
+parada para $\mathbf{Z}$, pois a ocorrência de $\{T\leqslant n\}$ é decidida
+por $Z_0,Z_1,\ldots,Z_n$. Pela Propriedade Forte de Markov, discutida nas
+notas de
+\href{https://mat.unb.br/~cioletti/ensino/tempo-parada-markov-forte.pdf}{\emph{Tempos
+de Parada e a Propriedade Forte de Markov}}, condicionado ao evento
+$\{T\leqslant n\}$, as variáveis $X_n$ e $Y_n$ têm a mesma distribuição
+condicional. De fato, para $1\leqslant t\leqslant n$, condicionando em
+$\{T=t\}$ e usando que $Z_t=(s,s)$, cada coordenada recomeça em $s$ no instante
+$t$ e evolui por $n-t$ passos com a mesma matriz de transição, de modo que
+\[
+\begin{aligned}
+\mathbb{P}\bigl(X_n=k,\,T=t\mid Z_0=(i,j)\bigr)
+&=\mathbb{P}\bigl(T=t\mid Z_0=(i,j)\bigr)\,p_{sk}(n-t)\\[0.2cm]
+&=\mathbb{P}\bigl(Y_n=k,\,T=t\mid Z_0=(i,j)\bigr).
+\end{aligned}
+\]
+Somando em $t=1,\ldots,n$ e dividindo por
+$\mathbb{P}(T\leqslant n\mid Z_0=(i,j))$, obtemos a igualdade das
+distribuições condicionais dado $\{T\leqslant n\}$. Usaremos isso, junto com a
+finitude de $T$, para mostrar que as distribuições limite de $X_n$ e de $Y_n$
+não dependem dos pontos de partida.
+
+Escrevamos a conta em detalhe. Para $k\in S$ e $n\geqslant0$,
+\begin{align*}
+p_{ik}(n)
+&= \mathbb{P}\bigl(X_n=k\mid Z_0=(i,j)\bigr) \\[0.2cm]
+&= \mathbb{P}\bigl(X_n=k,\ T\leqslant n\mid Z_0=(i,j)\bigr)
+ + \mathbb{P}\bigl(X_n=k,\ T>n\mid Z_0=(i,j)\bigr) \\[0.2cm]
+&= \mathbb{P}\bigl(Y_n=k,\ T\leqslant n\mid Z_0=(i,j)\bigr)
+ + \mathbb{P}\bigl(X_n=k,\ T>n\mid Z_0=(i,j)\bigr),
+\end{align*}
+onde o último passo usa o fato, decorrente da Propriedade Forte de Markov,
+de que $X_n$ e $Y_n$ têm a mesma distribuição condicional dado
+$\{T\leqslant n\}$. Limitando cada parcela por cima, obtemos
+\begin{align*}
+p_{ik}(n)
+&\leqslant \mathbb{P}\bigl(Y_n=k\mid Z_0=(i,j)\bigr)
+ + \mathbb{P}\bigl(T>n\mid Z_0=(i,j)\bigr) \\[0.2cm]
+&= p_{jk}(n)+\mathbb{P}\bigl(T>n\mid Z_0=(i,j)\bigr).
+\end{align*}
+Repetindo o argumento com os papéis de $i$ e de $j$ trocados, e combinando as
+duas desigualdades, chegamos a
+\[
+\bigl|p_{ik}(n)-p_{jk}(n)\bigr|
+\leqslant \mathbb{P}\bigl(T>n\mid Z_0=(i,j)\bigr)
+\longrightarrow 0
+\qquad\text{quando } n\to\infty,
+\]
+sendo a convergência para zero consequência de
+$\mathbb{P}(T<\infty\mid Z_0=(i,j))=1$. Em particular, para todos
+$i,j,k\in S$,
+\[
+p_{ik}(n)-p_{jk}(n)\longrightarrow 0
+\qquad\text{quando } n\to\infty.
+\]
+Assim, se o limite $\lim_{n\to\infty}p_{ik}(n)$ existir, ele não pode depender
+da escolha de $i$.
+
+Resta mostrar que o limite existe. É aqui que entra a distribuição
+invariante, pela qual ``misturamos'' todos os pontos de partida possíveis.
+Escrevemos $\pi_k=\sum_{i\in S}\pi_i p_{ik}(n)$, que é apenas a identidade
+$\pi=\pi P^n$, e subtraímos $p_{jk}(n)$, que não depende de $i$:
+\[
+\pi_k-p_{jk}(n)
+= \sum_{i\in S}\pi_i\bigl[p_{ik}(n)-p_{jk}(n)\bigr]
+\longrightarrow 0
+\qquad\text{quando } n\to\infty.
+\]
+A passagem ao limite é legítima pelo lema da convergência limitada
+(\Cref{lem:convergencia-limitada}), aplicado com
+$\lambda_i=\pi_i$ e
+$\alpha_i(n)=p_{ik}(n)-p_{jk}(n)$: temos
+$|\alpha_i(n)|\leqslant1$ para todos $i$ e $n$, e
+$\alpha_i(n)\to0$ para cada $i$ fixado, como acabamos de ver. A prova está
+completa.
+\end{proof}
+
+Em resumo, a irredutibilidade e a aperiodicidade garantem a irredutibilidade
+de $\mathbf{Z}$, e a recorrência positiva fornece a distribuição invariante
+$\pi$ e assegura que $T$ seja finito quase certamente.
+
+\subsection{Periodicidade e Recorrência Nula}\label{subsec:exemplos-convergencia}
+
+O exemplo a seguir mostra que a hipótese de aperiodicidade é realmente
+necessária no teorema da convergência.
+
+\begin{example}[Uma cadeia periódica de período dois]
+\label{ex:periodo-dois}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov com espaço de estados
+$S=\{1,2\}$ e matriz de transição
+\[
+  P=\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\]
+Assim, a cadeia alterna de modo determinístico entre os dois estados. Vamos
+descrever as potências de $P$. Como
+\[
+  P^2=\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+      \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+    = I,
+\]
+obtemos, por indução em $m\geqslant0$,
+\[
+  P^{2m}=(P^2)^m=I
+  \qquad\text{e}\qquad
+  P^{2m+1}=P^{2m}P=P.
+\]
+Em particular, $p_{11}(2m)=1$ e $p_{11}(2m+1)=0$ para todo $m\geqslant0$, de
+modo que a sequência $\bigl(p_{11}(n)\bigr)_{n\geqslant0}$ possui subsequências
+que convergem para limites distintos, $1$ e $0$, e portanto não converge. O
+mesmo ocorre com
+$p_{12}$, $p_{21}$ e $p_{22}$, ou seja, o limite
+$\lim_{n\to\infty}p_{ij}(n)$ não existe para nenhum par $i,j\in S$.
+
+A cadeia, no entanto, é irredutível e positivamente recorrente: a distribuição
+uniforme $\pi=(1/2,1/2)$ satisfaz $\pi=\pi P$, e cada retorno ao estado inicial
+ocorre em dois passos, de modo que $\mu_1=\mu_2=2$. O que falta é exatamente a
+aperiodicidade, pois $d_1=d_2=2$. Logo, a conclusão do teorema da convergência
+pode falhar quando a cadeia é periódica.
+
+Vale a pena verificar também onde falha a demonstração por acoplamento. A
+cadeia produto $\mathbf{Z}=(Z_n)_{n\geqslant0}$, com $Z_n=(X_n,Y_n)$, tem
+transições $p_{(i,j),(k,l)}=p_{ik}p_{jl}$. Se $Z_0=(1,2)$, então
+$X_1=2$ e $Y_1=1$, isto é, $Z_1=(2,1)$; e se $Z_0=(2,1)$, então $Z_1=(1,2)$.
+Assim, a cadeia produto alterna de modo determinístico entre $(1,2)$ e $(2,1)$
+e nunca visita o estado $(1,1)$. Portanto $\mathbf{Z}$ não é irredutível:
+partindo de $(1,2)$, ela jamais atinge a diagonal de $S\times S$, onde o
+acoplamento deve ocorrer. Vemos assim por que a aperiodicidade entra na
+demonstração; sem ela, a cadeia produto pode ficar confinada a uma classe de
+comunicação que não contém nenhum estado da diagonal.
+\end{example}
+
+
+
+Nas notas de
+\href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência e Transiência}}
+estabelecemos um critério para decidir se um estado é transiente ou recorrente,
+e sabemos que, em uma cadeia irredutível, essa classificação é a mesma para
+todos os estados. Falta distinguir, entre os estados recorrentes, os nulos dos
+positivamente recorrentes. O teorema seguinte fornece um critério para a
+recorrência nula, formulado em termos do decaimento das probabilidades de
+retorno.
+
+\begin{theorem}[Critério de recorrência nula]
+\label{thm:recorrencia-nula}
+Seja $\mathbf{X}$ uma cadeia de Markov irredutível e recorrente. As afirmações
+seguintes são equivalentes:
+\begin{enumerate}[label=(\alph*)]
+  \item existe um estado $i\in S$ tal que $p_{ii}(n)\to0$ quando
+        $n\to\infty$;
+  \item todo estado é nulo recorrente.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Provamos somente a direção (a)$\Rightarrow$(b). A recíproca é discutida no
+  parágrafo seguinte, no qual explicamos também por que ela não decorre dos
+  resultados já estabelecidos.
+
+  Suponhamos que (a) valha, isto é, que exista $i\in S$ com $p_{ii}(n)\to0$
+  quando $n\to\infty$, e suponhamos, com o objetivo de obter uma contradição,
+  que (b) falhe. Nesse caso algum estado não é nulo recorrente e, sendo
+  recorrente, é positivamente recorrente. Pela propriedade de classe da
+  recorrência positiva (\Cref{thm:propriedade-classe-periodo}), todos os estados
+  são positivamente recorrentes, em particular $i$, de modo que
+  $\mu_i<\infty$. Pelo teorema de existência e unicidade
+  (\Cref{thm:existencia-invariante}), a entrada $i$ da única distribuição
+  invariante é $\pi_i=1/\mu_i>0$.
+
+  Se a cadeia é aperiódica, o teorema da convergência
+  (\Cref{thm:convergencia-equilibrio}) fornece $p_{ii}(n)\to\pi_i>0$, o que
+  contradiz (a).
+
+  Suponhamos agora que a cadeia tenha período $d\geqslant2$ e consideremos a
+  cadeia amostrada $\mathbf{Y}$ dada por $Y_n=X_{nd}$, que, pelo
+  \Cref{lem:amostragem-periodo}, é uma cadeia de Markov aperiódica e
+  irredutível na classe de $\mathbf{Y}$ que contém $i$ (a subclasse cíclica de
+  $i$). Suas probabilidades de transição são
+  $p^{Y}_{ii}(m)=p_{ii}(md)$. Como $p_{ii}(n)>0$ exige $d\mid n$, as visitas de
+  $\mathbf{X}$ a $i$ ocorrem somente em instantes múltiplos de $d$ e, no evento
+  $\{T_i<\infty\}$, o tempo de retorno a $i$ em $\mathbf{Y}$ é $T_i/d$. Segue que o tempo médio de
+  retorno em $\mathbf{Y}$ é $\mu_i/d<\infty$, o que mostra que $\mathbf{Y}$ é
+  positivamente recorrente. Aplicando o teorema da convergência a $\mathbf{Y}$,
+  obtemos
+  \[
+    p_{ii}(md)=p^{Y}_{ii}(m)\longrightarrow\frac{1}{\mu_i/d}=\frac{d}{\mu_i}>0.
+  \]
+  Por outro lado, de $p_{ii}(n)\to0$ segue que toda subsequência converge para
+  $0$, em particular a subsequência dos instantes múltiplos de $d$. Temos assim
+  uma contradição.
+
+  Concluímos que, sob (a), nenhum estado é positivamente recorrente e, como a
+  cadeia é recorrente por hipótese, todo estado é nulo recorrente. Isto é, (a)
+  implica (b).
+\end{proof}
+
+\smallskip
+\noindent\textbf{A recíproca e o Teorema de Renovação.} A recíproca não é uma
+consequência formal dos resultados anteriores, e vale a pena dizer exatamente
+qual é o resultado externo que ela exige. Suponhamos primeiro que a cadeia seja
+aperiódica. Neste caso, a afirmação de que $\mu_i=+\infty$ implica
+$p_{ii}(n)\to0$ é equivalente ao Teorema de Renovação no caso de média
+infinita. Expliquemos o vocabulário. Os instantes sucessivos de visita a $i$
+formam um processo de renovação de período aritmético (\emph{span}) $1$: os
+incrementos são os tempos de
+retorno entre visitas consecutivas, que são independentes e identicamente
+distribuídos pela Propriedade Forte de Markov, e o período aritmético é $1$
+porque a cadeia é
+aperiódica, de modo que os instantes de visita não ficam confinados a uma
+progressão aritmética de passo maior que $1$. A probabilidade $p_{ii}(n)$ é a
+massa de renovação no instante $n$, isto é, a probabilidade de que a cadeia,
+partindo de $i$, esteja em $i$ no instante $n$, soma das probabilidades de que
+alguma visita ocorra exatamente em $n$.
+
+O Teorema de Renovação afirma que essa massa converge para $1/\mu_i$, com a
+convenção de que o limite é $0$ quando $\mu_i=+\infty$. É precisamente essa
+segunda parte do enunciado que a recíproca do \Cref{thm:recorrencia-nula}
+necessita, e ela não é demonstrada nestas notas. Remetemos o leitor a Grimmett e
+Stirzaker, \emph{Probability and Random Processes}, 3ª ed., Oxford University
+Press, 2001, onde a recíproca é obtida a partir do Teorema de Renovação.
+Preferimos registrar essa dependência a apresentar uma demonstração incompleta.
+
+No caso periódico, de período $d$, a recíproca segue do caso aperiódico aplicado
+a $\mathbf{Y}$. De fato, se todo estado é nulo recorrente, então
+$\mu_i=+\infty$ e, para a cadeia aperiódica $\mathbf{Y}$, a implicação
+fornecida pelo Teorema de Renovação no caso aperiódico dá $p^{Y}_{ii}(m)=p_{ii}(md)\to0$. Como $p_{ii}(n)=0$ sempre que
+$d\nmid n$, concluímos que $p_{ii}(n)\to0$ ao longo de toda a sequência, e não
+apenas ao longo dos múltiplos do período.
+
+\smallskip
+Como aplicação, consideremos os passeios simétricos nos grafos $\mathbb{Z}$ e
+$\mathbb{Z}^2$. Nas notas de
+\href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência e Transiência}}
+estabelecemos as assintóticas
+\[
+  p_{00}(2n)\sim\frac{1}{\sqrt{\pi n}}
+  \qquad\text{e}\qquad
+  p_{\mathbf{0},\mathbf{0}}(2n)\sim\frac{1}{\pi n},
+\]
+para o passeio na reta e para o passeio no plano, respectivamente. Em ambos os
+casos o passeio só pode retornar à origem em tempos pares, pois o grafo é
+bipartido, logo as probabilidades de retorno em tempos ímpares são nulas. As
+assintóticas acima mostram então que $p_{00}(n)\to0$ na reta e que
+$p_{\mathbf{0},\mathbf{0}}(n)\to0$ no plano. Como esses passeios são
+irredutíveis e, pelas mesmas notas, recorrentes, o critério de recorrência nula
+(\Cref{thm:recorrencia-nula}) garante que todos os seus estados são nulos
+recorrentes. Vale comparar esse argumento com o do
+\Cref{exercise:passeio-nulo}, no qual a mesma conclusão é obtida sem
+assintóticas, a partir da equação harmônica que uma distribuição invariante
+teria de satisfazer e do \Cref{thm:existencia-invariante}.
+
+\subsection{O Teorema Ergódico}\label{subsec:teorema-ergodico}
+
+O teorema da convergência descreve o comportamento da distribuição de $X_n$,
+mas não diz nada diretamente sobre uma trajetória individual. A pergunta
+natural é com que frequência a cadeia visita cada estado. Para $i\in S$,
+definimos
+\[
+  V_i(n)=\sum_{k=1}^{n}\mathds{1}_{\{X_k=i\}},
+\]
+o número de visitas a $i$ até o instante $n$. O resultado a seguir, o teorema
+ergódico, identifica a proporção assintótica dessas visitas com o inverso do
+tempo médio de retorno.
+
+Convém registrar uma diferença de formulação em relação à referência
+\cite{GrimmettWelsh2014}: nela o
+resultado é enunciado como convergência em distribuição da proporção de
+visitas, com o auxílio da lei fraca dos grandes números. Aqui enunciamos e
+demonstramos a versão forte, com convergência quase certa, que se apoia na
+\href{https://mat.unb.br/~cioletti/ensino/lei-forte-grandesnum.pdf}{\emph{Lei Forte dos Grandes Números}}.
+
+\begin{theorem}
+  \label{thm:proporcao-visitas}
+  Seja $i\in S$. Se a cadeia é irredutível e positivamente recorrente, então
+  \[
+    \frac{V_i(n)}{n}\longrightarrow\frac{1}{\mu_i}
+    \qquad\text{quase certamente, quando } n\to\infty,
+  \]
+  qualquer que seja a distribuição inicial da cadeia.
+\end{theorem}
+
+\begin{proof}
+  Fixemos $i\in S$ e uma distribuição inicial arbitrária para $X_0$. Como a
+  cadeia é positivamente recorrente, $\mu_i<\infty$. Pela irredutibilidade e
+  pelo lema da visita garantida (\Cref{lem:visita-garantida}), temos
+  $\mathbb{P}(T_i<\infty\mid X_0=j)=1$ para todo $j\in S$, de modo que a
+  primeira visita a $i$ ocorre quase certamente em tempo finito.
+
+  \smallskip
+  \noindent\textbf{Os tempos de retorno.} Seja
+  \[
+    U_1=\inf\{n\geqslant1:X_n=i\}
+  \]
+  o instante da primeira visita a $i$ e, para $m\geqslant1$, seja $U_{m+1}$ o
+  número de passos entre a $m$-ésima e a $(m+1)$-ésima visita a $i$. Com
+  $\tau_m=U_1+\cdots+U_m$, o instante da $m$-ésima visita é $\tau_m$, e podemos
+  escrever
+  \[
+    U_{m+1}=\inf\{n\geqslant1:X_{\tau_m+n}=i\}.
+  \]
+  Pela Propriedade Forte de Markov, aplicada nos instantes de retorno a $i$
+  (ver as notas de
+  \href{https://mat.unb.br/~cioletti/ensino/tempo-parada-markov-forte.pdf}{\emph{Tempos de Parada e a Propriedade Forte de Markov}}),
+  as variáveis $U_1,U_2,\ldots$ são independentes e $U_2,U_3,\ldots$ são
+  identicamente distribuídas, com
+  $\mathbb{E}[U_r\mid X_0=i]=\mu_i$ para todo $r\geqslant2$. A variável $U_1$
+  pode ter distribuição diferente das demais quando $X_0\neq i$, mas é finita
+  quase certamente.
+
+  \smallskip
+  \noindent\textbf{A equivalência com a soma dos tempos de retorno.} Observemos
+  que $V_i(n)$ conta as visitas em instantes $1\leqslant k\leqslant n$, de modo
+  que, para todo inteiro $m\geqslant1$, $V_i(n)\geqslant m$ se, e somente se, a
+  $m$-ésima visita já ocorreu até o instante $n$. Para um número real $x>0$
+  qualquer, usamos que $V_i(n)$ é inteiro para escrever $V_i(n)\geqslant x$ se,
+  e somente se, $V_i(n)\geqslant\lceil x\rceil$, e a $\lceil x\rceil$-ésima
+  visita ocorre até $n$ se, e somente se, $\tau_{\lceil x\rceil}\leqslant n$. Assim
+  \[
+    V_i(n)\geqslant x
+    \quad\Longleftrightarrow\quad
+    \tau_{\lceil x\rceil}\leqslant n,
+  \]
+  com a convenção $\tau_m=+\infty$ se a $m$-ésima visita não ocorre.
+
+  \smallskip
+  \noindent\textbf{O limite superior.} Fixemos $\varepsilon>0$ e tomemos
+  $N=\left\lceil (1+\varepsilon)n/\mu_i\right\rceil$. Pela equivalência acima,
+  \[
+    \mathbb{P}\!\left(\frac{V_i(n)}{n}\geqslant\frac{1+\varepsilon}{\mu_i}\right)
+    =\mathbb{P}\!\left(V_i(n)\geqslant\frac{(1+\varepsilon)n}{\mu_i}\right)
+    =\mathbb{P}\!\left(\tau_N\leqslant n\right).
+  \]
+  Pela Lei Forte dos Grandes Números, aplicada à sequência $U_2,U_3,\ldots$ de
+  variáveis independentes e identicamente distribuídas de média
+  $\mu_i<+\infty$,
+  \[
+    \frac{\tau_N}{N}
+    =\frac{U_1}{N}+\frac{1}{N}\sum_{r=2}^{N}U_r
+    \longrightarrow\mu_i
+    \qquad\text{quase certamente},
+  \]
+  pois $\frac{N-1}{N}\to1$ e
+  $\frac{1}{N-1}\sum_{r=2}^{N}U_r\to\mu_i$ pela lei forte (aqui $N$ é uma
+  função determinística de $n$, o que permite aplicar a lei na forma usual),
+  enquanto $\frac{U_1}{N}\to0$ porque $U_1<\infty$ quase certamente. Por fim,
+  \[
+    \frac{n}{N}\longrightarrow\frac{\mu_i}{1+\varepsilon}<\mu_i,
+  \]
+  pois $N=\left\lceil (1+\varepsilon)n/\mu_i\right\rceil$. Logo, quase
+  certamente e para todo $n$ suficientemente grande,
+  $\frac{\tau_N}{N}>\frac{n}{N}$, ou seja, $\tau_N>n$. Assim o evento
+  $\{\tau_N\leqslant n\}$ ocorre apenas finitas vezes quase certamente e, por
+  convergência dominada aplicada aos indicadores, $\mathbb{P}(\tau_N\leqslant n)\to0$. Concluímos que
+  \[
+    \limsup_{n\to\infty}\frac{V_i(n)}{n}
+    \leqslant\frac{1+\varepsilon}{\mu_i}
+    \qquad\text{quase certamente}.
+  \]
+
+  \smallskip
+  \noindent\textbf{O limite inferior.} Fixemos agora
+  $\varepsilon\in(0,1)$ e tomemos $N'=\left\lceil (1-\varepsilon)n/\mu_i\right\rceil$.
+  Como $V_i(n)$ é inteiro,
+  \[
+    \frac{V_i(n)}{n}<\frac{1-\varepsilon}{\mu_i}
+    \quad\Longleftrightarrow\quad
+    V_i(n)\leqslant N'-1
+    \quad\Longleftrightarrow\quad
+    \tau_{N'}>n,
+  \]
+  a última equivalência sendo a negação da equivalência obtida acima. Portanto
+  \[
+    \mathbb{P}\!\left(\frac{V_i(n)}{n}<\frac{1-\varepsilon}{\mu_i}\right)
+    =\mathbb{P}(\tau_{N'}>n).
+  \]
+  O mesmo argumento da lei forte dá $\frac{\tau_{N'}}{N'}\to\mu_i$ quase
+  certamente, enquanto
+  \[
+    \frac{n}{N'}\longrightarrow\frac{\mu_i}{1-\varepsilon}>\mu_i.
+  \]
+  Segue que $\tau_{N'}<n$ para todo $n$ suficientemente grande, quase certamente
+  e, outra vez por convergência dominada, $\mathbb{P}(\tau_{N'}>n)\to0$. Logo
+  \[
+    \liminf_{n\to\infty}\frac{V_i(n)}{n}
+    \geqslant\frac{1-\varepsilon}{\mu_i}
+    \qquad\text{quase certamente}.
+  \]
+
+  \smallskip
+  \noindent\textbf{Conclusão.} Como as cotas valem para todo $\varepsilon>0$ e
+  as interseções de famílias enumeráveis de eventos de probabilidade $1$ têm
+  probabilidade $1$, tomando $\varepsilon=1/k$ com $k\geqslant2$ obtemos
+  \[
+    \frac{1}{\mu_i}
+    \leqslant\liminf_{n\to\infty}\frac{V_i(n)}{n}
+    \leqslant\limsup_{n\to\infty}\frac{V_i(n)}{n}
+    \leqslant\frac{1}{\mu_i}
+  \]
+  quase certamente, o que estabelece
+  $\frac{V_i(n)}{n}\to\frac{1}{\mu_i}$ quase certamente. Como a distribuição
+  inicial era arbitrária, a convergência vale qualquer que seja essa
+  distribuição.
+\end{proof}
+
+\subsection{Exercícios}\label{subsec:exercicios-convergencia}
+
+\begin{exercise}
+  \label{exercise:convergencia-distribuicao}
+  Seja $\pi$ a única distribuição invariante de uma cadeia de Markov
+  aperiódica, irredutível e positivamente recorrente $\mathbf{X}$. Mostre que
+  $\mathbb{P}(X_n=j)\to\pi_j$ quando $n\to\infty$, qualquer que seja a
+  distribuição inicial de $X_0$.
+\end{exercise}
+
+%----------------------------------------------------------------------
+% BIBLIOGRAFIA
+%----------------------------------------------------------------------
+\bibliographystyle{plain}
+\bibliography{../arquivos-aux/referencias}
+
+\end{document}
