@@ -1,0 +1,1030 @@
+% !TeX spellcheck = pt_BR
+\documentclass[12pt,portuguese]{article}
+
+%----------------------------------------------------------------------
+% PACOTES ESSENCIAIS E TRADUÇÃO
+%----------------------------------------------------------------------
+\usepackage[brazilian]{babel}     % Suporte à língua portuguesa
+\usepackage[utf8]{inputenc}       % Codificação de entrada
+\usepackage[T1]{fontenc}          % Codificação da fonte
+\usepackage{lmodern}              % Fonte escalável
+
+%----------------------------------------------------------------------
+% PACOTES MATEMÁTICOS
+%----------------------------------------------------------------------
+\usepackage{amsmath, amsthm, amssymb, amstext, mathtools}
+\usepackage{mathrsfs}             % Para fontes como \mathscr
+\usepackage{dsfont}               % Para o indicador de conjunto \mathds{1}
+\usepackage[all]{xy}              % Para diagramas comutativos
+\usepackage{imakeidx}             % Criação de Lista de Símbolos / Índice
+
+% Desigualdades sempre com símbolos inclinados
+\let\leq\leqslant
+\let\le\leqslant
+\let\ge\geqslant
+\let\geq\geqslant
+
+%----------------------------------------------------------------------
+% FORMATAÇÃO, LAYOUT E CORES
+%----------------------------------------------------------------------
+\usepackage{geometry}
+\usepackage{varwidth}
+\usepackage{graphicx}
+\usepackage[pdftex]{xcolor}
+\usepackage{titlesec}
+\usepackage{appendix}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{fontawesome5}
+\usepackage{lucide-icons}
+\usepackage{caption}
+\usepackage{stackengine}
+\captionsetup{width=0.8\textwidth}
+
+% Definição de Cores
+\definecolor{teal}{RGB}{15,118,110}
+\definecolor{text}{RGB}{28,25,23}
+\definecolor{muted}{RGB}{87,83,78}
+\definecolor{card}{RGB}{255,255,255}
+\definecolor{border}{RGB}{231,229,228}
+
+% Definição de margens e espaçamento
+\setlength{\topmargin}{-0.7in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{9.55in}
+\setlength{\textwidth}{6.5in}
+\setlength{\baselineskip}{12mm}
+
+% Formatação dos títulos de seção
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\itshape}{\thesubsubsection.}{0.6em}{}
+
+%----------------------------------------------------------------------
+% TIKZ E GRÁFICOS
+%----------------------------------------------------------------------
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,calc,fit,matrix,nfold,decorations.pathreplacing,calligraphy,tikzmark,patterns,arrows.meta,bending,hobby}
+
+%----------------------------------------------------------------------
+% REFERÊNCIAS, LINKS E METADADOS DO PDF
+%----------------------------------------------------------------------
+\usepackage[pdftex, colorlinks, linkcolor={red!50!black},
+citecolor={red}, urlcolor={blue!80!black}]{hyperref}
+
+\hypersetup{
+pdftitle={Tempos de Parada e a Propriedade Forte de Markov},
+pdfauthor={L. Cioletti},
+pdfsubject={tempos de impacto, probabilidades de impacto, tempos médios de impacto, tempos de parada, Propriedade Forte de Markov},
+pdfkeywords={cadeias de Markov, tempos de impacto, probabilidades de impacto, tempos médios,
+  tempos de parada, Propriedade Forte de Markov, ruína do jogador, MAT-UnB}
+}
+
+% --- PACOTE E COMANDO PARA A LICENÇA CREATIVE COMMONS ---
+\usepackage[type={CC},modifier={by-nc-sa},version={4.0}]{doclicense}
+\newcommand\blfootnote[1]{%
+\begingroup
+\renewcommand\thefootnote{}\footnote{#1}%
+\addtocounter{footnote}{-1}%
+\endgroup
+}
+
+%----------------------------------------------------------------------
+% ALIASCNT E AMBIENTES DE TEOREMA (Cleveref)
+%----------------------------------------------------------------------
+\usepackage{aliascnt}
+\theoremstyle{definition}
+\newtheorem{theorem}{Teorema}
+
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definição}
+\aliascntresetthe{definition}
+
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Exemplo}
+\aliascntresetthe{example}
+
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposição}
+\aliascntresetthe{proposition}
+
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corolário}
+\aliascntresetthe{corollary}
+
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lema}
+\aliascntresetthe{lemma}
+
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Observação}
+\aliascntresetthe{remark}
+
+% O primeiro argumento é o espaço acima do ambiente. Acrescentamos 0,4 cm ao
+% valor usual de 3pt para separar melhor os exercícios.
+\newtheoremstyle{plainexercise}
+  {14.4pt}{3pt}{\normalfont}{}{\bfseries}{.}{.5em}
+  {\thmnumber{#2}\thmnote{ #3}}
+\theoremstyle{plainexercise}
+\newtheorem{exercise}{Exercício}
+
+% Versão marcada dos exercícios: a estrela fica pendurada na margem esquerda,
+% como nas notas anteriores.
+\newtheoremstyle{starredexercise}
+  {14.4pt}{3pt}{\normalfont}{}{\bfseries}{.}{.5em}
+  {\llap{\textasteriskcentered\,}\thmnumber{#2}\thmnote{ #3}}
+\theoremstyle{starredexercise}
+\newtheorem{starredexercise}[exercise]{Exercício}
+\theoremstyle{definition}
+
+% Ambientes não numerados usados no texto
+\newtheorem*{property}{Propriedade}
+\newtheorem*{solution}{Solução}
+
+% Se um enumerate for o primeiro conteúdo de um teorema/exercício (cabeçalho
+% ainda pendente, \@inlabel true), o \leavevmode dispara o \everypar do amsthm
+% que coloca o cabeçalho na própria linha, antes da lista iniciar.
+\makeatletter
+\setlist[enumerate]{before={\if@inlabel\leavevmode\fi}}
+\makeatother
+
+% Nomes em português para os ambientes
+\AtBeginDocument{\renewcommand{\proofname}{\normalfont\textbf{Prova}}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% Cleveref (deve vir depois de hyperref e amsthm)
+\usepackage[brazilian,nameinlink]{cleveref}
+
+\crefname{theorem}{teorema}{teoremas}
+\Crefname{theorem}{Teorema}{Teoremas}
+\crefname{definition}{definição}{definições}
+\Crefname{definition}{Definição}{Definições}
+\crefname{lemma}{lema}{lemas}
+\Crefname{lemma}{Lema}{Lemas}
+\crefname{proposition}{proposição}{proposições}
+\Crefname{proposition}{Proposição}{Proposições}
+\crefname{corollary}{corolário}{corolários}
+\Crefname{corollary}{Corolário}{Corolários}
+\crefname{example}{exemplo}{exemplos}
+\Crefname{example}{Exemplo}{Exemplos}
+\crefname{exercise}{exercício}{exercícios}
+\Crefname{exercise}{Exercício}{Exercícios}
+\crefname{remark}{observação}{observações}
+\Crefname{remark}{Observação}{Observações}
+\crefname{section}{seção}{seções}
+\Crefname{section}{Seção}{Seções}
+
+%----------------------------------------------------------------------
+% MACROS ADICIONAIS
+%----------------------------------------------------------------------
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\graphicspath{{./}{../arquivos-aux/}}
+
+% Seno na convenção em português
+\renewcommand{\sin}{\operatorname{sen}}
+
+% Evita hifenização e quebra de sílabas no abstract mantendo a justificação
+\expandafter\def\expandafter\abstract\expandafter{%
+  \abstract
+  \hyphenpenalty=10000
+  \exhyphenpenalty=10000
+  \emergencystretch=1.5em
+}
+
+%----------------------------------------------------------------------
+% DOCUMENTO PRINCIPAL
+%----------------------------------------------------------------------
+\begin{document}
+
+% --- CABEÇALHO COM O LOGO DA UnB ---
+\vspace*{-0.8cm}
+\begin{figure}[H]
+\includegraphics{logo-mat-unb.pdf}
+\end{figure}
+
+% --- TÍTULO, AUTOR E DATA ---
+\vspace*{0.3cm}
+\begin{center}
+{\LARGE\bf Tempos de Parada e a Propriedade Forte de Markov}
+\vspace{1cm}
+
+{\large \bf L. Cioletti}
+\vspace{0.3cm}
+
+{\footnotesize dezembro de 2026}
+\end{center}
+
+% --- LICENÇA NO RODAPÉ ---
+\blfootnote{%
+\doclicenseImage[imagewidth=2.6em]\
+\begingroup
+\hypersetup{urlcolor=darkgray}
+\href{\doclicenseURL}{%
+\doclicenseName{} -- Attribution-NonCommercial-ShareAlike 4.0 International%
+}%
+\endgroup
+}
+
+% --- RESUMO (ABSTRACT) ---
+\begin{abstract}
+Nestas notas de aula damos continuidade ao estudo das cadeias de Markov a
+tempo discreto e passamos a analisar o instante em que a cadeia visita pela
+primeira vez um conjunto de estados. Introduzimos o tempo de impacto de um
+conjunto $A\subseteq S$, a probabilidade de impacto e o tempo médio de
+impacto, e demonstramos que essas duas últimas quantidades são as soluções
+minimais não negativas dos respectivos sistemas de equações lineares. Estudamos
+os exemplos clássicos da
+ruína do jogador e da cadeia de nascimento e morte, que ilustram as duas
+situações possíveis: quando o conjunto é atingido com probabilidade um e
+quando há evasão para o infinito. Em seguida, introduzimos a noção de tempo
+de parada e demonstramos a Propriedade Forte de Markov, com uma aplicação à
+ruína do jogador por funções geradoras. A exposição segue de perto as
+Seções~12.6 e~12.7 do Capítulo~12 da referência \cite{GrimmettWelsh2014}.
+\end{abstract}
+
+% --- CONTEÚDO ---
+
+\section{Tempos de Impacto e Probabilidades de Impacto}\label{sec:tempos-impacto}
+
+\subsection{Tempo de Impacto e a Solução Minimal}\label{subsec:impacto-minimalidade}
+
+Nas notas de aula anteriores, o objeto de estudo foi o retorno da cadeia a um estado fixo $j\in S$, e o tempo de primeira passagem $T_j$ permitiu separar os estados recorrentes dos transientes. Nesta seção mudamos o alvo: em vez de um único estado, fixamos um subconjunto $A\subseteq S$ e nos perguntamos quando a cadeia o visita pela primeira vez. Três quantidades organizam toda a discussão: o instante dessa primeira visita, a probabilidade de que ela ocorra em tempo finito e a esperança do instante em que ela ocorre. A primeira é o tempo de impacto, a segunda é a probabilidade de impacto e a terceira é o tempo médio de impacto. Veremos que essas grandezas se caracterizam como soluções de sistemas lineares, o que converte questões probabilísticas em questões de álgebra elementar.
+
+\begin{definition}[Tempo de Impacto]\label{def:tempo-impacto}
+Seja $A\subseteq S$. O \emph{tempo de impacto} do conjunto $A$ é o menor instante $n\geqslant0$ tal que $X_n\in A$, isto é,
+\begin{equation}\label{eq:tempo-impacto}
+H^A=\inf\{n\geqslant0:X_n\in A\}.
+\end{equation}
+Por convenção, o ínfimo do conjunto vazio é $+\infty$, de modo que $H^A$ toma valores no conjunto dos inteiros estendidos $\{0,1,2,\ldots\}\cup\{+\infty\}$. Em particular, $H^A=0$ quando $X_0\in A$.
+\end{definition}
+
+A quantidade que mede a possibilidade de a cadeia atingir o conjunto $A$ é a \emph{probabilidade de impacto}
+\[
+h_i^A=\mathbb{P}(H^A<\infty\mid X_0=i),
+\]
+ou seja, a probabilidade de que a cadeia, partindo do estado $i$, atinja $A$ em algum instante de tempo. Escrevemos $h^A=(h_i^A:i\in S)$. Convencionamos que, nas somas sobre $j$, os termos com $p_{ij}=0$ são omitidos, pois neles o coeficiente é nulo e a probabilidade condicional correspondente não está definida. Quando $A$ é fechado, isto é, quando a cadeia não consegue sair de $A$ uma vez ali chegando, a probabilidade de impacto recebe o nome de \emph{probabilidade de absorção}. A noção de conjunto fechado foi introduzida nas notas de aula sobre \href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência e Transiência}}, às quais remetemos o leitor. Estudamos nesta seção as probabilidades de impacto; o valor médio de $H^A$ é o objeto da subseção seguinte.
+
+O resultado central é que as probabilidades de impacto formam a menor solução não negativa de um sistema de equações lineares.
+
+\begin{theorem}[Solução Minimal]\label{thm:hit-prob-minimal}
+O vetor $h^A=(h_i^A:i\in S)$ é a solução minimal não negativa das equações
+\begin{equation}\label{eq:hit-prob-equacoes}
+h_i^A=
+\begin{cases}
+1, & \text{se } i\in A,\\[0.2cm]
+\displaystyle\sum_{j\in S}p_{ij}h_j^A, & \text{se } i\notin A.
+\end{cases}
+\end{equation}
+Ao dizermos que $h^A$ é a solução \emph{minimal} não negativa, queremos dizer o seguinte: para qualquer solução não negativa $(x_i:i\in S)$ de \eqref{eq:hit-prob-equacoes}, vale $h_i^A\leqslant x_i$ para todo $i\in S$. O vetor $h^A=(h_i^A)$ aparece à direita de $P$ em \eqref{eq:hit-prob-equacoes} e, por isso, é mais bem pensado como um vetor coluna.
+\end{theorem}
+
+\begin{proof}
+Mostremos primeiro que as probabilidades de impacto satisfazem \eqref{eq:hit-prob-equacoes}. Para $i\in A$ temos $h_i^A=1$, pois $H^A=0$ nesse caso. Para $i\notin A$, condicionamos no primeiro passo da cadeia e obtemos
+\[
+h_i^A=\sum_{j\in S}p_{ij}\,\mathbb{P}(H^A<\infty\mid X_0=i,X_1=j)=\sum_{j\in S}p_{ij}h_j^A,
+\]
+como requerido em \eqref{eq:hit-prob-equacoes}. Na última igualdade usamos a propriedade de Markov, que permite esquecer o valor de $X_0$ uma vez conhecido $X_1=j$, e a homogeneidade, que garante que a probabilidade de atingir $A$ a partir de $j$ não depende do instante em que a contagem recomeça.
+
+Mostremos agora que os $h_i^A$ são minimais. Seja $x=(x_i:i\in S)$ uma solução não negativa de \eqref{eq:hit-prob-equacoes}. Em particular, $h_i^A=x_i=1$ para $i\in A$. Seja $i\notin A$. Como $x$ satisfaz \eqref{eq:hit-prob-equacoes},
+\[
+x_i=\sum_{j\in S}p_{ij}x_j=\sum_{j\in A}p_{ij}x_j+\sum_{j\notin A}p_{ij}x_j.
+\]
+Como $x_j=1$ para $j\in A$ e $x$ é não negativa, segue que
+\[
+\begin{aligned}
+x_i &\geqslant \sum_{j\in A}p_{ij}\\
+&= \mathbb{P}(X_1\in A\mid X_0=i)=\mathbb{P}(H^A=1\mid X_0=i).
+\end{aligned}
+\]
+Iteramos esse procedimento do seguinte modo. Desenvolvendo a última soma da igualdade anterior,
+\[
+\begin{aligned}
+x_i &= \mathbb{P}(X_1\in A\mid X_0=i)+\sum_{j\notin A}p_{ij}\Bigl(\sum_{k\in A}p_{jk}x_k+\sum_{k\notin A}p_{jk}x_k\Bigr)\\
+&\geqslant \mathbb{P}(X_1\in A\mid X_0=i)+\mathbb{P}(X_1\notin A,\,X_2\in A\mid X_0=i)\\
+&= \mathbb{P}(H^A\leqslant 2\mid X_0=i).
+\end{aligned}
+\]
+Repetindo o argumento e formalizando a etapa por indução em $n$, obtemos
+\[
+x_i\geqslant\mathbb{P}(H^A\leqslant n\mid X_0=i)
+\]
+para todo $n\geqslant0$. Tomando o limite quando $n\to\infty$, deduzimos que
+\[
+x_i\geqslant\mathbb{P}(H^A<\infty\mid X_0=i)=h_i^A,
+\]
+como queríamos demonstrar.
+\end{proof}
+
+\subsection{Tempos Médios de Impacto}\label{subsec:tempos-medios}
+
+Passamos agora aos tempos médios de impacto, e escrevemos
+\[
+  k_i^A=\mathbb{E}[H^A\mid X_0=i],
+\]
+observando que $k_i^A=+\infty$ sempre que
+$\mathbb{P}(H^A=\infty\mid X_0=i)>0$. O sistema de equações que caracteriza os
+$k_i^A$ tem a mesma forma do sistema que caracteriza as probabilidades de
+impacto, \eqref{eq:hit-prob-equacoes}: o que muda é o termo constante $1$, que
+registra o passo efetivamente dado pela cadeia antes de o processo recomeçar do
+novo estado.
+
+\begin{theorem}[Solução Minimal para os Tempos Médios]\label{thm:tempo-medio-minimal}
+  O vetor $k^A=(k_i^A)_{i\in S}$, com valores em $[0,+\infty]$, é a solução
+  minimal não negativa do sistema
+  \begin{equation}\label{eq:tempo-medio-equacoes}
+    k_i^A=
+    \begin{cases}
+      0, & \text{se } i\in A, \\[0.3cm]
+      1+\sum_{j\in S}p_{ij}\,k_j^A, & \text{se } i\notin A,
+    \end{cases}
+  \end{equation}
+  com as convenções usuais $1+\infty=+\infty$ e $0\cdot\infty=0$.
+\end{theorem}
+
+\begin{proof}
+  A demonstração é muito parecida com a do \Cref{thm:hit-prob-minimal}. Vamos
+  mostrar primeiro que os $k_i^A$ satisfazem \eqref{eq:tempo-medio-equacoes}.
+  Certamente $k_i^A=0$ para $i\in A$, pois neste caso $H^A=0$. Para $i\notin A$,
+  condicionamos no primeiro passo da cadeia. Dado $\{X_1=j\}$, o instante de
+  impacto se escreve como $1$ mais o tempo necessário para atingir $A$ a partir
+  de $j$; pela propriedade de Markov e pela homogeneidade, a esperança desse
+  tempo é $k_j^A$. Assim,
+  \[
+    k_i^A=\sum_{j\in S}p_{ij}\bigl(1+k_j^A\bigr)
+    =1+\sum_{j\in S}p_{ij}\,k_j^A,
+  \]
+  como exige \eqref{eq:tempo-medio-equacoes}. Na última igualdade usamos
+  $\sum_{j\in S}p_{ij}=1$ e a definição de $k_j^A$, que também é válida para
+  $j\in A$, pois nesse caso $k_j^A=0$.
+
+  Mostramos em seguida que os $k_i^A$ são minimais. Seja $y=(y_i)_{i\in S}$ uma
+  solução não negativa de \eqref{eq:tempo-medio-equacoes}. Em particular,
+  $k_i^A=y_i=0$ para $i\in A$. Fixe $i\notin A$. Como $y$ satisfaz
+  \eqref{eq:tempo-medio-equacoes} e $y_j=0$ para $j\in A$, temos
+  \begin{align*}
+    y_i
+    &=1+\sum_{j\in S}p_{ij}\,y_j
+      =1+\sum_{j\notin A}p_{ij}\,y_j \\[0.3cm]
+    &=1+\sum_{j\notin A}p_{ij}\Bigl(1+\sum_{k\notin A}p_{jk}\,y_k\Bigr) \\[0.3cm]
+    &\geqslant\mathbb{P}(H^A\geqslant1\mid X_0=i)
+      +\mathbb{P}(H^A\geqslant2\mid X_0=i).
+  \end{align*}
+  De fato, $1=\mathbb{P}(H^A\geqslant1\mid X_0=i)$, e o evento
+  $\{H^A\geqslant2\}$ ocorre se, e somente se, $X_1\notin A$, de modo que
+  \[
+    \sum_{j\notin A}p_{ij}=\mathbb{P}(H^A\geqslant2\mid X_0=i),
+  \]
+  enquanto a parcela dupla que descartamos é não negativa.
+
+  Iterando o mesmo argumento, obtemos
+  \[
+    y_i\geqslant\sum_{m=1}^{n}\mathbb{P}(H^A\geqslant m\mid X_0=i),
+    \qquad n\geqslant1,
+  \]
+  e, fazendo $n\to\infty$,
+  \[
+    y_i\geqslant\sum_{m\geqslant1}\mathbb{P}(H^A\geqslant m\mid X_0=i)=k_i^A,
+  \]
+  como queríamos. Na última igualdade usamos o fato elementar de que, para uma
+  variável aleatória $M$ com valores em $\{0,1,2,\ldots\}\cup\{+\infty\}$,
+  \[
+    \mathbb{E}[M]=\sum_{m\geqslant1}\mathbb{P}(M\geqslant m),
+  \]
+  com ambos os lados iguais a $+\infty$ quando $\mathbb{P}(M=+\infty)>0$, pois
+  então $\mathbb{P}(M\geqslant m)\geqslant\mathbb{P}(M=+\infty)$ para todo $m$;
+  aplicamos a identidade à esperança condicionada a $X_0=i$. Trata-se do caso
+  discreto da fórmula de cauda para a esperança, estabelecida nas notas de aula
+  sobre
+  \href{https://mat.unb.br/~cioletti/ensino/vas-continuas-esperanca.pdf}{\emph{Funções
+  de Variáveis Aleatórias Contínuas e Esperança}}.
+\end{proof}
+
+\subsection{Exemplos Clássicos}\label{subsec:exemplos-impacto}
+
+\begin{example}[Ruína do Jogador]\label{ex:ruina-jogador-impacto}
+  Seja $S$ o conjunto dos inteiros não negativos $\{0,1,2,\ldots\}$ e seja
+  $p\in(0,1)$. Um passeio aleatório sobre $S$ desloca-se uma unidade para a
+  direita com probabilidade $p$ e uma unidade para a esquerda com probabilidade
+  $q=1-p$, e possui uma barreira absorvente em $0$. Calcule a probabilidade de
+  que o passeio seja absorvido em $0$ a partir de um ponto inicial dado.
+  \begin{solution}
+    Seja $h_i$ a probabilidade de absorção partindo de $i$. Pelo
+    \Cref{thm:hit-prob-minimal}, a sequência $(h_i)$ é a solução minimal não
+    negativa das equações
+    \[
+      h_0=1,\qquad h_i=p\,h_{i+1}+q\,h_{i-1}\qquad \text{para } i\geqslant1.
+    \]
+    Suponhamos primeiro que $p\neq q$. A equação de diferenças tem solução geral
+    \[
+      h_i=A+B\Bigl(\frac{q}{p}\Bigr)^i\qquad \text{para } i\geqslant0,
+    \]
+    o que se confirma procurando soluções da forma $h_i=r^i$: a equação
+    característica $p\,r^2-r+q=0$ tem raízes $1$ e $q/p$, e as combinações
+    lineares dessas duas soluções esgotam o conjunto das soluções.
+
+    Se $p<q$, a razão $q/p$ é maior que $1$ e a limitação
+    $0\leqslant h_i\leqslant1$ força $B=0$; a condição $h_0=1$ implica então
+    $A=1$. Portanto, $h_i=1$ para todo $i\geqslant0$: a absorção é certa.
+
+    Se $p>q$, a razão $q/p$ está em $(0,1)$ e a limitação das $h_i$ por $1$ já
+    não determina a constante: ela apenas garante $A\leqslant1$. Como
+    $h_0=1$, temos $A+B=1$, de modo que
+    \[
+      h_i=\Bigl(\frac{q}{p}\Bigr)^i+A\Bigl(1-\Bigl(\frac{q}{p}\Bigr)^i\Bigr).
+    \]
+    Da não negatividade $h_i\geqslant0$, fazendo $i\to\infty$, segue $A\geqslant0$.
+    É aqui que entra a minimalidade: para cada $A\geqslant0$ a expressão acima
+    define uma solução não negativa, e a menor delas, que é a probabilidade de
+    absorção, corresponde a $A=0$. Assim, $h_i=(q/p)^i$, em concordância com o
+    resultado sobre a ruína contra um adversário infinitamente rico demonstrado
+    nas notas de aula sobre
+    \href{https://mat.unb.br/~cioletti/ensino/passeios-aleatorios.pdf}{\emph{Passeios
+    Aleatórios}}.
+
+    Suponhamos por fim que $p=q=\tfrac{1}{2}$. A equação de diferenças tem
+    solução geral
+    \[
+      h_i=A+B\,i,
+    \]
+    e aqui a limitação $0\leqslant h_i\leqslant1$ força $B=0$; com $h_0=1$,
+    resulta $A=1$ e portanto $h_i=1$ para todo $i\geqslant0$: a absorção é certa
+    também neste caso.
+  \end{solution}
+\end{example}
+
+\begin{example}[Cadeia de Nascimento e Morte]\label{ex:nascimento-morte}
+  Seja $(p_i:i\geqslant1)$ uma sequência de números satisfazendo
+  $p_i=1-q_i\in(0,1)$. O \Cref{ex:ruina-jogador-impacto}, da ruína do jogador,
+  pode ser estendido da seguinte forma. Seja $\mathbf{X}$ uma cadeia de Markov em
+  $\{0,1,2,\ldots\}$ com probabilidades de transição
+  \[
+    p_{i,i+1}=p_i, \qquad p_{i,i-1}=q_i \qquad \text{para } i\geqslant1,
+  \]
+  e $p_{0,0}=1$. Qual é a probabilidade de absorção eventual em $0$,
+  partindo de $i$?
+  \begin{solution}
+    Como no \Cref{ex:ruina-jogador-impacto}, o vetor $(h_i)_{i\geqslant0}$ é a
+    solução minimal não negativa de
+    \[
+      h_0=1, \qquad h_i=p_i h_{i+1}+q_i h_{i-1} \qquad \text{para } i\geqslant1.
+    \]
+    Tomando $u_i=h_{i-1}-h_i$ e reorganizando essa equação, obtemos que
+    \[
+      u_{i+1}=(q_i/p_i)u_i \qquad \text{para } i\geqslant1,
+    \]
+    de modo que $u_{i+1}=\gamma_i u_1$, onde
+    \[
+      \gamma_i=\frac{q_1 q_2 \cdots q_i}{p_1 p_2 \cdots p_i}.
+    \]
+    Agora, $u_1+u_2+\cdots+u_i=h_0-h_i$, e portanto
+    \[
+      h_i=1-u_1(\gamma_0+\gamma_1+\cdots+\gamma_{i-1}) \qquad \text{para } i\geqslant1,
+    \]
+    onde $\gamma_0=1$. Resta determinar a constante $u_1$.
+
+    Há duas situações. Começamos por observar que $0\leqslant h_i\leqslant1$
+    para todo $i$, pois $h_i$ é uma probabilidade; em particular,
+    $u_1=h_0-h_1\geqslant0$. Suponha primeiro que
+    $\Gamma=\sum_{k=0}^{\infty}\gamma_k$ seja infinito. Como
+    $h_i=1-u_1(\gamma_0+\cdots+\gamma_{i-1})\geqslant0$ para todo $i$ e as somas
+    parciais divergem, devemos ter $u_1\leqslant0$; logo $u_1=0$ e,
+    consequentemente, $h_i=1$ para todo $i$. Por outro lado, se $\Gamma<\infty$,
+    a não negatividade de todas as $h_i$ exige $u_1\leqslant1/\Gamma$, e a
+    minimalidade das $h_i$ nos leva a tomar o maior valor admissível para $u_1$,
+    ou seja, $u_1=1/\Gamma$; assim,
+    \[
+      h_i=\frac{\sum_{k=i}^{\infty}\gamma_k}{\sum_{k=0}^{\infty}\gamma_k}
+      \qquad \text{para } i\geqslant0.
+    \]
+    Assim, $h_i<1$ para $i\geqslant1$ se, e somente se, $\Gamma<\infty$.
+  \end{solution}
+\end{example}
+
+\subsection{Exercícios}\label{subsec:exercicios-impacto}
+
+\begin{exercise}\label{exercise:nascimento-morte-quadrado}
+  Seja $\mathbf{X}$ uma cadeia de Markov nos inteiros não negativos
+  $\{0,1,2,\ldots\}$ cujas probabilidades de transição satisfazem
+  \[
+    p_{0,1}=1, \qquad p_{i,i+1}+p_{i,i-1}=1, \qquad
+    p_{i,i+1}=p_{i,i-1}\Bigl(\frac{i+1}{i}\Bigr)^2 \quad \text{para } i\geqslant1.
+  \]
+  Mostre que
+  \[
+    \mathbb{P}(X_n\geqslant1 \text{ para todo } n\geqslant1\mid X_0=0)=\frac{6}{\pi^2}.
+  \]
+  Pode-se usar o fato de que $\sum_{k\geqslant1}k^{-2}=\pi^2/6$.
+\end{exercise}
+
+\begin{exercise}\label{exercise:nascimento-morte-alfa}
+  Considere a cadeia do \Cref{exercise:nascimento-morte-quadrado}, com a
+  diferença de que
+  \[
+    p_{i,i+1}=p_{i,i-1}\Bigl(\frac{i+1}{i}\Bigr)^\alpha \quad \text{para } i\geqslant1,
+  \]
+  onde $\alpha>0$. Encontre a probabilidade
+  $\mathbb{P}(X_n\geqslant1 \text{ para todo } n\geqslant1\mid X_0=0)$
+  em função de $\alpha$.
+\end{exercise}
+
+\section{Tempos de Parada e a Propriedade Forte de Markov}\label{sec:tempos-parada}
+
+A propriedade de Markov, tal como foi enunciada nas notas de aula sobre
+\href{https://mat.unb.br/~cioletti/ensino/cadeias-markov.pdf}{\emph{Cadeias de
+Markov}}, governa a evolução da cadeia a partir de um instante determinístico $n$: condicionado ao valor de $X_n$, o futuro $(X_{n+k})_{k\geqslant0}$ é independente do passado $X_0,X_1,\ldots,X_{n-1}$ e tem a mesma lei que a cadeia iniciada em $X_n$.
+Em muitas aplicações, porém, o instante a partir do qual queremos reiniciar a contagem não é conhecido de antemão: ele é o próprio resultado da evolução, como o primeiro instante em que a cadeia visita um conjunto $A$ ou o instante em que ela abandona um estado.
+Gostaríamos, portanto, de estender a propriedade de Markov a instantes \emph{aleatórios}.
+
+Não é difícil ver que a extensão não pode valer para \emph{todos} os instantes aleatórios: quando o instante depende do futuro, condicionar ao seu valor pode revelar informação sobre o que ainda vai acontecer, e a independência entre passado e futuro pode se perder.
+Uma classe adequada de instantes aleatórios é formada por aqueles que não olham para o futuro, e é a eles que damos o nome de tempos de parada.
+Nesta seção, definimos os tempos de parada, demonstramos a Propriedade Forte de Markov e a aplicamos ao problema da ruína do jogador.
+
+\subsection{Tempos de Parada}\label{subsec:tempos-parada}
+
+\begin{definition}[Tempo de Parada]\label{def:tempo-parada}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov em um espaço de estados enumerável $S$.
+Dizemos que uma variável aleatória $T:\Omega\to\{0,1,2,\ldots\}\cup\{+\infty\}$ é um \emph{tempo de parada} para a cadeia $\mathbf{X}$ se, para todo $n\geqslant0$, o evento $\{T=n\}$ é determinado apenas por $X_0,X_1,\ldots,X_n$.
+\end{definition}
+
+Em outras palavras, um tempo aleatório $T$ é um tempo de parada se for possível decidir se $T$ é igual a um instante dado examinando somente o presente e o passado da cadeia, sem qualquer informação sobre os seus valores futuros.
+Tempos aleatórios que ``olham para o futuro'' não são tempos de parada.
+
+Os exemplos principais de tempos de parada são os tempos de impacto. Seja $A\subseteq S$ e considere o tempo de impacto $H^A$ do conjunto $A$, definido na \Cref{def:tempo-impacto} e dado em \eqref{eq:tempo-impacto}. Observe que
+\begin{equation}\label{eq:tempo-impacto-parada}
+\{H^A=n\}=\{X_n\in A\}\cap\bigcap_{0\leqslant m<n}\{X_m\notin A\}.
+\end{equation}
+O evento do lado direito de \eqref{eq:tempo-impacto-parada} é descrito inteiramente em termos de $X_0,X_1,\ldots,X_n$: para saber se $H^A=n$, basta verificar que a cadeia está em $A$ no instante $n$ e que não passou por $A$ em nenhum instante anterior.
+Segue que $H^A$ é, de fato, um tempo de parada.
+
+Dois exemplos relacionados ajudam a fixar a definição. Com a convenção $\infty+1=\infty$, o tempo $T=H^A+1$ é um tempo de parada: para $n=0$ temos $\{T=0\}=\varnothing$, e para $n\geqslant1$ o evento $\{T=n\}=\{H^A=n-1\}$ é determinado por $X_0,X_1,\ldots,X_{n-1}$ e, portanto, também por $X_0,X_1,\ldots,X_n$. Já $T=H^A-1$, nos casos em que $H^A\geqslant1$, \emph{não} é, em geral, um tempo de parada: para decidir se $\{T=n\}=\{H^A=n+1\}$ ocorre, é preciso saber se $X_{n+1}\in A$, informação que não está contida em $X_0,X_1,\ldots,X_n$. O \Cref{exercise:tempo-parada-contraexemplos}, ao final da seção, retoma o segundo exemplo e acrescenta o caso da última visita a $A$.
+
+A \Cref{fig:tempo-parada-trajetoria} ilustra uma trajetória da cadeia e o instante de parada $T$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    x=1.10cm, y=1.00cm,
+    >=Stealth,
+    font=\small,
+    traj/.style={draw=teal, line width=1.3pt, line join=round,
+      line cap=round},
+    visita/.style={circle, fill=teal, inner sep=0pt, minimum size=3.8pt},
+    eixo/.style={->, black!65, line width=0.55pt},
+    guia/.style={black!20, densely dotted, line width=0.45pt},
+    tick/.style={black!55, line width=0.45pt},
+    escala/.style={font=\scriptsize, text=muted},
+  ]
+    % Região do passado observado (0 <= n <= T), em duas partes que
+    % deixam livre a faixa horizontal do estado 4.
+    \fill[teal!8] (0,-0.50) rectangle (7,3.78);
+    \fill[teal!8] (0,4.22) rectangle (7,4.62);
+    % Faixa do conjunto A = {4}
+    \fill[teal!15] (0,3.78) rectangle (10,4.22);
+
+    % Níveis de referência
+    \foreach \k in {0,1,2,3} {
+      \draw[guia] (0,\k) -- (10,\k);
+    }
+
+    % Eixo do tempo
+    \draw[eixo] (-0.40,-0.58) -- (10.55,-0.58)
+      node[right=2pt, font=\small, text=text] {$n$};
+    \foreach \k in {0,2,4,6,8,10} {
+      \draw[tick] (\k,-0.68) -- (\k,-0.48);
+      \node[escala, below=1pt] at (\k,-0.68) {$\k$};
+    }
+
+    % Rótulos dos estados (eixo vertical implícito)
+    \foreach \k in {0,1,2,3} {
+      \node[escala, anchor=east, text=muted] at (-0.12,\k) {$\k$};
+    }
+    \node[escala, anchor=east, text=teal!85!black] at (-0.12,4) {$4$};
+    \node[font=\scriptsize, text=muted, rotate=90] at (-0.72,2) {estado};
+
+    % Trajetória em degraus: fica em {0,1,2,3} até T = 7
+    \draw[traj] (0,2) -- (2,2) -- (2,0) -- (4,0) -- (4,3) -- (6,3)
+      -- (6,1) -- (7,1) -- (7,4) -- (9,4) -- (9,2) -- (10,2);
+
+    % Pontos preenchidos nos instantes visitados
+    \foreach \p in {(0,2),(1,2),(2,0),(3,0),(4,3),(5,3),(6,1),(7,4),
+      (8,4),(9,2),(10,2)} {
+      \node[visita] at \p {};
+    }
+
+    % Instante T
+    \draw[teal!85!black, densely dashed, line width=0.75pt]
+      (7,-0.72) -- (7,5.00);
+    \node[font=\small, text=teal!85!black] at (7,5.35) {$T=H^{A}$};
+
+    % Rótulos das regiões
+    \node[font=\small, text=teal!70!black] at (3.30,4.95)
+      {passado observado};
+    \node[font=\small, text=muted] at (8.70,4.95) {futuro};
+
+    % Conjunto A
+    \node[font=\small, text=teal!85!black, anchor=west] at (10.18,4)
+      {$A$};
+  \end{tikzpicture}
+  \caption{Trajetória de uma cadeia de Markov em tempo discreto com
+  $A=\{4\}$. Os níveis verticais indicam os estados, de $0$ a $4$, e cada
+  ponto marca o estado visitado no instante correspondente do eixo
+  horizontal. A faixa horizontal mais escura destaca o estado $4$, que forma o
+  conjunto $A$, e a região mais clara à esquerda de $T$ representa o passado
+  observado, isto é, os instantes $0\leqslant n<T$. A linha vertical tracejada
+  marca $T=H^{A}$, o primeiro instante em que a trajetória atinge $A$; a região
+  à direita corresponde ao futuro, ainda desconhecido nesse instante.}
+  \label{fig:tempo-parada-trajetoria}
+\end{figure}
+
+\subsection{A Propriedade Forte de Markov}\label{subsec:propriedade-forte}
+
+Passamos agora ao resultado central da seção, que estende a propriedade de Markov de um instante determinístico para um tempo de parada: condicionando ao valor de $X_T$, o futuro da cadeia se comporta como uma cadeia nova, iniciada em $X_T$, e é independente de todo o passado.
+A \Cref{fig:propriedade-forte-esquema} resume a decomposição entre passado, presente e futuro.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >=Stealth,
+    font=\small,
+    caixa/.style={rectangle, rounded corners=3pt, draw=teal,
+      line width=0.8pt, align=center, inner sep=4pt},
+    chave/.style={decorate,
+      decoration={brace, amplitude=4.5pt, raise=2pt},
+      draw=teal!85!black, line width=0.6pt},
+    seta/.style={->, draw=teal!70!black, line width=0.9pt,
+      shorten >=2.5pt, shorten <=2.5pt},
+  ]
+    % Linha superior: passado, presente e futuro
+    \node[caixa, fill=teal!10, minimum width=4.6cm, minimum height=1.9cm]
+      (passado) at (0,0)
+      {{\small\color{teal!85!black} passado}\\[2pt]
+       $X_0,X_1,\ldots,X_{T-1}$};
+
+    \node[caixa, fill=teal!16, minimum width=2.7cm, minimum height=1.9cm,
+      right=0.50cm of passado] (presente)
+      {{\small\color{teal!85!black} presente}\\[2pt] $X_T=i$};
+
+    \node[caixa, fill=teal!8, minimum width=5.2cm, minimum height=1.9cm,
+      right=0.50cm of presente] (futuro)
+      {{\small\color{teal!85!black} futuro}\\[2pt]
+       $X_{T+1},X_{T+2},\ldots$};
+
+    % Chave sobre passado e presente
+    \draw[chave] ($(passado.north west)+(0,0.06)$) --
+      ($(presente.north east)+(0,0.06)$)
+      node[midway, above=10pt, font=\footnotesize, text=teal!85!black,
+        fill=white, inner sep=2pt] {informação disponível em $T$};
+
+    % Chave sobre o futuro
+    \draw[chave] ($(futuro.north west)+(0,0.06)$) --
+      ($(futuro.north east)+(0,0.06)$)
+      node[midway, above=10pt, font=\footnotesize, text=teal!85!black,
+        fill=white, inner sep=2pt]
+      {independente do passado, dado $X_T=i$};
+
+    % Linha inferior: cadeia reiniciada, alinhada sob o futuro
+    \node[caixa, fill=teal!6, draw=teal!85!black, minimum width=5.2cm,
+      minimum height=2.1cm, anchor=north] (reinicio)
+      at ($(futuro.south)+(0,-1.2)$)
+      {{\small\color{teal!85!black} cadeia reiniciada}\\[2pt]
+       $Y_0=i,\;Y_1,\;Y_2,\ldots$\\[2pt]
+       {\scriptsize\color{muted} (matriz $P$)}};
+
+    % Seta curva do presente para a cadeia reiniciada
+    \draw[seta] (presente.south) to[out=-90, in=0]
+      node[pos=0.5, left=4pt, font=\footnotesize, text=teal!85!black,
+        fill=white, inner sep=2pt] {mesma matriz $P$}
+      (reinicio.west);
+  \end{tikzpicture}
+  \caption{Esquema da Propriedade Forte de Markov para um tempo de parada $T$
+  finito, sob o condicionamento a $X_T=i$. Na linha superior, a
+  caixa da esquerda reúne o passado $X_0,\ldots,X_{T-1}$, a caixa central
+  isola o presente $X_T=i$ e a caixa da direita representa o futuro
+  $X_{T+1},X_{T+2},\ldots$ A chave sobre as duas primeiras caixas indica a
+  informação disponível em $T$, e a chave sobre o futuro registra que esse
+  trecho é independente do passado, uma vez fixado $X_T=i$. Abaixo, alinhada
+  sob o futuro, a caixa da cadeia reiniciada mostra o processo
+  $Y_0=i,Y_1,Y_2,\ldots$, que governa os instantes posteriores a $T$ com a
+  mesma matriz de transição $P$, como indica a seta curva que parte do
+  presente.}
+  \label{fig:propriedade-forte-esquema}
+\end{figure}
+
+\begin{theorem}[Propriedade Forte de Markov]\label{thm:propriedade-forte-markov}
+Seja $\mathbf{X}=(X_n)_{n\geqslant0}$ uma cadeia de Markov com matriz de transição $P=(p_{ij})_{i,j\in S}$ e seja $T$ um tempo de parada para $\mathbf{X}$.
+Suponha que $\mathbb{P}(T<\infty,X_T=i)>0$.
+Então, condicionado ao evento $\{T<\infty\}\cap\{X_T=i\}$, a sequência $\mathbf{Y}=(Y_k)_{k\geqslant0}$, definida por $Y_k=X_{T+k}$, é uma cadeia de Markov com matriz de transição $P$ e estado inicial $Y_0=i$.
+Além disso, condicionada ao mesmo evento, $\mathbf{Y}$ é independente de $X_0,X_1,\ldots,X_{T-1}$.
+\end{theorem}
+
+\begin{proof}
+Seja $H$ um evento determinado por $X_0,X_1,\ldots,X_{T-1}$. Queremos mostrar que
+\begin{equation}\label{eq:propriedade-forte}
+\begin{aligned}
+&\mathbb{P}(X_{T+1}=i_1,\ldots,X_{T+n}=i_n,H\mid T<\infty,X_T=i)\\[0.2cm]
+&=\mathbb{P}(X_1=i_1,\ldots,X_n=i_n\mid X_0=i)\,\mathbb{P}(H\mid T<\infty,X_T=i).
+\end{aligned}
+\end{equation}
+
+O evento $H\cap\{T=m\}$ é determinado apenas por $X_0,X_1,\ldots,X_m$ e, no evento $\{T=m\}$, temos $X_T=X_m$.
+Além disso, no evento $\{T=m\}\cap\{X_m=i\}$ o valor de $X_m$ está fixado em $i$, de modo que $H\cap\{T=m\}\cap\{X_m=i\}$ pode ser tratado como um evento passado no instante $m$.
+Consideramos apenas os valores de $m$ para os quais esse evento tem probabilidade positiva; para os demais, a identidade abaixo é trivial, pois ambos os lados se anulam.
+Condicionamos então nesse evento e usamos a propriedade de Markov estendida no instante $m$, demonstrada nas notas de aula sobre \href{https://mat.unb.br/~cioletti/ensino/cadeias-markov.pdf}{\emph{Cadeias de Markov}}, para deduzir que
+\[
+\begin{aligned}
+&\mathbb{P}(X_{T+1}=i_1,\ldots,X_{T+n}=i_n,H,T=m,X_T=i)\\[0.2cm]
+&=\mathbb{P}(X_1=i_1,\ldots,X_n=i_n\mid X_0=i)\,\mathbb{P}(H,T=m,X_T=i).
+\end{aligned}
+\]
+
+Somando agora sobre $m=0,1,2,\ldots$ e dividindo por $\mathbb{P}(T<\infty,X_T=i)$, que é positivo por hipótese, obtemos \eqref{eq:propriedade-forte}.
+Isso estabelece ao mesmo tempo que $\mathbf{Y}$ tem a lei de uma cadeia de Markov com matriz de transição $P$ e estado inicial $i$, e que $\mathbf{Y}$ é independente do passado $X_0,X_1,\ldots,X_{T-1}$.
+\end{proof}
+
+\subsection{Aplicação: a Ruína do Jogador}\label{subsec:ruina-forte}
+
+Vamos agora aplicar a Propriedade Forte de Markov ao exemplo clássico do
+passeio aleatório com barreira absorvente.
+
+\begin{example}[Ruína do Jogador]\label{ex:ruina-jogador-forte}
+Seja $S=\{0,1,2,\ldots\}$ e seja $p\in(0,1)$. Considere o passeio aleatório
+$\mathbf{X}$ em $S$ que, a cada passo, anda uma unidade para a direita com
+probabilidade $p$ e uma unidade para a esquerda com probabilidade $q=1-p$, com
+uma barreira absorvente em $0$, isto é, $p_{0,0}=1$ e, para $i\geqslant1$,
+$p_{i,i+1}=p$ e $p_{i,i-1}=q$. Seja $H$ o instante de absorção em $0$.
+Determine a distribuição e a média de $H$, supondo que o passeio parte de $1$,
+isto é, que $X_0=1$.
+\end{example}
+
+\begin{solution}
+Vamos trabalhar com a função geradora de probabilidade de $H$. Uma dificuldade
+aparece de imediato: pode ocorrer que $\mathbb{P}(H=\infty\mid X_0=1)>0$, e
+nesse caso $H$ não toma valores em $\{0,1,2,\ldots\}$ com probabilidade um. Há
+duas saídas. Podemos trabalhar com a função geradora de $H$ sob a medida
+condicional $\mathbb{P}(\cdot\mid X_0=1,\,H<\infty)$, ou, o que é equivalente,
+usar o fato de que $s^n\to0$ quando $n\to\infty$, desde que $|s|<1$. Adotamos a
+segunda: escrevemos
+\[
+  G(s)=\mathbb{E}[s^H\mid X_0=1]
+  =\sum_{n=0}^{\infty}s^n\,\mathbb{P}(H=n\mid X_0=1),
+  \qquad |s|<1,
+\]
+com a convenção de que $s^\infty=0$ para $|s|<1$. A definição faz sentido quer
+$\mathbb{P}(H=\infty\mid X_0=1)$ seja nula, quer seja positiva: o evento
+$\{H=\infty\}$ simplesmente não contribui para a soma.
+
+Daqui em diante supomos $|s|<1$. No final, para passar ao limite com
+$s\uparrow1$, usaremos o Lema de Abel, enunciado e demonstrado nas notas de aula
+sobre
+\href{https://mat.unb.br/~cioletti/ensino/processo-ramificacao.pdf}{\emph{Introdução
+ao Processo de Ramificação}}: se $a_n\geqslant0$ e $A(s)=\sum_{n\geqslant0}a_ns^n$
+converge para $|s|<1$, então
+\[
+  \lim_{s\uparrow1}A(s)=\sum_{n=0}^{\infty}a_n
+  \quad\text{em }[0,+\infty].
+\]
+O mesmo argumento pode ser visto em ação nas notas de aula sobre
+\href{https://mat.unb.br/~cioletti/ensino/passeios-aleatorios.pdf}{\emph{Passeios
+Aleatórios}}, no cálculo da probabilidade de ruína.
+
+Condicionando no primeiro passo do passeio, obtemos
+\[
+  G(s)=p\,\mathbb{E}[s^H\mid X_0=1,\,X_1=2]
+  +q\,\mathbb{E}[s^H\mid X_0=1,\,X_1=0].
+\]
+Se o primeiro passo leva de $1$ para $0$, a absorção ocorre no instante $n=1$ e
+a segunda esperança vale $s$. Consideremos então a primeira. O primeiro passo levou o
+passeio do estado $1$ ao estado $2$; a partir daí, o que se pede é a função
+geradora do tempo de primeira passagem ao estado $0$. Esse tempo se decompõe na
+soma do tempo de primeira passagem ao estado $1$, que denotamos por $H'$, com o
+tempo de passagem subsequente de $1$ a $0$, que denotamos por $H''$.
+
+Sempre que $H'$ é finito, os tempos $H'$ e $H''$ têm a mesma distribuição que
+$H$. No caso de $H''$
+isso é imediato, pois trata-se do tempo de primeira passagem de $1$ a $0$. No
+caso de $H'$, trata-se do tempo de primeira passagem de $2$ a $1$, e o passeio é
+espacialmente homogêneo: deslocar o espaço de estados em uma unidade não altera
+a lei desse tempo.
+
+Para tratar a dependência entre os dois trechos, é conveniente reindexar o
+passeio a partir do instante $1$, tomando a chegada ao estado $2$ como nova
+origem dos tempos. Nessa contagem, $H'$ é o tempo de parada de chegada a $1$, e
+a Propriedade Forte de Markov, \Cref{thm:propriedade-forte-markov}, aplicada no
+instante $H'$, garante que o trecho posterior é uma cadeia de Markov com a mesma
+matriz de transição, iniciada em $1$, e independente do passado até $H'$. Em
+particular, dado $\{H'=m\}$, a lei do tempo de passagem de $1$ a $0$ nesse
+trecho é sempre a mesma, igual à de $H$, sem depender de $m$ nem do passado.
+Se $H'=+\infty$, então $H=+\infty$ e o evento não contribui para
+$\mathbb{E}[s^H\mid X_0=1,X_1=2]$, pois $s^H=0$ para $|s|<1$. Nos eventos em que
+$H'$ é finito vale $H=1+H'+H''$, e portanto
+\begin{align*}
+\mathbb{E}[s^H\mid X_0=1,\,X_1=2]
+&=s\sum_{m\geqslant1}s^m\,\mathbb{P}(H'=m\mid X_0=1,\,X_1=2)\notag\\
+&\qquad\times\mathbb{E}[s^{H''}\mid X_0=1,\,X_1=2,\,H'=m] \\[0.3cm]
+&=s\,G(s)\sum_{m\geqslant1}s^m\,\mathbb{P}(H'=m\mid X_0=1,\,X_1=2)
+=s\,G(s)^2.
+\end{align*}
+Na soma, os termos com $\mathbb{P}(H'=m\mid X_0=1,X_1=2)=0$ são omitidos.
+Substituindo na decomposição pelo primeiro passo, obtemos
+\begin{equation}\label{eq:fg-ruina}
+  G(s)=psG(s)^2+qs.
+\end{equation}
+
+A igualdade \eqref{eq:fg-ruina} é uma equação quadrática em $G(s)$, cujas
+soluções são
+\begin{equation}\label{eq:fg-ruina-solucoes}
+  G(s)=\frac{1\pm\sqrt{1-4pqs^2}}{2ps}.
+\end{equation}
+As expressões em \eqref{eq:fg-ruina-solucoes} estão definidas para $0<|s|<1$.
+Nesse disco as duas raízes não coincidem: a igualdade $1-4pqs^2=0$ exigiria
+$|s|^2=1/(4pq)\geqslant1$. Como $G$ é contínua onde é finita, e ela é finita para
+todo $|s|<1$ porque $|G(s)|\leqslant\sum_{n}|s|^n<\infty$, o sinal escolhido não
+pode mudar e vale para todo o disco. Ora, $G(s)\to G(0)=0$ quando $s\to0$,
+enquanto a raiz positiva diverge: o seu numerador tende a $2$ e o seu
+denominador tende a $0$ por valores positivos. Tomamos, portanto, a raiz negativa
+em \eqref{eq:fg-ruina-solucoes} para $0<|s|<1$ e, por continuidade, em $s=0$,
+isto é,
+\[
+  G(s)=\frac{1-\sqrt{1-4pqs^2}}{2ps}.
+\]
+
+A função de probabilidade de $H$ obtém-se dos coeficientes da expansão de $G(s)$
+em série de potências. Pelo Teorema Binomial Generalizado, para $|x|<1$,
+\[
+  (1-x)^{1/2}=\sum_{k=0}^{\infty}\binom{1/2}{k}(-x)^k,
+\]
+e portanto, com $x=4pqs^2$,
+\[
+  1-\sqrt{1-4pqs^2}
+  =-\sum_{k=1}^{\infty}\binom{1/2}{k}(-1)^k(4pq)^k s^{2k}
+  =\sum_{k=1}^{\infty}\binom{1/2}{k}(-1)^{k-1}(4pq)^k s^{2k},
+\]
+pois $-(-1)^k=(-1)^{k+1}=(-1)^{k-1}$. Dividindo por $2ps$ e comparando
+coeficientes, obtemos, para $k\geqslant1$,
+\[
+  \mathbb{P}(H=2k-1\mid X_0=1)
+  =\binom{1/2}{k}(-1)^{k-1}\frac{(4pq)^k}{2p}
+  =\frac{(2k-2)!}{k!\,(k-1)!}\,\frac{(pq)^k}{p}.
+\]
+Para passar da primeira à segunda expressão, usamos as identidades
+\[
+  \binom{1/2}{k}
+  =\frac{\frac12\left(\frac12-1\right)\cdots\left(\frac12-k+1\right)}{k!}
+  =(-1)^{k-1}\frac{1\cdot3\cdots(2k-3)}{2^k\,k!}
+  =(-1)^{k-1}\frac{(2k-2)!}{2^{2k-1}\,k!\,(k-1)!},
+\]
+nas quais usamos
+$1\cdot3\cdots(2k-3)=(2k-2)!/\bigl(2\cdot4\cdots(2k-2)\bigr)$ e
+$2\cdot4\cdots(2k-2)=2^{k-1}(k-1)!$. Disso segue que
+$\binom{1/2}{k}(-1)^{k-1}=(2k-2)!/\bigl(2^{2k-1}k!(k-1)!\bigr)$. Por outro lado,
+$(4pq)^k/(2p)=2^{2k-1}(pq)^k/p$, de modo que os fatores $2^{2k-1}$ se cancelam e
+resta a segunda expressão. Como conferência, para $k=1$ obtemos
+$\mathbb{P}(H=1\mid X_0=1)=q$, que é a probabilidade de o primeiro passo ir de
+$1$ para $0$. Os coeficientes de $G$ são nulos nas potências pares, de modo que
+$\mathbb{P}(H=n\mid X_0=1)=0$ para todo $n$ par.
+
+Não é certo que $H<\infty$. Como
+$\mathbb{P}(H<\infty\mid X_0=1)=\lim_{s\uparrow1}G(s)$, obtemos da raiz negativa
+em \eqref{eq:fg-ruina-solucoes} e do Lema de Abel que
+\[
+  \mathbb{P}(H<\infty\mid X_0=1)=\frac{1-\sqrt{1-4pq}}{2p}.
+\]
+É conveniente escrever
+\[
+  1-4pq=1-4p+4p^2=(1-2p)^2=|p-q|^2,
+\]
+de modo que
+\[
+  \mathbb{P}(H<\infty\mid X_0=1)=\frac{1-|p-q|}{2p}
+  =\begin{cases}
+    1, & \text{se } p\leqslant q,\\[0.2cm]
+    \dfrac{q}{p}, & \text{se } p>q.
+  \end{cases}
+\]
+Este é o mesmo resultado que obtivemos nas notas de aula sobre
+\href{https://mat.unb.br/~cioletti/ensino/passeios-aleatorios.pdf}{\emph{Passeios
+Aleatórios}} e no \Cref{ex:ruina-jogador-impacto}: se $p\leqslant q$, a absorção
+em $0$ ocorre com probabilidade um; se $p>q$, há uma probabilidade positiva de o
+passeio se afastar para $+\infty$ sem nunca visitar $0$.
+
+Passemos ao valor médio $\mathbb{E}[H\mid X_0=1]$. Quando $p>q$, temos
+$\mathbb{P}(H=\infty\mid X_0=1)>0$ e, portanto, $\mathbb{E}[H\mid X_0=1]=+\infty$.
+Suponhamos então $p\leqslant q$. Derivando \eqref{eq:fg-ruina} em relação a $s$,
+para $|s|<1$, obtemos
+\begin{equation}\label{eq:fg-ruina-derivada}
+  pG(s)^2+2psG(s)G'(s)-G'(s)+q=0,
+\end{equation}
+que, resolvida para $G'(s)$, fornece
+\[
+  G'(s)=\frac{pG(s)^2+q}{1-2psG(s)},\qquad |s|<1.
+\]
+Pelo Lema de Abel, aplicado à sequência não negativa
+$a_n=n\,\mathbb{P}(H=n\mid X_0=1)$ e lembrando que
+$G'(s)=s^{-1}\sum_{n\geqslant1}a_ns^n$, temos
+$\mathbb{E}[H\mid X_0=1]=\lim_{s\uparrow1}G'(s)$, donde
+\[
+  \mathbb{E}[H\mid X_0=1]
+  =\lim_{s\uparrow1}\frac{pG(s)^2+q}{1-2psG(s)}
+  =\begin{cases}
+    +\infty, & \text{se } p=q,\\[0.2cm]
+    \dfrac{1}{q-p}, & \text{se } p<q.
+  \end{cases}
+\]
+Vejamos o cálculo dos dois limites. Em ambos os casos $G(s)\to1$ quando
+$s\uparrow1$, pois $\mathbb{P}(H<\infty\mid X_0=1)=1$ para $p\leqslant q$. Se
+$p=q$, o numerador tende a $p+q=1$ e o denominador tende a $1-2p=0$ por valores
+positivos, o que dá $+\infty$. Se $p<q$, o numerador tende a $p+q=1$ e o
+denominador a $1-2p=q-p$, o que dá $1/(q-p)$. Assim, a média de $H$ é finita se,
+e somente se, $p<q$: no caso $p=q$ o limite de $G'(s)$ é $+\infty$ e, no caso
+$p>q$, a própria variável $H$ vale $+\infty$ com probabilidade positiva.
+
+A \Cref{fig:ruina-decomposicao} esquematiza a decomposição $H=1+H'+H''$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >=Stealth,
+    font=\small,
+    estado/.style={circle, draw=teal, line width=0.9pt, fill=teal!10,
+      minimum size=1.0cm, inner sep=0pt, text=text, font=\small},
+    absorvente/.style={circle, draw=muted!80, line width=0.7pt,
+      fill=muted!20, minimum size=1.0cm, inner sep=0pt, text=text,
+      font=\small},
+    seta/.style={->, teal!70!black, line width=0.85pt,
+      shorten >=2.5pt, shorten <=2.5pt},
+    prob/.style={text=text, fill=white, inner sep=1.5pt},
+  ]
+    % Estados em coluna: 2 no topo, 1 no meio, 0 absorvente embaixo
+    \node[estado] (n2) at (0,4.30) {$2$};
+    \node[estado] (n1) at (0,2.15) {$1$};
+    \node[absorvente] (n0) at (0,0.00) {$0$};
+    % segundo círculo: marca o estado absorvente
+    \draw[muted!80, line width=0.5pt] (n0.center) circle (0.36cm);
+    % continuacao da semi-reta
+    \node[font=\small, text=muted] at (0,5.10) {$\vdots$};
+
+    % Transicoes de um passo: 1 -> 2 (p) e 1 -> 0 (q)
+    \draw[seta] (n1) to[bend left=30]
+      node[left=9pt, font=\small, text=text] {$p$} (n2);
+    \draw[seta] (n1) -- node[left=9pt, font=\small, text=text] {$q$} (n0);
+
+    % Tempos de passagem: 2 -> 1 (H') e 1 -> 0 (H''), tracejados
+    \draw[seta, dashed] (n2) to[bend left=30]
+      node[right=9pt, font=\small, text=teal!85!black] {$H'$} (n1);
+    \draw[seta, dashed] (n1) to[bend left=34]
+      node[right=9pt, font=\small, text=teal!85!black] {$H''$} (n0);
+
+    % Laço absorvente em 0
+    \draw[seta] (n0) .. controls (-0.90,-0.80) and (0.90,-0.80) .. (n0);
+    \node[prob, font=\small] at (0,-1.12) {$1$};
+
+    % Identidade da decomposição
+    \node[fill=white, draw=teal!25, rounded corners=2pt, line width=0.6pt,
+      inner sep=7pt, font=\small, text=teal!85!black] at (3.75,2.15)
+      {$H=1+H'+H''$};
+  \end{tikzpicture}
+  \caption{Decomposição do tempo de ruína a partir do estado $1$. O estado
+  $0$ é absorvente e aparece em círculo duplo; as reticências indicam que o
+  passeio continua para a direita. As setas cheias representam transições de
+  um passo, com as probabilidades $p$ e $q$ indicadas, e as setas tracejadas
+  representam os tempos de passagem $H'$, de $2$ a $1$, e $H''$, de $1$ a
+  $0$. O primeiro passo consome uma unidade de tempo. Pela Propriedade Forte
+  de Markov, o tempo de passagem de $1$ a $0$ no trecho posterior a $H'$
+  independe do passado e tem a mesma distribuição que $H$, o que produz a
+  identidade destacada.}
+  \label{fig:ruina-decomposicao}
+\end{figure}
+
+\end{solution}
+
+\subsection{Exercícios}\label{subsec:exercicios-parada}
+
+\begin{exercise}\label{exercise:tempo-parada-contraexemplos}
+Seja $A\subseteq S$, seja $H^A$ o tempo de impacto de $A$ e seja
+\[
+L^A=\sup\{n\geqslant0:X_n\in A\},
+\]
+o instante da última visita da cadeia a $A$, com as convenções
+$\sup\varnothing=-\infty$ e $L^A=+\infty$ quando as visitas são ilimitadas.
+\begin{enumerate}[label=(\alph*)]
+  \item Supondo $H^A\geqslant1$, mostre que $T=H^A-1$ não é, em geral, um tempo
+        de parada.
+  \item Mostre que $L^A$ não é, em geral, um tempo de parada.
+\end{enumerate}
+\end{exercise}
+
+%----------------------------------------------------------------------
+% BIBLIOGRAFIA
+%----------------------------------------------------------------------
+\bibliographystyle{plain}
+\bibliography{../arquivos-aux/referencias}
+
+\end{document}
