@@ -1650,7 +1650,7 @@ escolheremos as taxas de modo que o índice vencedor tenha a distribuição
 \emph{softmax} de uma lista de escores. Consideremos escores (ou pontuações ou log-pesos) 
 $s_1,\ldots,s_n\in\mathbb{R}$. Como as taxas na distribuição exponencial precisam ser positivas, 
 tomamos $\lambda_i=e^{s_i}$. Já que a função exponencial é positiva e estritamente crescente, esta transformação 
-fornece taxas e preserva a ordem dos escores. Observe que agora, os valores
+fornece taxas e preserva a ordem dos escores. Observe que agora os valores
 $\lambda_i \equiv e^{s_i}$ podem ser vistos como  pesos não normalizados 
 da distribuição de Gibbs definida pelos escores. 
 Substituindo essas taxas em \eqref{eq-aux3-ex-corrida-despertadores},
@@ -2014,7 +2014,7 @@ a classe prevista pela regra ``determinística''.
 
 Já que $g$ é mensurável e assume apenas dois valores então o boreliano 
 \[
-  D=g^{-1}(\{0\})=\{x\in\mathbb{R}:g(x)=0\},
+  D=g^{-1}(\{0\})=\{x\in\mathbb{R}:g(x)=0\}
 \]
 determina $g$ e vice-versa já que 
 \[
