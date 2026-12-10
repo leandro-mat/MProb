@@ -386,7 +386,7 @@ t\,\mathbb{P}(X\geqslant t).
 \]
 Reunindo as duas desigualdades, obtemos
 $\mathbb{E}[X]\geqslant t\,\mathbb{P}(X\geqslant t)$. Como $t>0$, podemos
-dividir ambos lados da desigualdade por $t$ e concluir a validade de \eqref{eq:markov}.
+dividir ambos os lados da desigualdade por $t$ e concluir a validade de \eqref{eq:markov}.
 \end{proof}
 
 A cota é ótima no sentido de que não se pode melhorar a constante. Se $X$
@@ -732,7 +732,7 @@ Por questão de simplicidade denote por $\mu\equiv \mathbb{E}[X]=\binom n2/N>0$.
 Se $X=0$, então $|X-\mu|=\mu$: a ausência de coincidências corresponde
 a um desvio em relação à média de tamanho igual à própria média. Portanto,
 $\{X=0\}\subseteq\{|X-\mu|\geqslant\mu\}$. Essa inclusão indica a
-escolha $\varepsilon=\mu$ na desigualdade de Chebyshev que vale a seguinte desigualdade
+escolha $\varepsilon=\mu$ na desigualdade de Chebyshev, pela qual vale a seguinte desigualdade
 \[
 \mathbb{P}(X=0)
 \leqslant
@@ -885,12 +885,12 @@ para todos $t\in[0,1]$ e $u,v\in(a,b)$. Se a desigualdade é estrita sempre que
 $u\neq v$ e $t\in(0,1)$, dizemos que $g$ é \emph{estritamente convexa}.
 \end{definition}
 
-O argumento da função $g$ em \eqref{eq:convexidade} é ponto $(1-t)u+tv$.
+O argumento da função $g$ em \eqref{eq:convexidade} é o ponto $(1-t)u+tv$.
 Para verificar que o lado esquerdo de \eqref{eq:convexidade} está bem-definido,
 basta observar que para qualquer valor de $t\in [0,1]$, temos que este ponto pertence
 ao intervalo fechado $[u,v]$. Mais precisamente,
 quando o parâmetro $t$ varia em $[0,1]$
-este ponto percorre todo segmento de reta entre os pontos $u$ e $v$, veja figura abaixo
+este ponto percorre todo o segmento de reta entre os pontos $u$ e $v$; veja a figura abaixo.
 
 \input{figuras/05-fig-00-combinacao-convexa.tikz}
 O lado direito de \eqref{eq:convexidade} é a altura do ponto
@@ -1092,14 +1092,14 @@ g(w)-g(v)
 \leqslant
 (1-t)\bigl(g(u)-g(v)\bigr).
 \]
-Multiplicando por $(-1)$, ambos os lados da desigualdade acima ficamos com 
+Multiplicando por $(-1)$ ambos os lados da desigualdade acima, ficamos com 
 \[
 g(v)-g(w)
 \geqslant
 (1-t)\bigl(g(v)-g(u)\bigr)
 =\frac{v-w}{v-u}\bigl(g(v)-g(u)\bigr),
 \]
-onde na última igualdade, usamos
+onde, na última igualdade, usamos
 \[
 1-t=1-\frac{w-u}{v-u}=\frac{v-w}{v-u}.
 \]
@@ -1114,7 +1114,7 @@ e obtemos a segunda desigualdade:
 
 Para $w\in(a,b)$ fixado vamos ver como variam as inclinações das secantes que
 têm uma extremidade no ponto $(w,g(w))$. À esquerda de $w$, isto é, 
-ao longo do intervalo $(a,w)$ a função
+ao longo do intervalo $(a,w)$, a função
 \[
 u\longmapsto\frac{g(w)-g(u)}{w-u}
 \]
@@ -1125,7 +1125,7 @@ desigualdade de \eqref{eq:secantes}, aplicada ao trio $u_1<u_2<w$, dá
 \leqslant
 \frac{g(w)-g(u_2)}{w-u_2}.
 \]
-Similarmente, à direita de $w$, isto é, no intervalo $(w,b)$ a função
+Similarmente, à direita de $w$, isto é, no intervalo $(w,b)$, a função
 \[
 v\longmapsto\frac{g(v)-g(w)}{v-w}
 \]
@@ -1201,9 +1201,9 @@ suporte} ao seu gráfico em $w\in(a,b)$ é uma reta que passa por
 $(w,g(w))$ e cuja altura, em cada abscissa do domínio, é menor ou igual
 à altura do gráfico. O próximo teorema mostra que a convexidade garante
 a existência de pelo menos uma reta assim em cada ponto do gráfico.
-Se além de ser uma função convexa $g$ é também diferenciável em $w$, então 
+Se, além de ser uma função convexa, $g$ é também diferenciável em $w$, então 
 existe uma única reta suporte nesse ponto que é a reta tangente ao gráfico neste ponto. 
-É importante observar que convexidade garante a 
+É importante observar que a convexidade garante a 
 existência de uma reta suporte mesmo quando a derivada não existe. No caso de não diferenciabilidade 
 podemos ter a existência de várias retas suporte com inclinações distintas.
 
@@ -1244,7 +1244,7 @@ $\alpha\in[L_w,R_w]$. É por isso que a convexidade não exige derivada.
 Se $g$ é diferenciável em $w$, então $L_w=R_w=g'(w)$ e a reta de suporte é
 única. De fato, o quociente $(g(w)-g(u))/(w-u)$ tende a $g'(w)$ quando
 $u\to w^-$ e $(g(v)-g(w))/(v-w)$ tende a $g'(w)$ quando $v\to w^+$. Como as
-duas funções são monótonas e limitadas, os supremo e ínfimo coincidem com os
+duas funções são monótonas e limitadas, o supremo e o ínfimo coincidem com os
 limites laterais.
 \end{remark}
 
@@ -1372,7 +1372,7 @@ o que prova a validade da desigualdade \eqref{eq:jensen}.
 \end{proof}
 
 A mesma demonstração se estende a qualquer intervalo $I\subseteq\mathbb{R}$
-(aberto, fechado ou semi-aberto) no qual $g$ seja convexa e contínua nos
+(aberto, fechado ou semiaberto) no qual $g$ seja convexa e contínua nos
 extremos pertencentes a $I$: se $\mu=\mathbb{E}[X]$ está no interior de $I$, a
 desigualdade \eqref{eq:reta-suporte} vale no interior e se estende aos
 extremos por continuidade; se $\mu$ coincide com um extremo de $I$, então
@@ -1396,7 +1396,7 @@ diferença
 \Delta=\mathbb{E}[g(X)]-g(\mathbb{E}[X])
 \]
 é não negativa. Na figura abaixo, $\Delta$ é exatamente o comprimento do segmento de reta vertical
-que une os ponto $B$ e $A$.
+que une os pontos $B$ e $A$.
 
 \input{figuras/05-fig-04-jensen.tikz}
 
@@ -1512,7 +1512,7 @@ A média harmônica de números não-nulos $x_1,\ldots,x_n$ é definida por
 \[
 \frac{1}{\eta}=\frac{1}{n}\sum_{i=1}^{n}\frac{1}{x_i}.
 \]
-No caso em que $x_i>0$ podemos aplicar o \Cref{ex:media-geometrica} aos números $1/x_1,\ldots,1/x_n$,
+No caso em que $x_i>0$, podemos aplicar o \Cref{ex:media-geometrica} aos números $1/x_1,\ldots,1/x_n$ e
 obtemos
 \[
 \Bigl(\prod_{i=1}^{n}\frac{1}{x_i}\Bigr)^{1/n}
@@ -1780,8 +1780,8 @@ como queríamos.
 Considere o seguinte jogo. O jogador começa com capital $W_0=1$. Em cada
 rodada, o capital é multiplicado por $3/2$ ou por $1/2$, com probabilidade
 $1/2$ cada, independentemente das rodadas anteriores. O jogo é honesto no
-sentido de que a taxa de retorno esperado, em cada uma das rodadas é dada por cópias independentes da variável 
-aleatória $R_1$ cuja a distribuição é dada por 
+sentido de que a taxa de retorno esperado, em cada uma das rodadas, é dada por cópias independentes da variável 
+aleatória $R_1$ cuja distribuição é dada por 
 \begin{align*}
 \mathbb{P}\left( R_1=\frac{3}{2} \right)=\frac{1}{2} = \mathbb{P}\left( R_1=\frac{1}{2} \right)
 \end{align*} 
@@ -1790,7 +1790,7 @@ e seu valor esperado é dado por
 \mathbb{E}[R_1]=\frac{1}{2}\cdot\frac{3}{2}+\frac{1}{2}\cdot\frac{1}{2}=1.
 \]
 
-Pela hipótese de independência, sabemos que taxa de retorno esperada deste jogo após $n$ rodadas
+Pela hipótese de independência, sabemos que a taxa de retorno esperada deste jogo após $n$ rodadas
 é dada pela esperança da variável aleatória $W_n\equiv R_1\cdot R_2\cdot\ldots\cdot R_n$ que é 
 precisamente
 \begin{align*}
@@ -2111,7 +2111,7 @@ $\sigma$-aditividade,
 \subsection{O Primeiro Lema de Borel-Cantelli}\label{subsec:bc1}
 
 Veremos a seguir que a continuidade da medida e a desigualdade de Boole
-é praticamente tudo que precisamos para a prova da primeira parte do Lema
+são praticamente tudo que precisamos para a prova da primeira parte do Lema
 de Borel-Cantelli.
 
 \begin{theorem}[Primeiro lema de Borel-Cantelli]\label{thm:bc1}
