@@ -80,8 +80,8 @@ citecolor={red}, urlcolor={blue!80!black}]{hyperref}
 \hypersetup{
 pdftitle={Tempos de Parada e a Propriedade Forte de Markov},
 pdfauthor={L. Cioletti},
-pdfsubject={tempos de impacto, probabilidades de impacto, tempos médios de impacto, tempos de parada, Propriedade Forte de Markov},
-pdfkeywords={cadeias de Markov, tempos de impacto, probabilidades de impacto, tempos médios,
+pdfsubject={tempos de primeiro contato, probabilidades de primeiro contato, tempos médios de primeiro contato, tempos de parada, Propriedade Forte de Markov},
+pdfkeywords={cadeias de Markov, tempos de primeiro contato, probabilidades de primeiro contato, tempos médios,
   tempos de parada, Propriedade Forte de Markov, ruína do jogador, MAT-UnB}
 }
 
@@ -235,21 +235,24 @@ pdfkeywords={cadeias de Markov, tempos de impacto, probabilidades de impacto, te
 \begin{abstract}
 Nestas notas de aula damos continuidade ao estudo das cadeias de Markov a
 tempo discreto e passamos a analisar o instante em que a cadeia visita pela
-primeira vez um conjunto de estados. Introduzimos o tempo de impacto de um
-conjunto $A\subseteq S$, a probabilidade de impacto e o tempo médio de
-impacto, e demonstramos que essas duas últimas quantidades são as soluções
+primeira vez um conjunto de estados. Introduzimos o tempo de primeiro contato
+com um conjunto $A\subseteq S$, a probabilidade de primeiro contato e o tempo
+médio de primeiro contato, e demonstramos que essas duas últimas quantidades
+são as soluções
 minimais não negativas dos respectivos sistemas de equações lineares. Estudamos
 os exemplos clássicos da ruína do jogador e da cadeia de nascimento e morte,
 que ilustram as duas situações possíveis: quando o conjunto é atingido com
 probabilidade um e quando há evasão para o infinito. Em seguida, introduzimos a
 noção de tempo de parada e demonstramos a Propriedade Forte de Markov, com uma
 aplicação à ruína do jogador por funções geradoras. A exposição segue de perto
-as Seções~12.6 e~12.7 do Capítulo~12 da referência \cite{GrimmettWelsh2014}.
+as Seções~12.6 e~12.7 do Capítulo~12 da referência \cite{GrimmettWelsh2014},
+complementada na apresentação de tempos de parada por exemplos e exercícios
+inspirados em \cite{MR1713252}.
 \end{abstract}
 
 % --- CONTEÚDO ---
 
-\section{Tempos de Impacto e Probabilidades de Impacto}\label{sec:tempos-impacto}
+\section{Tempos de Primeiro Contato e Probabilidades de Primeiro Contato}\label{sec:tempos-impacto}
 
 Nas notas de aula anteriores sobre
 \href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência
@@ -281,11 +284,11 @@ partir de $i$ depende apenas de $P$ e de $i$). Além disso, nas somas sobre
 $j\in S$ que envolvem probabilidades condicionais dadas $\{X_0=i,X_1=j\}$,
 convencionamos omitir as parcelas com $p_{ij}=0$, nas quais o coeficiente se
 anula e o evento condicionante tem probabilidade zero. Na primeira subseção
-caracterizamos as probabilidades de impacto; na segunda, estendemos o método aos
+caracterizamos as probabilidades de primeiro contato; na segunda, estendemos o método aos
 tempos médios; na terceira, aplicamos a caracterização a dois modelos clássicos
 em espaços infinitos; por fim, propomos exercícios de fixação.
 
-\subsection{Tempo de Impacto e a Solução Minimal}\label{subsec:impacto-minimalidade}
+\subsection{Tempo de Primeiro Contato e a Solução Minimal}\label{subsec:impacto-minimalidade}
 
 O primeiro passo é formalizar o instante em que a cadeia visita pela primeira
 vez um conjunto alvo $A\subseteq S$. Diferentemente do tempo de primeira
@@ -296,8 +299,8 @@ trajetória já começa dentro de $A$, ela atingiu o alvo imediatamente e o temp
 decorrido é nulo. Essa exigência motiva a definição a seguir, na qual estendemos
 a notação $T_j$ para um subconjunto $A\subseteq S$.
 
-\begin{definition}[Tempo de impacto]\label{def:tempo-impacto}
-Seja $A\subseteq S$. O \emph{tempo de impacto} do conjunto $A$ é o menor
+\begin{definition}[Tempo de primeiro contato]\label{def:tempo-impacto}
+Seja $A\subseteq S$. O \emph{tempo de primeiro contato} com o conjunto $A$ é o menor
 instante $n\geqslant 0$ tal que $X_n\in A$, isto é,
 \begin{equation}\label{eq:tempo-impacto}
 T_A=\inf\{n\geqslant 0:X_n\in A\}.
@@ -322,18 +325,18 @@ $\{n\geqslant 0:X_n\in A\}$ é vazio e $T_A=+\infty$.
 \end{remark}
 
 A quantidade que mede a possibilidade de a cadeia atingir o conjunto $A$ em
-algum instante finito é a \emph{probabilidade de impacto}, definida para cada
+algum instante finito é a \emph{probabilidade de primeiro contato}, definida para cada
 $i\in S$ por
 \[
 h_i^A=\mathbb{P}(T_A<\infty\mid X_0=i).
 \]
 Reunimos esses números no vetor $h^A=(h_i^A)_{i\in S}$. Quando $A$ é um conjunto
 fechado, isto é, quando a cadeia não consegue deixar $A$ uma vez que ali
-ingressa, a probabilidade de impacto recebe o nome de \emph{probabilidade de
+ingressa, a probabilidade de primeiro contato recebe o nome de \emph{probabilidade de
 absorção}. A noção de conjunto fechado foi introduzida nas notas de aula sobre
 \href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência
 e Transiência}}, às quais remetemos o leitor. Estudamos nesta subseção as
-probabilidades de impacto; o valor médio de $T_A$ é o objeto da subseção
+probabilidades de primeiro contato; o valor médio de $T_A$ é o objeto da subseção
 seguinte.
 
 Como calcular os números $h_i^A$ sem enumerar todas as trajetórias que atingem
@@ -356,7 +359,7 @@ questão de álgebra linear com condição de minimalidade.
 \begin{theorem}[Solução minimal]\label{thm:hit-prob-minimal}
 Seja $\mathbf{X}=(X_n)_{n\geqslant 0}$ uma cadeia de Markov em $S$ com matriz de
 transição $P=(p_{ij})_{i,j\in S}$, e seja $A\subseteq S$. Então o vetor
-$h^A=(h_i^A)_{i\in S}$ das probabilidades de impacto de $A$ é a solução minimal
+$h^A=(h_i^A)_{i\in S}$ das probabilidades de primeiro contato com $A$ é a solução minimal
 não negativa das equações
 \begin{equation}\label{eq:hit-prob-equacoes}
 h_i^A=
@@ -553,12 +556,12 @@ x_i\geqslant\lim_{n\to\infty}\mathbb{P}(T_A\leqslant n\mid X_0=i)
 como queríamos demonstrar.
 \end{proof}
 
-\subsection{Tempos Médios de Impacto}\label{subsec:tempos-medios}
+\subsection{Tempos Médios de Primeiro Contato}\label{subsec:tempos-medios}
 
-Conhecida a caracterização das probabilidades de impacto $h_i^A$, a pergunta
+Conhecida a caracterização das probabilidades de primeiro contato $h_i^A$, a pergunta
 seguinte surge naturalmente: quanto tempo, em média, a cadeia demora para
 atingir o conjunto $A$ a partir de um estado inicial $i\in S$? Para estudar essa
-questão, definimos para cada $i\in S$ o \emph{tempo médio de impacto}
+questão, definimos para cada $i\in S$ o \emph{tempo médio de primeiro contato}
 \[
 k_i^A=\mathbb{E}[T_A\mid X_0=i]\in[0,+\infty],
 \]
@@ -572,7 +575,7 @@ explicitamente no passeio aleatório simétrico da \Cref{sec:tempos-parada}.
 
 A ideia do condicionamento no primeiro passo aplica-se aos tempos médios com a
 mesma estrutura que levou ao sistema \eqref{eq:hit-prob-equacoes}. Há duas
-diferenças naturais em relação às probabilidades de impacto: para $i\in A$, o
+diferenças naturais em relação às probabilidades de primeiro contato: para $i\in A$, o
 tempo de espera é nulo ($k_i^A=0$), e não $1$; para $i\notin A$, a cadeia dá um
 primeiro passo até algum estado $j\in S$ (consumindo uma unidade de tempo) e, a
 partir de $j$, espera em média mais $k_j^A$ passos, o que acrescenta o termo
@@ -657,7 +660,7 @@ etapa:
 \end{equation}
 Observe que \eqref{eq:deslocamento-cauda} inclui também o caso $j\in A$ (no qual
 ambos os lados se anulam, pois $m-1\geqslant 1$) e reflete o fato intuitivo de
-que, dado $\{X_1=j\}$, o tempo de impacto é $1$ passo mais o tempo necessário
+que, dado $\{X_1=j\}$, o tempo de primeiro contato é $1$ passo mais o tempo necessário
 para atingir $A$ a partir de $j$.
 
 Particionando $\{T_A\geqslant m\}$ pelo primeiro passo $\{X_1=j\}_{j\in S}$ sob
@@ -768,7 +771,7 @@ soluções finitas distintas, o que reforça o papel da minimalidade também no
 \subsection{Exemplos Clássicos}\label{subsec:exemplos-impacto}
 
 Os dois teoremas anteriores transformam o cálculo de probabilidades e tempos
-médios de impacto em um problema sobre sistemas de equações lineares. Quando o
+médios de primeiro contato em um problema sobre sistemas de equações lineares. Quando o
 espaço de estados $S$ é infinito, porém, o sistema \eqref{eq:hit-prob-equacoes}
 toma a forma de uma equação de diferenças cuja solução geral depende de
 constantes livres. O objetivo desta subseção é mostrar, em dois modelos
@@ -1041,7 +1044,7 @@ $n$: condicionado ao valor de $X_n$, o futuro $(X_{n+k})_{k\geqslant 0}$ é
 independente do passado $X_0,X_1,\ldots,X_{n-1}$ e evolui como uma nova cadeia
 de Markov com a mesma matriz de transição $P$, iniciada em $X_n$. Em muitas
 aplicações, porém, o instante em que queremos reiniciar a análise não é fixado
-de antemão: ele depende da própria trajetória, como o tempo de impacto $T_A$
+de antemão: ele depende da própria trajetória, como o tempo de primeiro contato $T_A$
 estudado na seção anterior ou o instante em que a cadeia atinge determinado
 nível pela primeira vez. Gostaríamos, portanto, de estender a propriedade de
 Markov a instantes \emph{aleatórios}.
@@ -1098,10 +1101,62 @@ em que a regra de parada nunca dispara), e todo instante determinístico
 $T=n_0\in\{0,1,2,\ldots\}$ é trivialmente um tempo de parada, pois $\{T=n\}$ é
 $\Omega$ quando $n=n_0$ e $\varnothing$ quando $n\neq n_0$.
 
-Os exemplos mais importantes de tempos de parada são os tempos de impacto. Seja
-$A\subseteq S$ e considere o tempo de impacto $T_A$ do conjunto $A$, introduzido
-na \Cref{def:tempo-impacto} e dado em \eqref{eq:tempo-impacto}. Para cada
-$n\geqslant 0$, temos
+Uma metáfora útil para a \Cref{def:tempo-parada}, emprestada de
+\cite{MR1713252}, é a de um jogador que tem a opção de encerrar um jogo de azar
+após qualquer rodada: a decisão de parar exatamente na rodada $n$ (ou seja,
+$T=n$) só pode usar os resultados observados até a rodada $n$, enquanto o valor
+$T=+\infty$ cobre a possibilidade de o jogo jamais terminar. Convém sublinhar
+uma sutileza importante sobre o que significa um evento $E$ ser determinado
+apenas por $X_0,X_1,\ldots,X_n$: não basta que, em \emph{alguma} trajetória
+favorável, já seja possível confirmar no instante $n$ que $E$ ocorreu; é
+preciso que, \emph{qualquer que seja} a sequência inicial observada
+$(X_0,\ldots,X_n)$, possamos decidir se $E$ ocorreu ou não. Por exemplo, em
+lançamentos sucessivos de uma moeda, considere o evento $E$ de que os $5$
+primeiros lançamentos produzam pelo menos $2$ caras. Se os quatro primeiros
+resultados forem coroa, cara, coroa e cara, já sabemos no $4^\circ$ lançamento
+que $E$ ocorreu, independentemente do $5^\circ$. Ainda assim, $E$ \emph{não} é
+determinado pelos $4$ primeiros lançamentos: se os quatro primeiros resultados
+forem coroa, coroa, cara e coroa, o evento permanece indecidido até que a moeda
+seja lançada pela quinta vez.
+
+Antes de tratar um conjunto alvo arbitrário $A\subseteq S$, vejamos como a
+\Cref{def:tempo-parada} funciona em um exemplo concreto simples, inspirado em
+\cite{MR1713252}.
+
+\begin{example}[Primeira saída de um intervalo]\label{ex:primeira-saida-intervalo}
+Suponha que um jogador comece com capital inicial $X_0=5$ e, a cada rodada,
+ganhe ou perca $1$ unidade de acordo com lançamentos independentes de uma moeda,
+encerrando o jogo assim que atingir capital $10$ ou perder tudo. Modelando o
+capital por um passeio aleatório $\mathbf{X}=(X_n)_{n\geqslant 0}$ em
+$S=\{0,1,\ldots,10\}$, o instante em que o jogo termina é
+\[
+T=\inf\{n\geqslant 0:X_n=0\text{ ou }X_n=10\}.
+\]
+Mostre que $T$ é um tempo de parada para $\mathbf{X}$.
+\end{example}
+
+\begin{solution}
+Como o jogador parte de $X_0=5$, o jogo não termina no instante inicial, logo
+$\{T=0\}=\varnothing$, que é trivialmente determinado por $X_0$. Para cada
+$n\geqslant 1$, o jogo termina exatamente na rodada $n$ se, e somente se, o
+capital permanece estritamente entre $0$ e $10$ em todas as rodadas anteriores e
+atinge a fronteira $\{0,10\}$ na rodada $n$; isto é,
+\[
+\{T=n\}=\{0<X_0<10\}\cap\{0<X_1<10\}\cap\cdots\cap\{0<X_{n-1}<10\}
+\cap\{X_n\in\{0,10\}\}.
+\]
+Essa condição envolve apenas as coordenadas $(X_0,X_1,\ldots,X_n)$
+(correspondendo ao conjunto
+$B_n=\{1,\ldots,9\}^n\times\{0,10\}\subseteq S^{n+1}$). Logo, para todo
+$n\geqslant 0$, o evento $\{T=n\}$ é determinado apenas por
+$X_0,X_1,\ldots,X_n$, e portanto $T$ é um tempo de parada.
+\end{solution}
+
+O mesmo argumento vale para qualquer conjunto alvo $A\subseteq S$, mostrando que
+os tempos de primeiro contato constituem os exemplos mais importantes de tempos de
+parada. Seja $A\subseteq S$ e considere o tempo de primeiro contato $T_A$ com o conjunto
+$A$, introduzido na \Cref{def:tempo-impacto} e dado em
+\eqref{eq:tempo-impacto}. Para cada $n\geqslant 0$, temos
 \begin{equation}\label{eq:tempo-impacto-parada}
 \{T_A=n\}=\{X_n\in A\}\cap\bigcap_{0\leqslant m<n}\{X_m\notin A\},
 \end{equation}
@@ -1583,14 +1638,14 @@ ordinária no instante $1$ e pela homogeneidade no tempo, sob
 $\mathbb{P}(\cdot\mid X_0=1,X_1=2)$ o processo
 $\widetilde{\mathbf{X}}=(\widetilde{X}_n)_{n\geqslant 0}$ é uma cadeia de Markov
 com a mesma matriz de transição $P$ e estado inicial $\widetilde{X}_0=2$.
-Definimos o tempo de impacto de $\{1\}$ para $\widetilde{\mathbf{X}}$,
+Definimos o tempo de primeiro contato com $\{1\}$ para $\widetilde{\mathbf{X}}$,
 \[
 T'\equiv\inf\{n\geqslant 0:\widetilde{X}_n=1\},
 \]
 que é um tempo de parada para $\widetilde{\mathbf{X}}$ (pela \Cref{subsec:tempos-parada}) e
 satisfaz $T'\geqslant 1$ porque $\widetilde{X}_0=2$. No evento $\{T'<\infty\}$,
 definimos a cadeia reiniciada $\mathbf{Y}=(Y_k)_{k\geqslant 0}$ por
-$Y_k\equiv\widetilde{X}_{T'+k}$ e o tempo de impacto subsequente de $\{0\}$:
+$Y_k\equiv\widetilde{X}_{T'+k}$ e o tempo de primeiro contato subsequente com $\{0\}$:
 \[
 T''\equiv\inf\{k\geqslant 0:Y_k=0\}.
 \]
@@ -1937,12 +1992,32 @@ em que o primeiro passo parte de $1$ para $2$.
 
 \subsection{Exercícios}\label{subsec:exercicios-parada}
 
-O exercício a seguir retoma a discussão da \Cref{subsec:tempos-parada} e convida o leitor a
-construir contraexemplos explícitos para confirmar que instantes aleatórios que
-dependem de valores futuros da cadeia violam a \Cref{def:tempo-parada}.
+Os exercícios a seguir retomam a discussão da \Cref{subsec:tempos-parada}. O
+primeiro exercita o critério de decidir se um evento depende apenas das
+observações até o instante $n$; o segundo convida o leitor a construir
+contraexemplos explícitos para instantes aleatórios que olham para o futuro; o
+terceiro trata de operações elementares que preservam tempos de parada; e o
+quarto introduz o processo parado $X_{T\wedge n}$. O primeiro e o quarto
+exercícios são adaptações de problemas propostos em \cite{MR1713252}.
+
+\begin{exercise}\label{exercise:instante-decisao-evento}
+Seja $(Z_n)_{n\geqslant 1}$ uma sequência de lançamentos sucessivos de uma
+moeda, tomando valores em $\{\mathrm{cara},\mathrm{coroa}\}$. Para cada evento
+abaixo, determine (quando existir) o menor inteiro $n\geqslant 0$ tal que o
+evento seja determinado apenas por $Z_1,\ldots,Z_n$, convencionando que $n=0$
+corresponde aos eventos triviais $\varnothing$ e $\Omega$:
+\begin{enumerate}[label=(\alph*)]
+  \item $E_1=\{\text{a primeira cara é precedida por no máximo }10\text{ coroas}\}$;
+  \item $E_2=\{\text{há pelo menos uma cara na sequência }Z_1,Z_2,\ldots\}$;
+  \item $E_3=\{\text{os primeiros }100\text{ lançamentos produzem o mesmo resultado}\}$;
+  \item $E_4=\{\text{há no máximo }2\text{ caras e }2\text{ coroas nos }5\text{ primeiros lançamentos}\}$.
+\end{enumerate}
+\emph{Dica:} para procurar o menor elemento de um conjunto de inteiros, verifique
+primeiro se esse conjunto é não vazio e examine se algum dos eventos é trivial.
+\end{exercise}
 
 \begin{exercise}\label{exercise:tempo-parada-contraexemplos}
-Seja $A\subseteq S$, seja $T_A$ o tempo de impacto de $A$ e seja
+Seja $A\subseteq S$, seja $T_A$ o tempo de primeiro contato com $A$ e seja
 \[
 L_A=\sup\{n\geqslant 0:X_n\in A\},
 \]
@@ -1953,6 +2028,39 @@ $\sup\varnothing=-\infty$ e $L_A=+\infty$ quando as visitas são ilimitadas.
         de parada.
   \item Mostre que $L_A$ não é, em geral, um tempo de parada.
 \end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{exercise:operacoes-tempos-parada}
+Sejam $T_1$ e $T_2$ dois tempos de parada para a cadeia de Markov
+$\mathbf{X}=(X_n)_{n\geqslant 0}$. Mostre que as variáveis aleatórias a seguir
+também são tempos de parada para $\mathbf{X}$:
+\begin{enumerate}[label=(\alph*)]
+  \item o mínimo $T_1\wedge T_2=\min\{T_1,T_2\}$;
+  \item o máximo $T_1\vee T_2=\max\{T_1,T_2\}$;
+  \item a soma $T_1+T_2$ (com a convenção $+\infty+k=+\infty$ para todo
+        $k\in\{0,1,2,\ldots\}\cup\{+\infty\}$).
+\end{enumerate}
+\emph{Dica:} nos itens~(a) e~(b), use a caracterização equivalente em termos de
+$\{T\leqslant n\}$; no item~(c), decomponha $\{T_1+T_2=n\}$ segundo os valores
+de $T_1\in\{0,1,\ldots,n\}$.
+\end{exercise}
+
+\begin{exercise}\label{exercise:processo-parado}
+Seja $T$ um tempo de parada para a cadeia de Markov
+$\mathbf{X}=(X_n)_{n\geqslant 0}$ em $S$. Definimos o \emph{processo parado em
+$T$} por
+\[
+X_n^T\equiv X_{T\wedge n},\qquad n\geqslant 0,
+\]
+onde $T\wedge n=\min\{T,n\}$. Intuitivamente, se $X_n$ representa o saldo de um
+jogador após $n$ rodadas e ele decide encerrar o jogo no instante $T$, então
+$X_{T\wedge n}$ registra o seu saldo após $n$ rodadas (congelando o valor em
+$X_T$ a partir do instante $T$). Mostre que, para todo $n\geqslant 0$ e todo
+estado $j\in S$, o evento $\{X_{T\wedge n}=j\}$ é determinado apenas por
+$X_0,X_1,\ldots,X_n$.
+
+\emph{Dica:} decomponha $\{X_{T\wedge n}=j\}$ segundo a partição formada por
+$\{T>n\}$ e pelos eventos $\{T=k\}$, para $k=0,1,\ldots,n$.
 \end{exercise}
 
 %----------------------------------------------------------------------
