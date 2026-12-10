@@ -438,7 +438,7 @@ Essa noção de valor médio estende-se facilmente a distribuições mais gerais
 
 \begin{definition}[Esperança]\label{def:esperanca}
 Se \(X\) é uma variável aleatória discreta,
-definida sobre um espaço de probabilidade $(\Omega,\mathcal{F},\mathbb{P})$ 
+definida sobre um espaço de probabilidade $(\Omega,\mathcal{F},\mathbb{P})$,
 a \emph{esperança} de \(X\) é denotada por \(\mathbb{E}[X]\) e definida por
 \begin{equation}\label{eq:esperanca}
 \mathbb{E}[X] = \sum_{x \in \operatorname{Im} X} x \, \mathbb{P}(X = x)
@@ -578,7 +578,7 @@ Para cada \(y\in J\), considere o seguinte conjunto
 I_y=I\cap g^{-1}(\{y\}).
 \]
 Pelas propriedades elementares da imagem inversa podemos verificar que a coleção 
-de todos os conjuntos definidos acima formam uma partição de \(I\), ou seja, 
+de todos os conjuntos definidos acima forma uma partição de \(I\), ou seja, 
 \begin{align}\label{eq:particao-lotus}
 I = \bigcup_{y\in J} I_y
 \end{align}
@@ -653,8 +653,8 @@ $I=\cup_{y\in J} I_{y}$ e \eqref{eq:convergencia-absoluta-lotus} concluímos que
 \end{align*}
 
 Logo, \(Y=g(X)\) possui esperança bem definida. A convergência absoluta 
-estabelecida acima, permite agora reagrupar os termos da série que define a
-esperança de $Y$ e argumentar de maneira análoga a feita acima que 
+estabelecida acima permite agora reagrupar os termos da série que define a
+esperança de $Y$ e argumentar de maneira análoga à feita acima que 
 \begin{align*}
 \mathbb{E}[g(X)] = \mathbb{E}[Y]
 &=\sum_{y\in J}y\,\mathbb{P}(Y=y)\\[0.3cm]
@@ -743,7 +743,7 @@ da medida $\mathbb{P}$ que
 O que prova a afirmação. 
 
 \item A prova é uma aplicação direta do \Cref{thm:lotus}. De fato, considere a função
-\(g(x) = ax + b\). Então a variável aleatória $g(X)=aX+b$ e pelo \Cref{thm:lotus} temos
+\(g(x) = ax + b\). Então a variável aleatória é $g(X)=aX+b$ e pelo \Cref{thm:lotus} temos
 \begin{align*}
 \mathbb{E}[aX+b] = \mathbb{E}[g(X)] 
 &= \sum_{ x\in \operatorname{Im} X} g(x)\, \mathbb{P}(X=x)
