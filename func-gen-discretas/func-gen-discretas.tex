@@ -1077,7 +1077,7 @@ A independência da família garante que
 $S_{n-1}$ e $X_n$ são independentes
 (pois $S_{n-1}=X_1+\cdots+X_{n-1}$ é função de $X_1,\ldots,X_{n-1}$,
 que são independentes de $X_n$).
-Aplicando a \Cref{thm:produto-funcoes} sucessivamente, obtemos
+Aplicando o \Cref{thm:produto-funcoes} sucessivamente, obtemos
 \[
 G_{S_n}(s)
 =G_{S_{n-1}}(s)G_{X_n}(s)
@@ -1155,7 +1155,7 @@ $P$ guarda contagens inteiras,
 enquanto $P/6$ guarda probabilidades.
 
 Se $X$ e $Y$ são os resultados de dois lançamentos independentes,
-a \Cref{thm:produto-funcoes} fornece
+o \Cref{thm:produto-funcoes} fornece
 \[
 G_{X+Y}(s)=\frac{P(s)^2}{36}.
 \]
@@ -1600,9 +1600,9 @@ G_X(s)=\mathbb{E}[s^X]
 e estudar o que acontece quando $n\to\infty$. O argumento tem quatro etapas:
 \begin{enumerate}[label=\arabic*., itemsep=0pt, topsep=0pt,
 parsep=0pt]
-\item interpretar um momento fatorial como uma contagem de $k$-úplas de
+\item interpretar um momento fatorial como uma contagem de $k$-uplas de
 pontos fixos;
-\item calcular a probabilidade de uma $k$-úpla prescrita ser formada por
+\item calcular a probabilidade de uma $k$-upla prescrita ser formada por
 pontos fixos;
 \item transformar os momentos fatoriais em derivadas da FGP;
 \item reconstruir a FGP e compará-la com a FGP de uma variável
@@ -1640,7 +1640,7 @@ fixos por
 Suponha que $X(\sigma)=r$, isto é, que esse conjunto tenha $r$ elementos.
 É importante separar os papéis dos dois números: $r$ é a quantidade de
 pontos fixos disponíveis, enquanto $k$ é a quantidade de posições que
-queremos preencher. Uma $k$-úpla ordenada pode ser vista como um vetor com
+queremos preencher. Uma $k$-upla ordenada pode ser vista como um vetor com
 $k$ coordenadas,
 \[
 (i_1,\ldots,i_k).
@@ -1653,18 +1653,18 @@ sem repetição e levando em conta a ordem:
 \underbrace{(i_1,\ldots,i_k)}_{k\text{ posições, sem repetição}}.
 \]
 Para começar pelo caso em que há pontos fixos suficientes, suponhamos que
-$0\leqslant k\leqslant r$. Assim, a pergunta precisa é: quantas $k$-úplas
+$0\leqslant k\leqslant r$. Assim, a pergunta precisa é: quantas $k$-uplas
 ordenadas de coordenadas distintas, formadas com os pontos fixos de
 $\sigma$, podemos construir?
 
-Para a primeira posição da $k$-úpla, temos $r$ escolhas. Depois de escolher uma
+Para a primeira posição da $k$-upla, temos $r$ escolhas. Depois de escolher uma
 delas, sobram $r-1$ escolhas para a segunda posição. Depois sobram $r-2$ para
-a terceira, e assim por diante. Portanto, o número de $k$-úplas é
+a terceira, e assim por diante. Portanto, o número de $k$-uplas é
 \[
 r(r-1)\cdots(r-k+1)=(r)_k.
 \]
 Se $k>r$, um dos fatores é zero e, corretamente, não existe nenhuma
-$k$-úpla com $k$ pontos fixos distintos.
+$k$-upla com $k$ pontos fixos distintos.
 
 Vejamos esse mecanismo em um exemplo. Considere a permutação
 $\sigma=(1,4,3,2,5)\in S_5$. O gráfico abaixo representa a função
@@ -1788,8 +1788,8 @@ considere o conjunto
 \mathcal{L}_k=\{(i_1,\ldots,i_k):i_1,\ldots,i_k
 \text{ são distintos em }\{1,\ldots,n\}\},
 \]
-o conjunto das $k$-úplas ordenadas de índices distintos. 
-Note que cada $k$-úpla
+o conjunto das $k$-uplas ordenadas de índices distintos. 
+Note que cada $k$-upla
 \[
 \ell=(i_1,\ldots,i_k)\in\mathcal{L}_k
 \]
@@ -1799,7 +1799,7 @@ A_{\ell}
 =\{\sigma\in S_n:
 \sigma(i_1)=i_1,\ldots,\sigma(i_k)=i_k\},
 \]
-isto é, $A_{\ell}$ é o evento em que todos os índices da $k$-úpla são pontos
+isto é, $A_{\ell}$ é o evento em que todos os índices da $k$-upla são pontos
 fixos. É importante observar que $\sigma\in A_{\ell}$ não significa que
 esses sejam os únicos pontos fixos de $\sigma$. Pela definição de $A_{\ell}$,
 temos apenas
@@ -1824,7 +1824,7 @@ Vamos mostrar a validade da seguinte igualdade
 
 Como cada função indicadora
 depende de $\sigma$, a igualdade deve ser entendida ponto a ponto: fixemos
-uma permutação $\sigma\in S_n$. Para cada $k$-úpla
+uma permutação $\sigma\in S_n$. Para cada $k$-upla
 $\ell=(i_1,\ldots,i_k)\in\mathcal{L}_k$, temos
 \[
 \mathds{1}_{A_{\ell}}(\sigma)
@@ -1841,12 +1841,12 @@ Assim, ao somarmos os valores dessas funções indicadoras ficamos com
 \]
 
 Por outro lado, se $X(\sigma)=r$, então o lado direito de \eqref{eq-aux1-Xk-sum},
-como mencionado antes, conta precisamente o número de $k$-úplas ordenadas
+como mencionado antes, conta precisamente o número de $k$-uplas ordenadas
 de pontos fixos distintos de $\sigma$, que para $0\leqslant k\leqslant r$ é dado por
 \[
 r(r-1)\cdots(r-k+1)=(r)_k=(X(\sigma))_k.
 \]
-Se $k>r$, não há nenhuma $k$-úpla formada por pontos fixos, e os dois lados
+Se $k>r$, não há nenhuma $k$-upla formada por pontos fixos, e os dois lados
 são zero. Consequentemente, para toda permutação $\sigma$,
 \[
 \sum_{\ell\in\mathcal{L}_k}\mathds{1}_{A_{\ell}}(\sigma)
@@ -1858,9 +1858,9 @@ entre as variáveis aleatórias em \eqref{eq-aux1-Xk-sum}.
 
 
 \medskip
-\noindent\textbf{Etapa 2: contar uma $k$-úpla prescrita.}
+\noindent\textbf{Etapa 2: contar uma $k$-upla prescrita.}
 
-Agora fixemos uma $k$-úpla específica $(i_1,\ldots,i_k)\in\mathcal{L}_k$.
+Agora fixemos uma $k$-upla específica $(i_1,\ldots,i_k)\in\mathcal{L}_k$.
 Queremos calcular
 \[
 \mathbb{P}\bigl(\sigma(i_1)=i_1,\ldots,\sigma(i_k)=i_k\bigr).
@@ -1925,7 +1925,7 @@ Observe que não estamos supondo independência entre os eventos
 $\{\sigma(i_j)=i_j\}$. Estamos contando diretamente a probabilidade de que
 todos ocorram ao mesmo tempo.
 
-O número de $k$-úplas em $\mathcal{L}_k$ é
+O número de $k$-uplas em $\mathcal{L}_k$ é
 \[
 \#\mathcal{L}_k=n(n-1)\cdots(n-k+1)
 =\frac{n!}{(n-k)!}.
@@ -1947,7 +1947,7 @@ Substituindo as duas contagens anteriores,
 \medskip
 \noindent\textbf{Etapa 3: transformar contagens em derivadas.}
 
-Pela \Cref{thm:derivadas-fgp-momentos-fatoriais}, esses momentos fatoriais são
+Pelo \Cref{thm:derivadas-fgp-momentos-fatoriais}, esses momentos fatoriais são
 as derivadas laterais da FGP em $s=1$. Portanto,
 \[
 G_X^{(k)}(1)=\mathbb{E}[(X)_k]=1,
@@ -2272,7 +2272,7 @@ média do número total de filhotes.
 
 Antes de ler a solução, identifique os três componentes do modelo: qual
 variável deve representar o número $N$ de parcelas, quais são as parcelas
-$X_i$ e quais independências permitem aplicar a
+$X_i$ e quais independências permitem aplicar o
 \Cref{thm:formula-soma-aleatoria}.
 
 \begin{solution}
