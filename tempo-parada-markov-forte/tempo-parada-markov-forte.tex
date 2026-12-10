@@ -240,10 +240,9 @@ Introduzimos o tempo de primeiro contato
 com um conjunto $A\subseteq S$, a probabilidade de primeiro contato e o tempo
 médio de primeiro contato, e demonstramos que essas duas últimas quantidades
 são as soluções
-minimais não negativas dos respectivos sistemas de equações lineares. Estudamos
-os exemplos clássicos da ruína do jogador e da cadeia de nascimento e morte,
-que ilustram as duas situações possíveis: quando o conjunto é atingido com
-probabilidade um e quando há evasão para o infinito. Em seguida, introduzimos a
+minimais não negativas dos respectivos sistemas de equações lineares. No exemplo
+da ruína do jogador, calculamos a probabilidade de absorção em $0$ e identificamos
+quando a absorção é certa. Em seguida, introduzimos a
 noção de tempo de parada e demonstramos a Propriedade Forte de Markov, com uma
 aplicação à ruína do jogador por funções geradoras. A exposição segue de perto
 as Seções~12.6 e~12.7 do Capítulo~12 da referência \cite{GrimmettWelsh2014},
@@ -285,9 +284,9 @@ partir de $i$ depende apenas de $P$ e de $i$). Além disso, nas somas sobre
 $j\in S$ que envolvem probabilidades condicionais dadas $\{X_0=i,X_1=j\}$,
 convencionamos omitir as parcelas com $p_{ij}=0$, nas quais o coeficiente se
 anula e o evento condicionante tem probabilidade zero. Na primeira subseção
-caracterizamos as probabilidades de primeiro contato; na segunda, estendemos o método aos
-tempos médios; na terceira, aplicamos a caracterização a dois modelos clássicos
-em espaços infinitos; por fim, propomos exercícios de fixação.
+caracterizamos as probabilidades de primeiro contato. Na segunda, estendemos o
+método aos tempos médios. Na terceira, calculamos a probabilidade de absorção na
+ruína do jogador contra um adversário infinitamente rico.
 
 \subsection{Tempo de Primeiro Contato e a Solução Minimal}\label{subsec:impacto-minimalidade}
 
@@ -769,21 +768,13 @@ soluções finitas distintas, o que reforça o papel da minimalidade também no
 \Cref{thm:tempo-medio-minimal}.
 \end{remark}
 
-\subsection{Exemplos Clássicos}\label{subsec:exemplos-impacto}
+\subsection{Ruína do Jogador}\label{subsec:exemplos-impacto}
 
-Os dois teoremas anteriores transformam o cálculo de probabilidades e tempos
-médios de primeiro contato em um problema sobre sistemas de equações lineares. Quando o
-espaço de estados $S$ é infinito, porém, o sistema \eqref{eq:hit-prob-equacoes}
-toma a forma de uma equação de diferenças cuja solução geral depende de
-constantes livres. O objetivo desta subseção é mostrar, em dois modelos
-clássicos, como a limitação natural das probabilidades e o critério de
-minimalidade do \Cref{thm:hit-prob-minimal} determinam essas constantes e
-distinguem os regimes de absorção certa e de evasão para o infinito.
-
-Começamos com a ruína do jogador contra um adversário infinitamente rico, na
-qual as probabilidades de salto $p$ e $q$ são constantes, e em seguida
-estendemos o mesmo método às cadeias de nascimento e morte, em que as
-probabilidades de passo variam com o estado.
+Na ruína do jogador contra um adversário infinitamente rico, o sistema
+\eqref{eq:hit-prob-equacoes} toma a forma de uma equação de diferenças para a
+probabilidade de absorção em $0$. A limitação das probabilidades e o critério de
+minimalidade do \Cref{thm:hit-prob-minimal} permitem determinar a solução conforme
+a relação entre as probabilidades de salto $p$ e $q$.
 
 \begin{example}[Ruína do jogador]\label{ex:ruina-jogador-impacto}
 Seja $S$ o conjunto dos inteiros não negativos $\{0,1,2,\ldots\}$ e seja
@@ -892,149 +883,6 @@ característica). Como $|1+c_2\,i|\to+\infty$ se $c_2\neq 0$, a limitação
 $0\leqslant h_i\leqslant 1$ força $c_2=0$, resultando em $h_i=1$ para todo
 $i\geqslant 0$. Assim, a absorção é certa também no caso simétrico.
 \end{solution}
-
-\begin{example}[Cadeia de nascimento e morte]\label{ex:nascimento-morte}
-Seja $(p_i)_{i\geqslant 1}$ uma sequência de números satisfazendo
-$p_i=1-q_i\in(0,1)$. O \Cref{ex:ruina-jogador-impacto}, da ruína do jogador,
-pode ser estendido da seguinte forma. Seja $\mathbf{X}$ uma cadeia de Markov em
-$\{0,1,2,\ldots\}$ com probabilidades de transição
-\[
-p_{i,i+1}=p_i,\qquad p_{i,i-1}=q_i\qquad\text{para }i\geqslant 1,
-\]
-e $p_{00}=1$. Qual é a probabilidade de absorção eventual em $0$, partindo de
-$i$?
-\end{example}
-
-\begin{solution}
-Como no \Cref{ex:ruina-jogador-impacto}, tomamos $A=\{0\}$ e denotamos por
-$h_i\equiv h_i^{\{0\}}=\mathbb{P}(T_{\{0\}}<\infty\mid X_0=i)$ a probabilidade de
-absorção em $0$ a partir de $i\geqslant 0$. Pelo \Cref{thm:hit-prob-minimal}, o
-vetor $(h_i)_{i\geqslant 0}$ é a solução minimal não negativa do sistema
-\begin{equation}\label{eq:nascimento-morte-sistema}
-x_0=1,\qquad x_i=p_i\,x_{i+1}+q_i\,x_{i-1}\qquad\text{para }i\geqslant 1.
-\end{equation}
-
-Seguimos a mesma estratégia de diferenças que funcionou no
-\Cref{ex:ruina-jogador-impacto}. Como $p_i+q_i=1$, escrevemos
-$(p_i+q_i)x_i=p_i\,x_{i+1}+q_i\,x_{i-1}$ e reagrupamos os termos em
-\[
-p_i(x_i-x_{i+1})=q_i(x_{i-1}-x_i)\qquad\text{para }i\geqslant 1.
-\]
-Isso motiva introduzir as diferenças $u_i\equiv x_{i-1}-x_i$ para $i\geqslant 1$,
-convertendo a recorrência de segunda ordem em \eqref{eq:nascimento-morte-sistema}
-em uma recorrência de primeira ordem. Como $p_i>0$ para todo $i\geqslant 1$,
-dividimos por $p_i$ e obtemos
-\[
-u_{i+1}=\frac{q_i}{p_i}\,u_i\qquad\text{para }i\geqslant 1.
-\]
-Definindo $\gamma_0=1$ e, para $i\geqslant 1$,
-\[
-\gamma_i=\frac{q_1 q_2\cdots q_i}{p_1 p_2\cdots p_i}>0,
-\]
-verificamos imediatamente por indução em $i\geqslant 0$ que
-$u_{i+1}=\gamma_i u_1$: para $i=0$ trata-se de $u_1=\gamma_0 u_1=u_1$, e se
-$u_{i+1}=\gamma_i u_1$ para um dado $i\geqslant 0$, então
-$u_{i+2}=(q_{i+1}/p_{i+1})u_{i+1}=(q_{i+1}/p_{i+1})\gamma_i u_1=\gamma_{i+1}u_1$.
-
-Agora somamos telescopicamente $u_1+u_2+\cdots+u_i$: como
-$u_k=x_{k-1}-x_k$, obtemos $\sum_{k=1}^{i}u_k=x_0-x_i=1-x_i$, enquanto a
-expressão $u_k=\gamma_{k-1}u_1$ dá
-$\sum_{k=1}^{i}u_k=u_1(\gamma_0+\gamma_1+\cdots+\gamma_{i-1})$. Logo, toda
-solução de \eqref{eq:nascimento-morte-sistema} tem a forma
-\begin{equation}\label{eq:nascimento-morte-geral}
-x_i=1-u_1\sum_{k=0}^{i-1}\gamma_k\qquad\text{para }i\geqslant 1,
-\end{equation}
-com $x_0=1$. Resta determinar qual valor da constante $u_1$ produz a solução
-minimal não negativa.
-
-Definimos a soma parcial $S_i\equiv\sum_{k=0}^{i-1}\gamma_k$ para $i\geqslant 1$
-e a série
-\[
-\Gamma=\sum_{k=0}^{\infty}\gamma_k\in(0,+\infty].
-\]
-Como $\gamma_k>0$ para todo $k\geqslant 0$, temos $S_i>0$ para todo
-$i\geqslant 1$ e $S_i\uparrow\Gamma$ quando $i\to\infty$. Pela expressão
-\eqref{eq:nascimento-morte-geral}, a solução $(x_i)_{i\geqslant 0}$ é não
-negativa ($x_i\geqslant 0$ para todo $i\geqslant 1$) se, e somente se,
-\[
-u_1\leqslant\frac{1}{S_i}\qquad\text{para todo }i\geqslant 1.
-\]
-Como $1/S_i$ decresce para $1/\Gamma$ quando $i\to\infty$ (com a convenção
-$1/(+\infty)=0$), essa família de desigualdades equivale a
-\[
-u_1\leqslant\frac{1}{\Gamma}.
-\]
-Além disso, para cada $i\geqslant 1$ fixado, $S_i>0$ implica que
-$x_i=1-u_1 S_i$ é estritamente decrescente em $u_1$. Portanto, para obter a
-\emph{menor} solução não negativa de \eqref{eq:nascimento-morte-sistema},
-devemos escolher o \emph{maior} valor admissível de $u_1$, isto é,
-$u_1=1/\Gamma$.
-
-Há, assim, duas situações:
-\begin{itemize}
-\item \emph{Se $\Gamma=+\infty$:} o maior valor admissível é $u_1=0$. (Observe
-também que, como $h_i$ é uma probabilidade, temos $0\leqslant h_i\leqslant 1$ e
-em particular $u_1=h_0-h_1\geqslant 0$, o que igualmente força $u_1=0$.)
-Substituindo $u_1=0$ em \eqref{eq:nascimento-morte-geral}, concluímos que
-$h_i=1$ para todo $i\geqslant 0$: a absorção em $0$ é certa.
-\item \emph{Se $\Gamma<\infty$:} o maior valor admissível é $u_1=1/\Gamma>0$.
-Para essa escolha, como $S_i<\Gamma$ para todo $i\geqslant 1$, temos
-$1-S_i/\Gamma>0$, confirmando que se trata de uma solução não negativa, e por
-minimalidade obtemos, para $i\geqslant 1$,
-\[
-h_i=1-\frac{1}{\Gamma}\sum_{k=0}^{i-1}\gamma_k
-=\frac{\displaystyle\sum_{k=0}^{\infty}\gamma_k-\sum_{k=0}^{i-1}\gamma_k}
-{\displaystyle\sum_{k=0}^{\infty}\gamma_k}
-=\frac{\displaystyle\sum_{k=i}^{\infty}\gamma_k}
-{\displaystyle\sum_{k=0}^{\infty}\gamma_k}.
-\]
-Para $i=0$, o quociente à direita vale $\Gamma/\Gamma=1=h_0$, de modo que a
-fórmula
-\[
-h_i=\frac{\sum_{k=i}^{\infty}\gamma_k}{\sum_{k=0}^{\infty}\gamma_k}
-\qquad\text{para }i\geqslant 0
-\]
-vale para todos os estados.
-\end{itemize}
-Concluímos que $h_i<1$ para todo $i\geqslant 1$ se, e somente se,
-$\Gamma<\infty$. Como conferência, no caso particular $p_i=p$ e $q_i=q$ do
-\Cref{ex:ruina-jogador-impacto}, temos $\gamma_k=(q/p)^k$, logo
-$\Gamma<\infty$ se, e somente se, $q/p<1$ (isto é, $p>q$), caso em que a razão
-das séries fornece exatamente $h_i=(q/p)^i$.
-\end{solution}
-
-\subsection{Exercícios}\label{subsec:exercicios-impacto}
-
-Os dois exercícios a seguir aplicam o critério obtido no
-\Cref{ex:nascimento-morte} a cadeias de nascimento e morte nas quais o estado
-$0$ é refletor em vez de absorvente, de modo que a probabilidade de nunca
-retornar a $0$ relaciona-se diretamente à probabilidade de absorção a partir do
-estado $1$.
-
-\begin{exercise}\label{exercise:nascimento-morte-quadrado}
-Seja $\mathbf{X}$ uma cadeia de Markov nos inteiros não negativos
-$\{0,1,2,\ldots\}$ cujas probabilidades de transição satisfazem
-\[
-p_{01}=1,\qquad p_{i,i+1}+p_{i,i-1}=1,\qquad
-p_{i,i+1}=p_{i,i-1}\Bigl(\frac{i+1}{i}\Bigr)^2\quad\text{para }i\geqslant 1.
-\]
-Mostre que
-\[
-\mathbb{P}(X_n\geqslant 1\text{ para todo }n\geqslant 1\mid X_0=0)=\frac{6}{\pi^2}.
-\]
-Pode-se usar o fato de que $\sum_{k=1}^{\infty}k^{-2}=\pi^2/6$.
-\end{exercise}
-
-\begin{exercise}\label{exercise:nascimento-morte-alfa}
-Considere a cadeia do \Cref{exercise:nascimento-morte-quadrado}, com a diferença
-de que
-\[
-p_{i,i+1}=p_{i,i-1}\Bigl(\frac{i+1}{i}\Bigr)^\alpha\quad\text{para }i\geqslant 1,
-\]
-onde $\alpha>0$. Encontre a probabilidade
-$\mathbb{P}(X_n\geqslant 1\text{ para todo }n\geqslant 1\mid X_0=0)$ em função de
-$\alpha$.
-\end{exercise}
 
 \section{Tempos de Parada e a Propriedade Forte de Markov}\label{sec:tempos-parada}
 
