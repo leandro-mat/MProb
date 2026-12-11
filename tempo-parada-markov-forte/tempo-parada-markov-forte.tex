@@ -286,7 +286,8 @@ convencionamos omitir as parcelas com $p_{ij}=0$, nas quais o coeficiente se
 anula e o evento condicionante tem probabilidade zero. Na primeira subseção
 caracterizamos as probabilidades de primeiro contato. Na segunda, estendemos o
 método aos tempos médios. Na terceira, calculamos a probabilidade de absorção na
-ruína do jogador contra um adversário infinitamente rico.
+ruína do jogador contra um adversário infinitamente rico, e encerramos a seção
+com um exercício que aplica o sistema de tempos médios a esse mesmo modelo.
 
 \subsection{Tempo de Primeiro Contato e a Solução Minimal}\label{subsec:impacto-minimalidade}
 
@@ -312,7 +313,7 @@ Em particular, $T_A=0$ quando $X_0\in A$.
 
 \begin{remark}\label{rem:tempo-impacto-vs-passagem}
 Convém destacar duas características da \Cref{def:tempo-impacto}. Primeiro,
-embora a notação $T_A$ estenda a letra usada para o tempo de primeira passagem
+embora a notação $T_A$ generalize a notação do tempo de primeira passagem
 $T_j=\min\{n\geqslant 1:X_n=j\}$, há uma distinção importante quando $A=\{j\}$:
 se $X_0\neq j$, o instante $n=0$ não pertence a $\{n\geqslant 0:X_n=j\}$ e
 portanto $T_{\{j\}}=T_j$; porém, se $X_0=j$, temos $T_{\{j\}}=0$, ao passo que
@@ -333,14 +334,15 @@ h_i^A=\mathbb{P}(T_A<\infty\mid X_0=i).
 Reunimos esses números no vetor $h^A=(h_i^A)_{i\in S}$. Quando $A$ é um conjunto
 fechado, isto é, quando a cadeia não consegue deixar $A$ uma vez que ali
 ingressa, a probabilidade de primeiro contato recebe o nome de \emph{probabilidade de
-absorção}. A noção de conjunto fechado foi introduzida nas notas de aula sobre
+absorção}. Observamos que a noção de conjunto fechado, no contexto de Cadeias de Markov, 
+foi introduzida nas notas de aula sobre
 \href{https://mat.unb.br/~cioletti/ensino/recorrencia-transiencia.pdf}{\emph{Recorrência
 e Transiência}}, às quais remetemos o leitor. Estudamos nesta subseção as
-probabilidades de primeiro contato; o valor médio de $T_A$ é o objeto da subseção
+probabilidades de primeiro contato, já o valor médio de $T_A$ é o objeto da subseção
 seguinte.
 
 Como calcular os números $h_i^A$ sem enumerar todas as trajetórias que atingem
-$A$? A ideia orientadora é condicionar no primeiro passo da cadeia. Se $i\in A$,
+$A$? A ideia é condicionar no primeiro passo da cadeia. Se $i\in A$,
 já estamos no conjunto alvo e portanto $h_i^A=1$. Se $i\notin A$, a cadeia dá um
 primeiro passo para algum estado $j\in S$ com probabilidade $p_{ij}$ e, a partir
 desse novo estado, precisa atingir $A$ no restante do percurso, o que ocorre com
@@ -570,8 +572,9 @@ assumir o valor $+\infty$, precisamos admitir que $k_i^A$ também tome o valor
 $+\infty$. Em particular, como verificaremos na demonstração abaixo por meio da
 fórmula de cauda, temos $k_i^A=+\infty$ sempre que
 $\mathbb{P}(T_A=+\infty\mid X_0=i)>0$. Mesmo quando a chegada a $A$ é certa
-($h_i^A=1$), ainda pode ocorrer $k_i^A=+\infty$, fenômeno que encontraremos
-explicitamente no passeio aleatório simétrico da \Cref{sec:tempos-parada}.
+($h_i^A=1$), ainda pode ocorrer $k_i^A=+\infty$, fenômeno que aparecerá no
+\Cref{exercise:ruina-tempos-medios} e será retomado no passeio aleatório
+simétrico da \Cref{sec:tempos-parada}.
 
 A ideia do condicionamento no primeiro passo aplica-se aos tempos médios com a
 mesma estrutura que levou ao sistema \eqref{eq:hit-prob-equacoes}. Há duas
@@ -883,6 +886,51 @@ característica). Como $|1+c_2\,i|\to+\infty$ se $c_2\neq 0$, a limitação
 $0\leqslant h_i\leqslant 1$ força $c_2=0$, resultando em $h_i=1$ para todo
 $i\geqslant 0$. Assim, a absorção é certa também no caso simétrico.
 \end{solution}
+
+\subsection{Exercício}\label{subsec:exercicio-impacto}
+
+O exercício a seguir retoma a ruína do jogador do
+\Cref{ex:ruina-jogador-impacto} e aplica o \Cref{thm:tempo-medio-minimal} para
+determinar os tempos médios de absorção em $0$ a partir de qualquer estado
+inicial $i\geqslant 0$. O caso $i=1$ será reobtido por outro método (via funções
+geradoras e a Propriedade Forte de Markov) na \Cref{subsec:ruina-forte}.
+
+\begin{exercise}\label{exercise:ruina-tempos-medios}
+Considere o passeio aleatório da ruína do jogador do
+\Cref{ex:ruina-jogador-impacto}, em $S=\{0,1,2,\ldots\}$, com barreira absorvente
+em $0$ ($p_{00}=1$) e probabilidades de transição $p_{i,i+1}=p$ e
+$p_{i,i-1}=q=1-p$ para $i\geqslant 1$, onde $p\in(0,1)$. Seja
+$k_i\equiv k_i^{\{0\}}=\mathbb{E}[T_{\{0\}}\mid X_0=i]$ o tempo médio de absorção
+em $0$ a partir do estado $i\geqslant 0$.
+\begin{enumerate}[label=(\alph*)]
+  \item Escreva o sistema de equações fornecido pelo
+        \Cref{thm:tempo-medio-minimal} para $(k_i)_{i\geqslant 0}$ e verifique
+        que, se $(y_i)_{i\geqslant 0}$ é uma solução em $[0,+\infty]$ com
+        $y_m=+\infty$ para algum $m\geqslant 1$, então $y_i=+\infty$ para todo
+        $i\geqslant 1$.
+  \item Suponha $p\neq q$. Mostre que toda solução finita do sistema do item~(a)
+        tem a forma
+        \[
+        y_i=\frac{i}{q-p}+c\Bigl(\Bigl(\frac{q}{p}\Bigr)^i-1\Bigr),
+        \qquad i\geqslant 0,
+        \]
+        para alguma constante $c\in\mathbb{R}$. Usando a condição de
+        minimalidade do \Cref{thm:tempo-medio-minimal}, conclua que
+        $k_i=\dfrac{i}{q-p}$ para todo $i\geqslant 0$ quando $p<q$, e que
+        $k_i=+\infty$ para todo $i\geqslant 1$ quando $p>q$.
+  \item Suponha $p=q=\tfrac{1}{2}$. Mostre que toda solução finita do sistema do
+        item~(a) tem a forma $y_i=c\,i-i^2$ ($i\geqslant 0$) para alguma
+        constante $c\in\mathbb{R}$, e deduza que $k_i=+\infty$ para todo
+        $i\geqslant 1$ (mesmo sendo $h_i=1$ pelo
+        \Cref{ex:ruina-jogador-impacto}).
+\end{enumerate}
+\emph{Dica:} nos itens~(b) e~(c), verifique primeiro uma solução particular
+simples ($i/(q-p)$ quando $p\neq q$, e $-i^2$ quando $p=q=\tfrac{1}{2}$) e
+observe que a diferença entre duas soluções finitas satisfaz a recorrência
+homogênea já resolvida no \Cref{ex:ruina-jogador-impacto}. Note também que o
+caso $p<q$ ilustra a \Cref{rem:minimalidade-tempos-medios}, exibindo infinitas
+soluções finitas não negativas.
+\end{exercise}
 
 \section{Tempos de Parada e a Propriedade Forte de Markov}\label{sec:tempos-parada}
 
