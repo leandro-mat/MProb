@@ -81,7 +81,7 @@ citecolor={red}, urlcolor={blue!80!black}]{hyperref}
 \hypersetup{
 pdftitle={Espaços de Probabilidade},
 pdfauthor={L. Cioletti},
-pdfsubject={Axiomas de Kolmogorov, sigmas-álgebras, medidas de probabilidade},
+pdfsubject={Axiomas de Kolmogorov, sigma-álgebras, medidas de probabilidade},
 pdfkeywords={Medidas de Probabilidade, Espaços de Probabilidade, Propriedades de Medidas de Probabilidade}
 }
 
@@ -245,7 +245,7 @@ introdução dos conceitos.
 
 Muitas ações produzem resultados que são, na prática, imprevisíveis. O
 lançamento de uma moeda e o arremesso de um dardo são exemplos simples disso.
-A teoria das probabilidades oferece uma das melhores ferramentas que dispomos
+A teoria das probabilidades oferece uma das melhores ferramentas de que dispomos
 hoje em dia para analisar
 estatisticamente sequências de resultados produzidas por ações desse tipo.
 É importante observar que ela não se propõe a prever com precisão o resultado de uma
@@ -463,8 +463,8 @@ Essa exigência será formalizada a seguir.
 
 Suponha que vamos realizar um experimento $\mathcal{E}$ e que $\Omega$
 seja o conjunto de todos os resultados possíveis da realização deste experimento.
-Assuma adicionalmente que \(\mathcal{F} = \{A_i : i \in I\}\) consiste de uma família
-subconjuntos de \(\Omega\) que correspondam a eventos que estamos interessados
+Assuma adicionalmente que \(\mathcal{F} = \{A_i : i \in I\}\) consiste de uma família de
+subconjuntos de \(\Omega\) que correspondam a eventos em que estamos interessados
 a respeito da realização do experimento $\mathcal{E}$. 
 
 Vamos chamar cada subconjunto \(A \in \mathcal{F}\) de um \emph{evento}. 
@@ -478,7 +478,7 @@ Isto poderá ser feito por questões de restrições técnicas ou por questões 
 De qualquer forma, em qualquer escolha desta família \(\mathcal{F} = \{A_i : i \in I\}\),
 é fundamental exigir uma certa consistência, no seguinte sentido. Se
 \(A, B, C, \dots \in \mathcal{F}\) correspondem a uma lista de eventos 
-que estamos interessados, então também podemos nos interessar, por questões operacionais,
+em que estamos interessados, então também podemos nos interessar, por questões operacionais,
 nos eventos ``\(A\) \emph{não} ocorre'' e ``pelo menos um dos eventos \(A, B,
 C, \dots\) ocorre''. Com isso em mente, é natural exigir que a família \(\mathcal{F}\)
 satisfaça a seguinte lista de exigências.
@@ -548,14 +548,14 @@ a famílias finitas e enumeráveis.
 
 
 \begin{definition}[Espaços Mensuráveis]
-Um espaço mensurável é um par-ordenado $(\Omega,\mathcal{F})$, onde 
+Um espaço mensurável é um par ordenado $(\Omega,\mathcal{F})$, onde 
 $\Omega$ é um conjunto arbitrário e $\mathcal{F}$ é uma $\sigma$-álgebra
 de subconjuntos de $\Omega$. 
 \end{definition}
 
 
 Antes de prosseguir lembramos que o conjunto das partes de um conjunto $\Omega$ 
-é a coleção de todos os subconjuntos de $\Omega$. Esta coleção é comummente denotada
+é a coleção de todos os subconjuntos de $\Omega$. Esta coleção é comumente denotada
 por $\mathscr{P}(\Omega)$ e definida por
 \begin{align*}
 \mathscr{P}(\Omega) \equiv \{A\, :\, A\subseteq \Omega  \}.
@@ -601,7 +601,7 @@ e \(\mathcal{F}\) é a coleção
 \{\text{\faDiceOne}, \text{\faDiceTwo}, \text{\faDiceFive},
 \text{\faDiceSix}\},
 \Omega
-\big\}.
+\big\}
 \]
 de subconjuntos de \(\Omega\), determina um espaço mensurável.
 Embora este espaço mensurável seja totalmente legítimo, é pouco provável que
@@ -724,7 +724,7 @@ Enfatizamos que uma medida de probabilidade \(\mathbb{P}\) sobre
 pertencem a \(\mathcal{F}\). Idealmente uma medida de probabilidade estaria definida sobre
 $\mathscr{P}(\Omega)$ já que neste caso podemos atribuir probabilidade a qualquer subconjunto de $\Omega$.
 Entretanto, se exigimos que nossa medida de probabilidade possua propriedades adicionais, 
-que as vezes podem ser naturais, podemos acabar tendo conflito entre estas duas coisas impossibilitando 
+que às vezes podem ser naturais, podemos acabar tendo conflito entre estas duas coisas impossibilitando 
 a existência de tal medida. 
 
 \bigskip 
@@ -1033,7 +1033,7 @@ Usualmente escrevemos \(\mathbb{P}(\omega)\) para denotar a probabilidade
 \(\Omega\).
 
 \begin{example}[Resultados equiprováveis]\label{ex:1.23}
-Se \(\Omega = \{\omega_1, \omega_2, \ldots, \omega_N\}\) e
+Suponha que \(\Omega = \{\omega_1, \omega_2, \ldots, \omega_N\}\) e
 \(\mathbb{P}(\omega_i) = \mathbb{P}(\omega_j)\) para quaisquer \(i\) e
 \(j\). Como \(\Omega\) é a união disjunta dos seus \(N\) conjuntos
 unitários, \(\mathbb{P}(\omega) = 1/N\) para todo \(\omega \in \Omega\),
@@ -1123,7 +1123,7 @@ No entanto,
 \text{se } p = 0, \text{ então } \mathbb{P}(\Omega) =
 \sum_{i=1}^{\infty} 0 = 0, \\
 \text{se } p > 0, \text{ então } \mathbb{P}(\Omega) =
-\sum_{i=1}^{\infty} p = \infty,
+\sum_{i=1}^{\infty} p = \infty.
 \end{aligned}
 \]
 Nenhuma dessas duas situações está em conformidade com a regra
@@ -1513,7 +1513,7 @@ Seja \((\Omega, \mathcal{F}, \mathbb{P})\) um espaço de probabilidade. Se
 \begin{proof}
 O único instrumento de que dispomos neste momento são os axiomas de Kolmogorov.
 Dentre eles, o relevante aqui é o axioma de $\sigma$-aditividade, que só se
-aplica diretamente a coleções de eventos dois-a-dois disjuntos. Como a
+aplica diretamente a coleções de eventos dois a dois disjuntos. Como a
 sequência $(A_n)$ é crescente, os eventos $A_n$ não são disjuntos; o primeiro
 passo é, portanto, reescrever a união que nos interessa como uma união
 disjunta. A ideia é decompor a união dos $A_n$ em uma espécie de coleção de
@@ -1550,7 +1550,7 @@ disjunta. A ideia é decompor a união dos $A_n$ em uma espécie de coleção de
 
 Mais precisamente, definimos uma coleção auxiliar $\{B_n\}_{n\in\mathbb{N}}$ da seguinte maneira:
 \(B_1 = A_1\) e \(B_i = A_i \setminus A_{i-1}\) para \(i \geq 2\). Por
-construção, os \(B_n\) são dois-a-dois disjuntos: de fato, se \(i < j\), então
+construção, os \(B_n\) são dois a dois disjuntos: de fato, se \(i < j\), então
 \(B_i \subseteq A_i \subseteq A_{j-1}\), pois a sequência é crescente, enquanto
 \(B_j = A_j \setminus A_{j-1}\) é disjunto de \(A_{j-1}\); logo
 \(B_i \cap B_j = \emptyset\).
