@@ -406,7 +406,7 @@ condicional de acordo com a \Cref{def:prob-cond}:
 Como \(\mathbb{P}(A_1 \cap \cdots \cap A_{n-1}) > 0\), todas as probabilidades nos denominadores intermediários são estritamente positivas (pela monotonicidade da probabilidade). Os termos intermediários cancelam-se sucessivamente aos pares, restando apenas o numerador do último fator, que é precisamente \(\mathbb{P}(A_1 \cap \cdots \cap A_n)\).
 \end{proof}
 
-\section{Sutilezas da Linguagem e Modelagem:\\ Pseudo-Paradoxos e Condicionamentos}
+\section{Sutilezas da Linguagem e Modelagem:\\ Pseudoparadoxos e Condicionamentos}
 \label{sec:paradoxos-modelagem}
 
 O cálculo de probabilidades condicionais é rigoroso e direto uma vez que o espaço amostral e os eventos tenham sido formalizados. Contudo, a passagem da linguagem natural para o modelo formal esconde armadilhas conceituais sutis. Ambiguidade na interpretação da evidência pode levar a espaços amostrais condicionais distintos e, consequentemente, a conclusões conflitantes. Analisamos a seguir dois exemplos clássicos compilados por Isaac~\cite{Isaac1995}.
@@ -414,7 +414,7 @@ O cálculo de probabilidades condicionais é rigoroso e direto uma vez que o esp
 \subsection{O Rei tem uma Irmã?}
 
 \begin{example}[O Rei e sua Irmã]\label{ex:rei}
-Um rei provém de uma família cujo o casal teve exatamente duas crianças. 
+Um rei provém de uma família cujo casal teve exatamente duas crianças. 
 Qual é a probabilidade de que o outro filho deste casal seja uma menina?
 \end{example}
 
@@ -479,7 +479,7 @@ O raciocínio do carcereiro está correto?
 
 \begin{solution}
 Vamos mostrar que esta pergunta, na verdade, \textbf{não} admite uma resposta única.
-Entretanto, o raciocínio do carcereiro só está correto em um situação muito peculiar
+Entretanto, o raciocínio do carcereiro só está correto em uma situação muito peculiar
 e que ficará clara ao longo da análise desenvolvida abaixo.
 
 \medskip 
@@ -508,7 +508,7 @@ problema, de forma completa, construindo um espaço amostral expandido.
 
 \smallskip
 \noindent\textbf{Parte 1.}
-Primeiro observamos que o enunciado não deixa claro como o anuncio do carcereiro
+Primeiro observamos que o enunciado não deixa claro como o anúncio do carcereiro
 é feito quando a dupla que será libertada é a dupla $\{B,C\}$. Suponha que o carcereiro
 faz este anúncio de forma aleatória e que
 \[
@@ -517,7 +517,7 @@ faz este anúncio de forma aleatória e que
 
 Seja \(D_B\) o evento ``o carcereiro anuncia \(B\)''. O anúncio \(B\) pode ocorrer em exatamente dois cenários mutuamente excludentes:
 \begin{itemize}
-  \item a dupla libertada é \(\{A,B\}\), pois neste caso em que o carcereiro 
+  \item a dupla libertada é \(\{A,B\}\), pois neste caso o carcereiro 
   é \emph{forçado} a anunciar \(B\) (pois \(A\) pediu para ouvir o nome de um colega); isso ocorre com probabilidade \(\tfrac{1}{3} \times 1 = \tfrac{1}{3}\);
   \item a dupla libertada é \(\{B,C\}\), caso em que o carcereiro \emph{pode} anunciar \(B\), e o faz com probabilidade \(p\); isso ocorre com probabilidade \(\tfrac{1}{3} \times p = \tfrac{p}{3}\), pois
   \[
@@ -566,7 +566,7 @@ Esta é a probabilidade de \(A\) ser libertado \emph{antes} de ouvir qualquer an
 o valor que o carcereiro toma como ponto de partida.
 
 Para calcular a probabilidade condicional \emph{depois} de ouvirmos o anúncio \(B\), precisamos de um espaço amostral expandido \(\Omega^*\) que incorpore a informação do anúncio. 
-Cada ponto neste novo espaço amostral, será um par ordenado formado pela 
+Cada ponto neste novo espaço amostral será um par ordenado formado pela 
 dupla de prisioneiros que será libertada e pelo nome anunciado pelo carcereiro:
 \[
   \begin{aligned}
@@ -802,7 +802,7 @@ Para fixar as ideias, após $n$ extrações seja $E_{n,k}$ o evento ``exatamente
 \end{tikzpicture}
 \caption{A árvore de possibilidades de configurações 
 de uma urna de P\'olya, iniciando com uma bola vermelha e
-uma bola preta. A cor da bola na aresta indica a cor da bola extraída na etapa indicada pela reta vertical}
+uma bola preta. A cor da bola na aresta indica a cor da bola extraída na etapa indicada pela reta vertical.}
 \label{fig:polya-arvore}
 \end{figure}
 
@@ -845,7 +845,7 @@ Assim, $C_j(\omega)$ é o evento ``as primeiras $j$ extrações coincidem com os
 
 Seja $2\leqslant j\leqslant n$.
 Para calcular a probabilidade condicional, da cor da bola retirada na $j$-ésima extração, 
-dado evento $C_{j-1}(\omega)$, consideramos as seguintes quantidades:
+dado o evento $C_{j-1}(\omega)$, consideramos as seguintes quantidades:
 \[
   \begin{aligned}
     v_{j-1}(\omega)
@@ -854,7 +854,7 @@ dado evento $C_{j-1}(\omega)$, consideramos as seguintes quantidades:
     &=\#\{\ell\in\{1,\ldots,j-1\}:\omega_\ell=\mathsf{P}\}.
   \end{aligned}
 \]
-Observe que os números $v_{j-1}(\omega)$ e $p_{j-1}(\omega)$,
+Observe que os números $v_{j-1}(\omega)$ e $p_{j-1}(\omega)$
 contam os números de bolas vermelhas e pretas, respectivamente, 
 que apareceram nos $j-1$ primeiros sorteios. 
 
@@ -865,7 +865,7 @@ Observe que a urna contém, antes da $j$-ésima extração,
   1+p_{j-1}(\omega) \quad \text{bolas pretas}.
 \]
 
-É claro realizados $j-1$ sorteios teremos $v_{j-1}(\omega)+p_{j-1}(\omega)=j-1$.
+É claro que, realizados $j-1$ sorteios, teremos $v_{j-1}(\omega)+p_{j-1}(\omega)=j-1$.
 Além do mais, após $j-1$ sorteios o total de bolas na urna antes da $j$-ésima extração é exatamente
 $j+1$. Portanto,
 \begin{equation}\label{eq:polya-condicionais}
@@ -1105,7 +1105,7 @@ Seja \(\{B_i : i \in I\}\) uma partição do espaço amostral \(\Omega\). Então
 \end{theorem}
 
 \begin{proof}
-A estratégia da demonstração consiste em fatiar o evento \(A\) de acordo com os estados fundamentais \(B_i\) e aplicar a propriedade de $\sigma$-aditividade da medida \(\mathbb{P}\)
+A estratégia da demonstração consiste em fatiar o evento \(A\) de acordo com os estados fundamentais \(B_i\) e aplicar a propriedade de $\sigma$-aditividade da medida \(\mathbb{P}\).
 
 \begin{enumerate}[label=\textbf{Passo \arabic*:},leftmargin=*]
   \item \textbf{Decomposição do evento:} Como \(\bigcup_{i \in I} B_i = \Omega\), temos
@@ -1188,7 +1188,7 @@ Pelo Teorema de Bayes (\Cref{thm:bayes}):
 \]
 \end{solution}
 
-A probabilidade a posteriori de ser portador da enfermidade após um teste positivo é inferior a \(0{,}02\%\) (menos de 1 em 5.000)! Embora o teste tenha sensibilidade alta (\(90\%\)), a extrema raridade da condição na população (baixa probabilidade a priori \(10^{-5}\)) faz com que o volume absoluto de falsos positivos na população sadia supere amplamente os verdadeiros positivos. Este fenômeno contra-intuitivo é conhecido como a \emph{falácia da taxa-base}.
+A probabilidade a posteriori de ser portador da enfermidade após um teste positivo é inferior a \(0{,}02\%\) (menos de 1 em 5.000)! Embora o teste tenha sensibilidade alta (\(90\%\)), a extrema raridade da condição na população (baixa probabilidade a priori \(10^{-5}\)) faz com que o volume absoluto de falsos positivos na população sadia supere amplamente os verdadeiros positivos. Este fenômeno contraintuitivo é conhecido como a \emph{falácia da taxa-base}.
 \end{example}
 
 \section{Eventos Independentes}
